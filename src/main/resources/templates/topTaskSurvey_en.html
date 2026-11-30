@@ -204,8 +204,10 @@
       var _csrfToken = /*[[${_csrf.token}]]*/ null;
       var _csrfHeader = /*[[${_csrf.headerName}]]*/ null;
       $.ajaxSetup({
-        beforeSend: function (xhr) {
-          xhr.setRequestHeader(_csrfHeader, _csrfToken);
+        // Same-origin only: the token must not go to CDNs, and the extra header makes
+        // the browser preflight cross-origin fetches (e.g. DataTables' fr-FR.json), which fail.
+        beforeSend: function (xhr, settings) {
+          if (!settings.crossDomain) xhr.setRequestHeader(_csrfHeader, _csrfToken);
         }
       });
       /*]]>*/
