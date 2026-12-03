@@ -188,6 +188,15 @@ public class TopTaskController {
             "RELATIONS COURONNE-AUTOCHTONES ET AFFAIRES DU NORD CANADA",
             "CIRNAC / RCAANC"));
     institutionMappings.put(
+        "CNSC",
+        Arrays.asList(
+            "CNSC",
+            "CCSN",
+            "CANADIAN NUCLEAR SAFETY COMMISSION",
+            "COMMISSION CANADIENNE DE SÛRETÉ NUCLÉAIRE",
+            "CNSC/CCSN",
+            "CNSC / CCSN"));
+    institutionMappings.put(
         "CRA",
         Arrays.asList(
             "CRA", "ARC", "CANADA REVENUE AGENCY", "AGENCE DU REVENU DU CANADA", "CRA / ARC"));
