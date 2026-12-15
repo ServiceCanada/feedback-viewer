@@ -1,8 +1,9 @@
 # Ordinary French words for the name-redaction cleanup.
 # Source: Lexique 3.83 (New, Pallier, Brysbaert, Ferrand). http://www.lexique.org
 # License: CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
-# A noun is left out when it is also a person's name in SCOWL and not an ordinary
-# English word (Jacob, Florence, Pierre). Adjectives and verbs stay (chrétien, marie).
+# A word is left out when SCOWL 2020.12.07 marks it as normally capitalized or as a
+# proper name at size 60 and below (English, American, British, and Canadian), even
+# when it is also an ordinary French word (marie, jean, chrétien).
 aa
 abaca
 abaissa
@@ -2772,10 +2773,8 @@ affûté
 affûtée
 affûtées
 affûtés
-afghan
 afghane
 afghanes
-afghans
 aficionado
 aficionados
 afin
@@ -2784,8 +2783,6 @@ africaine
 africaines
 africains
 africanisme
-afrikaans
-afro
 afro-américain
 afro-américaine
 afro-américains
@@ -3132,7 +3129,6 @@ agriculteurs
 agricultrice
 agricultrices
 agriculture
-agrippa
 agrippai
 agrippaient
 agrippais
@@ -3264,7 +3260,6 @@ ahurissements
 ahurit
 ai
 aicher
-aida
 aidai
 aidaient
 aidais
@@ -3472,7 +3467,6 @@ aimât
 aimâtes
 aimèrent
 aimé
-aimée
 aimées
 aimés
 aine
@@ -3753,7 +3747,6 @@ alfénides
 algarade
 algarades
 algie
-algonquin
 algonquines
 algorithme
 algorithmes
@@ -3905,7 +3898,6 @@ alliait
 alliance
 alliances
 alliant
-allie
 allient
 allier
 alliera
@@ -3919,10 +3911,8 @@ allitération
 allitérations
 allium
 alliât
-allié
 alliée
 alliées
-alliés
 allo
 allobarbital
 allobroges
@@ -4154,7 +4144,6 @@ alphabétiser
 alphabétisé
 alphanumérique
 alpin
-alpine
 alpines
 alpinisme
 alpiniste
@@ -4241,7 +4230,6 @@ alunira
 alunissage
 alunissages
 alvar
-alvin
 alvéolaire
 alvéole
 alvéoles
@@ -4352,7 +4340,6 @@ amassés
 amateur
 amateurisme
 amateurs
-amati
 amatrice
 amaurose
 amazone
@@ -4420,7 +4407,6 @@ ambulante
 ambulantes
 ambulants
 ambulatoire
-amen
 amena
 amenai
 amenaient
@@ -4513,7 +4499,6 @@ amidonné
 amidonnée
 amidonnées
 amidonnés
-amie
 amies
 amignoter
 amigo
@@ -4543,7 +4528,6 @@ amirauté
 amirautés
 amiraux
 amis
-amish
 amitieuse
 amitié
 amitiés
@@ -4756,7 +4740,6 @@ amputé
 amputée
 amputées
 amputés
-ampère
 ampèremètre
 ampères
 ampélopsis
@@ -4889,8 +4872,6 @@ américanisais
 américaniser
 américanisme
 américanismes
-américanisé
-américanisés
 américanité
 américano
 américano-britannique
@@ -5111,7 +5092,6 @@ ange
 angelot
 angelots
 anges
-angevin
 angevine
 angevins
 angine
@@ -5123,13 +5103,9 @@ angioplastie
 anglais
 anglaise
 anglaises
-angle
 angler
-angles
 angleterre
-anglican
 anglicane
-anglicans
 angliche
 angliches
 anglicisation
@@ -5165,8 +5141,6 @@ anglo-éthiopien
 anglomane
 anglomanes
 anglomanie
-anglophile
-anglophobe
 anglophobes
 anglophobie
 anglophone
@@ -5193,9 +5167,6 @@ angoissés
 angolais
 angon
 angor
-angora
-angoras
-angström
 anguille
 anguilles
 anguillules
@@ -5208,7 +5179,6 @@ anguleux
 angulosité
 angustura
 angéite
-angélique
 angéliquement
 angéliques
 angélisme
@@ -5893,7 +5863,6 @@ antiphrase
 antiphysiques
 antipodaire
 antipode
-antipodes
 antipodiste
 antipodistes
 antipoison
@@ -6065,8 +6034,6 @@ aouls
 août
 aoûtat
 aoûtien
-apache
-apaches
 apaisa
 apaisai
 apaisaient
@@ -6232,7 +6199,6 @@ aplats
 aplomb
 aplombs
 apnée
-apocalypse
 apocalypses
 apocalyptique
 apocalyptiques
@@ -7262,7 +7228,6 @@ ardûment
 are
 area
 arec
-ares
 arganier
 arganiers
 argans
@@ -7274,7 +7239,6 @@ argenteries
 argentier
 argentifères
 argentin
-argentine
 argentines
 argentins
 argenton
@@ -7804,7 +7768,6 @@ arsouille
 arsouiller
 arsouilles
 arsénieux
-art
 artefact
 artefacts
 arthrite
@@ -7925,7 +7888,6 @@ arête
 arêtes
 arôme
 arômes
-as
 as-rois
 asa
 asana
@@ -7942,7 +7904,6 @@ ascendre
 ascendu
 ascenseur
 ascenseurs
-ascension
 ascensionne
 ascensionnel
 ascensionnelle
@@ -8004,7 +7965,6 @@ aspergeaient
 aspergeait
 aspergeant
 aspergent
-asperger
 aspergerait
 asperges
 aspergez
@@ -8790,7 +8750,6 @@ athénée
 atlante
 atlantique
 atlantiques
-atlas
 atmosphère
 atmosphères
 atmosphérique
@@ -9379,7 +9338,6 @@ atypiques
 atèle
 atélectasie
 atémi
-au
 au-dedans
 au-dehors
 au-delà
@@ -9402,7 +9360,6 @@ aubes
 aubette
 aubier
 aubour
-auburn
 aubusson
 aubère
 aubères
@@ -10361,7 +10318,6 @@ axillaire
 axiomatisation
 axiome
 axiomes
-axis
 axolotl
 axolotls
 axonge
@@ -10497,7 +10453,6 @@ baba
 baballe
 babas
 babasse
-babel
 babeurre
 babi
 babil
@@ -10568,7 +10523,6 @@ bacilles
 back
 backgammon
 background
-bacon
 bacs
 bactéricide
 bactéricides
@@ -11031,7 +10985,6 @@ balayé
 balayée
 balayées
 balayés
-balboa
 balbutia
 balbutiai
 balbutiaient
@@ -11400,7 +11353,6 @@ baptismale
 baptismales
 baptismaux
 baptisons
-baptiste
 baptistes
 baptistère
 baptisèrent
@@ -11494,7 +11446,6 @@ barbelée
 barbelées
 barbelés
 barbent
-barber
 barbera
 barberait
 barbes
@@ -11639,7 +11590,6 @@ baronnez
 baronnie
 baronnies
 barons
-baroque
 baroques
 barotraumatisme
 baroud
@@ -11668,7 +11618,6 @@ barreaudées
 barreaux
 barrent
 barrer
-barrera
 barrerai
 barrerais
 barreront
@@ -11794,7 +11743,6 @@ basera
 baseront
 bases
 basez
-basic
 basilaire
 basileus
 basilic
@@ -11815,8 +11763,6 @@ basmati
 basoche
 basons
 basquaise
-basque
-basques
 bassa
 bassas
 basse
@@ -12091,7 +12037,6 @@ bayaient
 bayant
 bayard
 baye
-bayer
 bayons
 bayou
 bayous
@@ -12120,7 +12065,6 @@ beagles
 beat
 beatnik
 beatniks
-beau
 beau-fils
 beau-frère
 beau-papa
@@ -12255,10 +12199,8 @@ belotte
 beluga
 belvédère
 belvédères
-ben
 benedictus
 bengalais
-bengali
 bengalis
 benjamine
 benjamins
@@ -12276,7 +12218,6 @@ benzodiazépine
 benzonaphtol
 benzylique
 benzène
-benêt
 benêts
 ber
 berbère
@@ -12305,7 +12246,6 @@ bercé
 bercée
 bercés
 berdouillette
-berg
 bergamasques
 bergamote
 berge
@@ -12346,7 +12286,6 @@ bernant
 bernard-l'ermite
 bernard-l'hermite
 bernardines
-berne
 berner
 berneras
 bernez
@@ -12357,7 +12296,6 @@ berniques
 bernois
 bernoise
 bernoises
-berné
 bernée
 bernées
 bernés
@@ -12399,7 +12337,6 @@ besoin
 besoins
 besson
 bessons
-best
 best-seller
 best-sellers
 bestiaire
@@ -12488,8 +12425,6 @@ bibine
 bibines
 bibis
 bibite
-bible
-bibles
 bibliobus
 bibliographe
 bibliographie
@@ -12777,7 +12712,6 @@ bilingue
 bilingues
 bilinguisme
 bilirubine
-bill
 billard
 billards
 bille
@@ -12968,7 +12902,6 @@ bisexuelles
 bisexuels
 bisexué
 bisexués
-bishop
 bismarckien
 bismuth
 bisness
@@ -13087,14 +13020,12 @@ blablater
 blablateurs
 blablatez
 blablaté
-black
 black-bass
 black-jack
 black-out
 blackboule
 blackbouler
 blackboulé
-blacks
 blafard
 blafarde
 blafardes
@@ -13131,7 +13062,6 @@ blanc-bec
 blanc-bleu
 blanc-gris
 blanc-seing
-blanche
 blanchecaille
 blanchecailles
 blanchement
@@ -13342,7 +13272,6 @@ blondes
 blondeur
 blondeurs
 blondi
-blondie
 blondin
 blondine
 blondines
@@ -13354,8 +13283,6 @@ blondis
 blondissait
 blondit
 blonds
-bloom
-bloomer
 bloqua
 bloquai
 bloquaient
@@ -13486,12 +13413,9 @@ blêmissant
 blêmissante
 blêmit
 boa
-boas
-bob
 bobard
 bobards
 bobbies
-bobby
 bobinage
 bobinait
 bobinard
@@ -13568,7 +13492,6 @@ bois
 boisaient
 boisait
 boisant
-boise
 boiserie
 boiseries
 boiseur
@@ -13578,7 +13501,6 @@ boisselier
 boisson
 boissonnée
 boissons
-boisé
 boisée
 boisées
 boisés
@@ -13632,7 +13554,6 @@ bolets
 bolge
 bolide
 bolides
-bolivar
 bolivien
 bolivienne
 boliviens
@@ -13722,7 +13643,6 @@ bonbonnes
 bonbonnière
 bonbonnières
 bonbons
-bond
 bondage
 bondages
 bondait
@@ -13815,7 +13735,6 @@ bonnettes
 bonni
 bonniche
 bonniches
-bonnie
 bonnir
 bonnis
 bonnisse
@@ -13868,7 +13787,6 @@ bordait
 bordant
 borde
 bordeau
-bordeaux
 bordel
 bordelais
 bordelaise
@@ -14392,7 +14310,6 @@ boulangisme
 boulangère
 boulangères
 boulants
-boulder
 boule
 boule-de-neige
 bouleau
@@ -14512,10 +14429,8 @@ bourbeuses
 bourbeux
 bourbier
 bourbiers
-bourbon
 bourbonien
 bourbonienne
-bourbons
 bourdaine
 bourdaines
 bourdalous
@@ -14944,22 +14859,18 @@ braillard
 braillarde
 braillardes
 braillards
-braille
 braillement
 braillements
 braillent
 brailler
 braillera
 braillerai
-brailles
 brailleur
 brailleurs
 brailleuse
 braillez
 braillèrent
-braillé
 braillée
-braillés
 braiment
 braiments
 brain-trust
@@ -14987,7 +14898,6 @@ bramer
 brames
 bramé
 bramées
-bran
 brancard
 brancarder
 brancardier
@@ -15033,8 +14943,6 @@ brandebourgeois
 brandebourgs
 brandevin
 brandevinier
-brandi
-brandie
 brandies
 brandillon
 brandillons
@@ -15057,7 +14965,6 @@ brandissons
 brandit
 brandons
 brandouille
-brandy
 brandît
 branla
 branlage
@@ -15102,7 +15009,6 @@ braquaient
 braquais
 braquait
 braquant
-braque
 braquemart
 braquemarts
 braquent
@@ -15119,7 +15025,6 @@ braqueuse
 braqueuses
 braquez
 braquèrent
-braqué
 braquée
 braquées
 braqués
@@ -15243,7 +15148,6 @@ brestois
 brestoise
 bretelle
 bretelles
-breton
 bretonnant
 bretonnants
 bretonne
@@ -15310,8 +15214,6 @@ bridgeait
 bridgeant
 bridgent
 bridgeons
-bridger
-bridges
 bridgeurs
 bridgeuse
 bridgez
@@ -15322,7 +15224,6 @@ bridé
 bridée
 bridées
 bridés
-brie
 briefe
 briefer
 briefera
@@ -15527,7 +15428,6 @@ brisées
 brisés
 britannique
 britanniques
-british
 brivadois
 brivadoise
 brize
@@ -15663,7 +15563,6 @@ bronzée
 bronzées
 bronzés
 brook
-brooks
 broquarts
 broque
 broques
@@ -15776,7 +15675,6 @@ broutèrent
 brouté
 broutée
 broutés
-browning
 brownings
 broya
 broyage
@@ -15887,7 +15785,6 @@ brusquons
 brusquât
 brusqué
 brusquée
-brut
 brutal
 brutale
 brutalement
@@ -16015,7 +15912,6 @@ budgétisation
 budgétivores
 bue
 bues
-buffalo
 buffet
 buffets
 buffle
@@ -16083,7 +15979,6 @@ bumper
 buna
 bungalow
 bungalows
-bunker
 bunkers
 bunraku
 buprestes
@@ -16105,7 +16000,6 @@ burent
 burette
 burettes
 burg
-burger
 burgers
 burgondes
 burgraviat
@@ -16133,7 +16027,6 @@ busard
 busards
 buse
 buses
-bush
 bushi
 bushman
 business
@@ -16231,8 +16124,6 @@ byronien
 bytes
 bytures
 byzantin
-byzantine
-byzantines
 byzantinisant
 byzantinisme
 byzantins
@@ -16359,7 +16250,6 @@ bâtonnée
 bâtons
 bâts
 bâté
-bâtés
 bègue
 bègues
 bé
@@ -16372,7 +16262,6 @@ béante
 béantes
 béants
 béarnais
-béarnaise
 béat
 béate
 béatement
@@ -16415,10 +16304,8 @@ bécoté
 bécotée
 bécotés
 bédane
-bédouin
 bédouine
 bédouines
-bédouins
 bédéphiles
 bédés
 bée
@@ -16481,7 +16368,6 @@ bénigne
 bénignement
 bénignes
 bénignité
-bénin
 béninois
 bénins
 bénir
@@ -16516,8 +16402,6 @@ bénouze
 bénédicité
 bénédicités
 bénédictin
-bénédictine
-bénédictines
 bénédictins
 bénédiction
 bénédictions
@@ -16566,7 +16450,6 @@ béret
 bérets
 béribéri
 bérullienne
-béryl
 béryllium
 béryls
 bérézina
@@ -16696,7 +16579,6 @@ cabillots
 cabine
 cabiner
 cabines
-cabinet
 cabinets
 cabochard
 cabocharde
@@ -16740,7 +16622,6 @@ cabrant
 cabre
 cabrent
 cabrer
-cabrera
 cabrerait
 cabrette
 cabri
@@ -16908,7 +16789,6 @@ cadencées
 cadencés
 cadet
 cadets
-cadette
 cadettes
 cadi
 cadmium
@@ -17013,7 +16893,6 @@ cafétéria
 cafétérias
 cagade
 cagades
-cage
 cageot
 cageots
 cages
@@ -17134,8 +17013,6 @@ cajolée
 cajolés
 cajou
 cajous
-cajun
-cajuns
 cake
 cake-walk
 cakes
@@ -17146,7 +17023,6 @@ calabraises
 calade
 calai
 calaient
-calais
 calaisiens
 calaison
 calait
@@ -17646,7 +17522,6 @@ campée
 campées
 campés
 campêche
-camus
 camuse
 camé
 camée
@@ -17738,8 +17613,6 @@ cancanière
 cancanières
 cancans
 cancel
-cancer
-cancers
 canche
 cancoillotte
 cancre
@@ -17766,7 +17639,6 @@ candidates
 candidats
 candidature
 candidatures
-candide
 candidement
 candides
 candidose
@@ -17836,7 +17708,6 @@ cannibalisme
 canné
 cannée
 cannées
-canon
 canoniale
 canoniales
 canonique
@@ -17906,7 +17777,6 @@ cantinière
 cantinières
 cantique
 cantiques
-canton
 cantonade
 cantonais
 cantonaise
@@ -18063,11 +17933,9 @@ capos
 capot
 capota
 capotaient
-capote
 capoter
 capotes
 capots
-capoté
 capotée
 cappa
 cappuccino
@@ -18488,9 +18356,7 @@ carmer
 carmes
 carmin
 carmina
-carmine
 carmins
-carminé
 carminée
 carminées
 carminés
@@ -18504,7 +18370,6 @@ carnassier
 carnassiers
 carnassière
 carnassières
-carnation
 carnaval
 carnavalesque
 carnavals
@@ -18521,7 +18386,6 @@ carnée
 carnées
 carnés
 carogne
-caroline
 carolines
 carolingien
 carolingienne
@@ -18595,7 +18459,6 @@ carrer
 carrerais
 carres
 carrick
-carrier
 carriers
 carriole
 carrioles
@@ -18635,7 +18498,6 @@ carte-clé
 carte-lettre
 cartel
 cartels
-carter
 carterie
 carters
 cartes
@@ -18729,7 +18591,6 @@ cascadas
 cascade
 cascadent
 cascader
-cascades
 cascadeur
 cascadeurs
 cascadeuse
@@ -18739,7 +18600,6 @@ cascara
 cascatelle
 cascatelles
 cascher
-case
 casemate
 casemates
 casent
@@ -18757,7 +18617,6 @@ casernés
 cases
 casette
 casettes
-cash
 casher
 cashmere
 casier
@@ -18890,7 +18749,6 @@ castille
 castine
 casting
 castings
-castor
 castors
 castrat
 castrateur
@@ -18913,7 +18771,6 @@ casuel
 casuistes
 casuistique
 casuistiques
-casé
 casée
 casées
 caséeuse
@@ -18932,10 +18789,8 @@ catadioptre
 catadioptres
 catafalque
 catafalques
-catalan
 catalane
 catalanes
-catalans
 catalauniques
 catalepsie
 catalepsies
@@ -19008,7 +18863,6 @@ catcheurs
 catcheuse
 catcheuses
 catché
-caterpillar
 catgut
 catguts
 cathare
@@ -19227,14 +19081,12 @@ cavum
 cavé
 cavée
 cavées
-cayenne
 caïd
 caïds
 caïman
 caïmans
 caïque
 caïques
-cañon
 ce
 ceci
 ceignait
@@ -19348,7 +19200,6 @@ centavo
 centavos
 centenaire
 centenaires
-centigrade
 centigrades
 centigrammes
 centile
@@ -19364,7 +19215,6 @@ centrafricain
 centrafricaine
 centrage
 centrait
-central
 centrale
 centrales
 centralisait
@@ -19625,7 +19475,6 @@ chaleureuses
 chaleureux
 chaleurs
 challenge
-challenger
 challengers
 challenges
 challengeur
@@ -19757,7 +19606,6 @@ champis
 champs
 champêtre
 champêtres
-chance
 chancel
 chancela
 chancelai
@@ -19992,7 +19840,6 @@ chapitré
 chapitrée
 chapitrées
 chapka
-chaplinesque
 chapon
 chapons
 chappe
@@ -20050,7 +19897,6 @@ charcutées
 charcutés
 chardon
 chardonay
-chardonnay
 chardonneret
 chardonnerets
 chardons
@@ -20107,7 +19953,6 @@ charlatanerie
 charlatanisme
 charlatanismes
 charlatans
-charleston
 charlot
 charlots
 charlottes
@@ -20465,7 +20310,6 @@ chaîné
 cheap
 check-list
 check-up
-cheddar
 cheddite
 cheese-cake
 cheese-cakes
@@ -20581,7 +20425,6 @@ cherchées
 cherchés
 chergui
 cherres
-cherry
 chers
 cherté
 chevai
@@ -20595,7 +20438,6 @@ chevalerie
 chevaleries
 chevalet
 chevalets
-chevalier
 chevaliers
 chevalin
 chevaline
@@ -20659,7 +20501,6 @@ chevreuils
 chevrier
 chevriers
 chevrière
-chevron
 chevronné
 chevronnée
 chevronnés
@@ -20683,7 +20524,6 @@ chewing-gum
 chewing-gums
 chez
 chez-soi
-chi
 chia
 chiader
 chiadé
@@ -20743,7 +20583,6 @@ chicanez
 chicanier
 chicaniers
 chicanière
-chicano
 chicanons
 chicanos
 chicané
@@ -20847,8 +20686,6 @@ chignole
 chignoles
 chignon
 chignons
-chihuahua
-chihuahuas
 chiites
 chiles
 chili
@@ -20873,7 +20710,6 @@ chimères
 chimérique
 chimériquement
 chimériques
-china
 chinaient
 chinait
 chinant
@@ -20934,7 +20770,6 @@ chipoteuse
 chipotez
 chipotons
 chipoté
-chippendale
 chippendales
 chips
 chipèrent
@@ -21327,7 +21162,6 @@ chrysanthèmes
 chrysolite
 chrysolithe
 chrysostome
-chrétien
 chrétien-démocrate
 chrétienne
 chrétiennement
@@ -21498,8 +21332,6 @@ chéneau
 chéneaux
 chéquier
 chéquiers
-chéri
-chérie
 chéries
 chérif
 chérifienne
@@ -21551,7 +21383,6 @@ chômez
 chômé
 chômée
 chômés
-ci
 ci-après
 ci-contre
 ci-dessous
@@ -22039,9 +21870,7 @@ clafoutis
 claie
 claies
 claim
-clair
 clair-obscur
-claire
 claire-voie
 clairement
 claires
@@ -22609,11 +22438,8 @@ clébards
 clématite
 clématites
 clémence
-clément
 clémente
 clémentes
-clémentine
-cléments
 clérical
 cléricale
 cléricales
@@ -22784,7 +22610,6 @@ cochée
 cochées
 cochés
 cocker
-cockney
 cockneys
 cockpit
 cocktail
@@ -22920,7 +22745,6 @@ cogiter
 cogito
 cogité
 cogna
-cognac
 cognacs
 cognai
 cognaient
@@ -23055,8 +22879,6 @@ coir
 cois
 coite
 coites
-coke
-cokes
 col
 col-de-cygne
 col-vert
@@ -23218,7 +23040,6 @@ colleuse
 colley
 colleys
 collez
-collier
 colliers
 colliez
 collignon
@@ -23295,11 +23116,9 @@ colombines
 colombins
 colombophile
 colombophilie
-colon
 colonel
 colonelle
 colonels
-colonial
 coloniale
 coloniales
 colonialisme
@@ -23406,7 +23225,6 @@ colposcopie
 cols
 cols-de-cygne
 cols-verts
-colt
 coltin
 coltina
 coltinage
@@ -23810,8 +23628,6 @@ communier
 communierons
 communieront
 communiez
-communion
-communions
 communiqua
 communiquai
 communiquaient
@@ -24671,7 +24487,6 @@ concordante
 concordantes
 concordants
 concordat
-concorde
 concordent
 concorder
 concordez
@@ -25839,7 +25654,6 @@ conspuer
 conspuèrent
 conspué
 conspués
-constable
 constamment
 constances
 constant
@@ -25932,7 +25746,6 @@ constituions
 constituons
 constitutif
 constitutifs
-constitution
 constitutionnaliste
 constitutionnalité
 constitutionnel
@@ -26281,8 +26094,6 @@ contiguë
 contiguës
 contiguïté
 continence
-continent
-continental
 continentale
 continentales
 continentaux
@@ -26682,7 +26493,6 @@ contrepèteries
 contrer
 contrerai
 contrerait
-contreras
 contreront
 contres
 contrescarpe
@@ -27636,7 +27446,6 @@ coruscant
 coruscante
 coruscants
 coruscation
-corvette
 corvettes
 corvéable
 corvée
@@ -27724,7 +27533,6 @@ cota
 cotait
 cotation
 cotations
-cote
 coteau
 coteaux
 cotent
@@ -27778,7 +27586,6 @@ cottes
 coturne
 cotylédons
 cotât
-coté
 cotée
 cotées
 cotés
@@ -28616,7 +28423,6 @@ cramée
 cramées
 cramés
 cran
-crane
 craniométrie
 craniotomie
 crans
@@ -28761,8 +28567,6 @@ crayonnés
 crayons
 crayons-feutres
 credo
-creek
-creeks
 crematorium
 crescendo
 cresson
@@ -29205,7 +29009,6 @@ croquées
 croqués
 crosne
 crosnes
-cross
 cross-country
 crosse
 crosser
@@ -29353,8 +29156,6 @@ crucifierez
 crucifieront
 crucifiez
 crucifix
-crucifixion
-crucifixions
 crucifié
 crucifiée
 crucifiées
@@ -29420,7 +29221,6 @@ crâna
 crânais
 crânait
 crânant
-crâne
 crânement
 crânent
 crâner
@@ -29434,7 +29234,6 @@ crânez
 crânien
 crânienne
 crâniens
-crâné
 crèche
 crèchent
 crèches
@@ -29470,7 +29269,6 @@ créatif
 créatifs
 créatine
 créatinine
-création
 créationnisme
 créations
 créative
@@ -29513,7 +29311,6 @@ crédule
 crédules
 crédulité
 crédulités
-crée
 créent
 créer
 créera
@@ -29556,8 +29353,6 @@ crénelée
 crénelées
 crénelés
 crénom
-créole
-créoles
 créolophone
 créons
 créosote
@@ -29623,10 +29418,8 @@ crétoise
 crétoises
 créât
 créèrent
-créé
 créée
 créées
-créés
 crêpage
 crêpages
 crêpaient
@@ -29646,7 +29439,6 @@ crêtaient
 crêtes
 crêtes-de-coq
 crêtions
-crêté
 crêtée
 crêtées
 crêtés
@@ -30011,7 +29803,6 @@ curatifs
 curative
 curatives
 curatrice
-curaçao
 curaçaos
 curcuma
 cure
@@ -30030,7 +29821,6 @@ curette
 curettes
 curial
 curiales
-curie
 curieuse
 curieusement
 curieuses
@@ -30042,7 +29832,6 @@ curistes
 curling
 curricula
 curriculum
-curry
 curseur
 cursif
 cursive
@@ -30126,7 +29915,6 @@ cyclone
 cyclones
 cyclonique
 cyclope
-cyclopes
 cyclopousses
 cyclopéen
 cyclopéenne
@@ -30283,7 +30071,6 @@ cégétistes
 céladon
 céleri
 céleris
-céleste
 célestes
 célestin
 célestins
@@ -30394,10 +30181,8 @@ cétone
 cévadille
 cévenol
 cézigue
-côlon
 cône
 cônes
-côte
 côtelette
 côtelettes
 côtelé
@@ -30423,7 +30208,6 @@ côtoyé
 côtoyée
 côtoyées
 côtoyés
-côté
 côtés
 d'
 d'abord
@@ -30498,10 +30282,8 @@ dais
 dakarois
 dakaroise
 dakin
-dakotas
 dal
 dalaï-lama
-dale
 dalinienne
 dallage
 dallages
@@ -30540,7 +30322,6 @@ damassé
 damassée
 damassées
 damassés
-dame
 dame-jeanne
 dament
 damer
@@ -30573,7 +30354,6 @@ damoiseau
 damoiselle
 damoiselles
 dams
-damé
 damée
 damées
 dan
@@ -30761,7 +30541,6 @@ delirium
 delphinidés
 delphinium
 delphiniums
-delta
 delta-plane
 deltaplane
 deltas
@@ -31043,7 +30822,6 @@ dentées
 dentés
 depuis
 der
-derby
 derbys
 derche
 derches
@@ -31072,7 +30850,6 @@ dernière
 dernière-née
 dernièrement
 dernières
-derrick
 derricks
 derrière
 derrières
@@ -31651,8 +31428,6 @@ diaprés
 diarrhée
 diarrhées
 diarrhéique
-diaspora
-diasporas
 diastole
 diastoles
 diastolique
@@ -31713,7 +31488,6 @@ die
 dieffenbachia
 dieppoise
 dieppoises
-diesel
 diesels
 dieu
 dieu-roi
@@ -32134,7 +31908,6 @@ dirlo
 dirlos
 dirons
 diront
-dis
 disaient
 disais
 disait
@@ -33007,7 +32780,6 @@ divinatoire
 divinatoires
 divinatrice
 divinatrices
-divine
 divinement
 divines
 divinisaient
@@ -33085,7 +32857,6 @@ divulgué
 divulguée
 divulguées
 divulgués
-dix
 dix-cors
 dix-huit
 dix-huitième
@@ -33093,7 +32864,6 @@ dix-neuf
 dix-neuvième
 dix-sept
 dix-septième
-dixieland
 dixit
 dixième
 dixièmement
@@ -33126,7 +32896,6 @@ djinns
 dm
 dna
 do
-doberman
 dobermans
 doc
 doche
@@ -33317,7 +33086,6 @@ dominicale
 dominicales
 dominicaux
 dominiez
-dominion
 dominions
 domino
 dominons
@@ -33352,8 +33120,6 @@ dompté
 domptée
 domptées
 domptés
-don
-dona
 donateur
 donateurs
 donation
@@ -33369,7 +33135,6 @@ donjon
 donjons
 donjuanesque
 donjuanisme
-donna
 donnai
 donnaient
 donnais
@@ -33378,9 +33143,7 @@ donnant
 donnant-donnant
 donnas
 donnassent
-donne
 donnent
-donner
 donnera
 donnerai
 donneraient
@@ -33404,14 +33167,12 @@ donnons
 donnâmes
 donnât
 donnèrent
-donné
 donnée
 données
 donnés
 donquichottesque
 donquichottesques
 donquichottisme
-dons
 dont
 donzelle
 donzelles
@@ -33429,7 +33190,6 @@ doping
 dopé
 dopée
 dopés
-dora
 dorade
 dorades
 dorage
@@ -33543,7 +33303,6 @@ dosé
 dosée
 dosées
 dosés
-dot
 dota
 dotaient
 dotait
@@ -33737,7 +33496,6 @@ doyen
 doyenne
 doyenné
 doyens
-doña
 drache
 drachme
 drachmes
@@ -34121,7 +33879,6 @@ durailles
 durait
 durale
 duralumin
-durant
 durassent
 durci
 durcie
@@ -34143,7 +33900,6 @@ dure
 dure-mère
 durement
 durent
-durer
 durera
 durerai
 dureraient
@@ -34839,7 +34595,6 @@ débâcles
 débâillonné
 débâté
 débâtées
-déc
 déca
 décabosser
 décacheta
@@ -37195,7 +36950,6 @@ dégénérât
 dégénéré
 dégénérée
 dégénérées
-dégénérés
 déhale
 déhaler
 déhalées
@@ -37397,7 +37151,6 @@ délesté
 délestée
 délestées
 délestés
-délia
 déliaient
 déliait
 déliant
@@ -39781,7 +39534,6 @@ désirons
 désirs
 désirât
 désiré
-désirée
 désirées
 désirés
 désiste
@@ -40789,7 +40541,6 @@ déçut
 déçûmes
 dîme
 dîmes
-dîna
 dînai
 dînaient
 dînais
@@ -40828,7 +40579,6 @@ dînèrent
 dîné
 dît
 dîtes
-dôle
 dôme
 dômes
 dôngs
@@ -40854,7 +40604,6 @@ ecclésiale
 ecclésiastique
 ecclésiastiques
 ecsta
-ecstasy
 ectasie
 ecthyma
 ectodermique
@@ -45341,7 +45090,6 @@ erré
 errés
 ers
 ersatz
-es
 esbaudir
 esbignais
 esbignait
@@ -45446,7 +45194,6 @@ escarre
 escarres
 eschatologie
 esche
-escher
 escient
 esclaffa
 esclaffai
@@ -45560,8 +45307,6 @@ esgourder
 esgourdes
 esgourdé
 esgourdée
-eskimo
-eskimos
 espace
 espace-temps
 espacement
@@ -45687,7 +45432,6 @@ esquinté
 esquintée
 esquintées
 esquintés
-esquire
 esquissa
 esquissai
 esquissaient
@@ -45871,7 +45615,6 @@ est-allemands
 est-ce
 est-ce-que
 est-ouest
-establishment
 estacade
 estacades
 estafette
@@ -45899,7 +45642,6 @@ estampée
 estancia
 estancias
 este
-ester
 esthète
 esthètes
 esthésiomètre
@@ -47882,7 +47624,6 @@ fagoté
 fagotée
 fagotées
 fagotés
-fahrenheit
 faiblard
 faiblarde
 faiblards
@@ -48115,7 +47856,6 @@ fangeuses
 fangeux
 fanion
 fanions
-fanny
 fanon
 fanons
 fans
@@ -48783,7 +48523,6 @@ fermières
 fermoir
 fermoirs
 fermons
-fermât
 fermèrent
 fermé
 fermée
@@ -48993,7 +48732,6 @@ feutrée
 feutrées
 feutrés
 feux
-fez
 fi
 fia
 fiabilité
@@ -49026,7 +48764,6 @@ fiascos
 fiasque
 fiasques
 fiassent
-fiat
 fibre
 fibres
 fibreuse
@@ -49954,7 +49691,6 @@ flinguât
 flingué
 flinguée
 flingués
-flint
 flip
 flip-flap
 flip-flop
@@ -50026,7 +49762,6 @@ floralies
 floraux
 flore
 florentin
-florentine
 florentines
 florentins
 florilège
@@ -50038,7 +49773,6 @@ florissant
 florissante
 florissantes
 florissants
-florès
 floréal
 flot
 flots
@@ -50408,7 +50142,6 @@ foncée
 foncées
 foncés
 fond
-fonda
 fondaient
 fondais
 fondait
@@ -51194,7 +50927,6 @@ foutues
 foutument
 foutus
 foutît
-fox
 fox-terrier
 fox-terriers
 fox-trot
@@ -51368,7 +51100,6 @@ francisques
 francisé
 francisés
 francité
-franco
 franco-africain
 franco-algérienne
 franco-allemand
@@ -51398,7 +51129,6 @@ franco-syrien
 franco-turque
 franco-vietnamien
 francomanie
-francophile
 francophiles
 francophilie
 francophobie
@@ -51477,7 +51207,6 @@ frappé
 frappée
 frappées
 frappés
-fraser
 frasque
 frasques
 frater
@@ -51610,7 +51339,6 @@ frelon
 frelons
 freluquet
 freluquets
-french
 fresque
 fresques
 fresquiste
@@ -51860,7 +51588,6 @@ frittés
 friture
 fritures
 friturier
-fritz
 frivole
 frivoles
 frivolité
@@ -51929,13 +51656,11 @@ froncés
 frondaient
 frondaison
 frondaisons
-fronde
 frondent
 frondes
 frondeur
 frondeurs
 frondeuse
-frondé
 front
 frontal
 frontale
@@ -52391,7 +52116,6 @@ furibonde
 furibondes
 furibonds
 furie
-furies
 furieuse
 furieusement
 furieuses
@@ -52614,7 +52338,6 @@ fécondés
 fécule
 féculent
 féculents
-fédéral
 fédérale
 fédérales
 fédéralisme
@@ -52798,7 +52521,6 @@ gabier
 gabiers
 gabion
 gabions
-gable
 gables
 gabonais
 gabonaise
@@ -52833,7 +52555,6 @@ gaffés
 gag
 gaga
 gagas
-gage
 gageaient
 gageons
 gager
@@ -52887,7 +52608,6 @@ gagnée
 gagnées
 gagnés
 gags
-gagé
 gagée
 gai
 gaie
@@ -52916,7 +52636,6 @@ gains
 gainé
 gainée
 gainées
-gainés
 gais
 gal
 gala
@@ -52953,7 +52672,6 @@ galbé
 galbée
 galbées
 galbés
-gale
 galerie
 galerie-refuge
 galeries
@@ -52993,7 +52711,6 @@ gallinacé
 galline
 gallique
 gallium
-gallo
 gallo-romain
 gallo-romains
 gallois
@@ -53199,7 +52916,6 @@ gantée
 gantées
 gantés
 ganymèdes
-gap
 gaperon
 gapette
 gapettes
@@ -53580,7 +53296,6 @@ gavé
 gavée
 gavées
 gavés
-gay
 gayac
 gays
 gaz
@@ -53734,7 +53449,6 @@ gentleman
 gentleman-farmer
 gentlemen
 gentlemen-farmers
-gentry
 gents
 genèse
 genévrier
@@ -53748,7 +53462,6 @@ gerbait
 gerbant
 gerbe
 gerbent
-gerber
 gerberais
 gerberas
 gerbes
@@ -53817,7 +53530,6 @@ gerris
 gerçait
 gerçures
 gestapiste
-gestapo
 gestation
 gestations
 geste
@@ -53862,7 +53574,6 @@ giaour
 giaours
 gibbeuse
 gibbeux
-gibbon
 gibbons
 gibbosité
 gibecière
@@ -54166,7 +53877,6 @@ glapit
 glaréole
 glas
 glasnost
-glass
 glasses
 glaucome
 glauque
@@ -54461,7 +54171,6 @@ godronnés
 godrons
 goglu
 gogo
-gogol
 gogols
 gogos
 gogs
@@ -54490,7 +54199,6 @@ goitre
 goitres
 goitreux
 gold
-golden
 goldens
 goldo
 goldos
@@ -54608,11 +54316,9 @@ gonzes
 gonzesse
 gonzesses
 gopak
-gopher
 gord
 gordien
 gordiens
-gore
 goret
 gorets
 gorge
@@ -54642,18 +54348,15 @@ gorille
 gorilles
 gosier
 gosiers
-gospel
 gosplan
 gosse
 gosseline
 gosselines
 gosses
-goth
 gotha
 gothas
 gothique
 gothiques
-goths
 goton
 gouache
 gouaches
@@ -54906,7 +54609,6 @@ grabuge
 gracia
 graciai
 gracias
-gracie
 gracier
 graciera
 gracierai
@@ -54923,7 +54625,6 @@ gracile
 graciles
 gracilité
 graciât
-gracié
 graciée
 graciés
 gradaille
@@ -55309,7 +55010,6 @@ graver
 graveraient
 graverais
 graverait
-graves
 graveur
 graveurs
 gravez
@@ -55365,8 +55065,6 @@ gravèrent
 gravé
 gravée
 gravées
-gravés
-gray
 grays
 grec
 grecque
@@ -55375,8 +55073,6 @@ grecs
 gredin
 gredine
 gredins
-green
-greens
 greffage
 greffaient
 greffais
@@ -55641,7 +55337,6 @@ grimaçants
 grimaçons
 griment
 grimer
-grimes
 grimoire
 grimoires
 grimpa
@@ -55683,7 +55378,6 @@ grimpés
 grimé
 grimée
 grimées
-grimés
 grince
 grincement
 grincements
@@ -55734,7 +55428,6 @@ grippes
 grippé
 grippée
 grippés
-gris
 gris-blanc
 gris-bleu
 gris-gris
@@ -56032,7 +55725,6 @@ grute
 grutier
 grutiers
 grutière
-grâce
 grâces
 grèbe
 grèbes
@@ -56058,7 +55750,6 @@ gréco-romaines
 gréco-romains
 gréement
 gréements
-gréer
 gréez
 grégaire
 grégeois
@@ -56103,7 +55794,6 @@ guanaco
 guanine
 guano
 guaracha
-guarani
 guatémaltèque
 guelfe
 guelfes
@@ -56507,7 +56197,6 @@ gâterait
 gâterie
 gâteries
 gâteront
-gâtes
 gâteuse
 gâteuses
 gâteux
@@ -56520,16 +56209,13 @@ gâtèrent
 gâté
 gâtée
 gâtées
-gâtés
 gèle
 gèlent
 gèlera
 gèlerai
 gèlerait
 gèles
-gène
 gènes
-gère
 gèrent
 géant
 géante
@@ -56756,7 +56442,6 @@ gérontisme
 gérontologie
 gérontologue
 gérontophiles
-géré
 gérée
 gérées
 gérés
@@ -56764,7 +56449,6 @@ gésier
 gésiers
 gésine
 gésir
-gêna
 gênaient
 gênais
 gênait
@@ -56772,7 +56456,6 @@ gênant
 gênante
 gênantes
 gênants
-gêne
 gênent
 gêner
 gênera
@@ -56791,7 +56474,6 @@ gênez
 gêniez
 gênons
 gênât
-gêné
 gênée
 gênées
 gênés
@@ -57013,7 +56695,6 @@ halait
 halal
 halant
 halcyon
-hale
 haleine
 haleines
 halent
@@ -57034,7 +56715,6 @@ halez
 half-track
 half-tracks
 halieutiques
-hall
 hallali
 halle
 hallebarde
@@ -57068,7 +56748,6 @@ halo
 halogène
 halogènes
 halogénure
-halon
 halons
 halopéridol
 halos
@@ -57089,7 +56768,6 @@ halètement
 halètements
 halètent
 halètes
-halé
 halée
 halés
 hamac
@@ -57114,7 +56792,6 @@ hampe
 hampes
 hamster
 hamsters
-han
 hanap
 hanaps
 hanche
@@ -57326,10 +57003,8 @@ harnois
 haro
 harpagon
 harpe
-harper
 harpes
 harpie
-harpies
 harpin
 harpions
 harpiste
@@ -57347,7 +57022,6 @@ harponnée
 harponnés
 harpons
 harpyes
-hart
 harts
 haruspices
 hasard
@@ -57514,8 +57188,6 @@ hectolitres
 hectomètres
 hein
 hello
-hellène
-hellènes
 hellénique
 helléniques
 helléniser
@@ -57524,7 +57196,6 @@ helléniste
 hellénistes
 hellénistique
 hellénistiques
-hellénisé
 helminthe
 helvelles
 helvète
@@ -57616,7 +57287,6 @@ herser
 herses
 hersé
 hersés
-hertz
 hertzienne
 hertziennes
 hertziens
@@ -57683,7 +57353,6 @@ hibiscus
 hibou
 hiboux
 hic
-hickory
 hidalgo
 hidalgos
 hideur
@@ -57695,8 +57364,6 @@ hideux
 hier
 high-life
 high-tech
-highlander
-highlanders
 higoumène
 hilaire
 hilarant
@@ -57812,8 +57479,6 @@ hitlériennes
 hitlériens
 hitlérisme
 hits
-hittite
-hittites
 hiv
 hiver
 hivernage
@@ -58015,7 +57680,6 @@ honnêtes
 honnêteté
 honora
 honorabilité
-honorable
 honorablement
 honorables
 honorai
@@ -58057,8 +57721,6 @@ hooligan
 hooligans
 hop
 hopak
-hopi
-hopis
 hoplite
 hoquet
 hoqueta
@@ -58238,7 +57900,6 @@ hourras
 hourvari
 hourvaris
 housards
-house
 house-boat
 house-boats
 houseau
@@ -58277,10 +57938,8 @@ huchet
 hue
 huer
 huez
-hugh
 hugolien
 hugoliens
-huguenot
 huguenote
 huilai
 huilait
@@ -58361,7 +58020,6 @@ humble
 humblement
 humbles
 humbug
-hume
 humecta
 humectage
 humectai
@@ -58431,7 +58089,6 @@ humoristiques
 humour
 humus
 humèrent
-humé
 humée
 humérale
 humérus
@@ -58440,7 +58097,6 @@ hune
 hunes
 hunier
 huniers
-hunter
 huppe
 huppé
 huppée
@@ -58482,7 +58138,6 @@ hurlé
 hurlée
 hurlées
 hurlés
-huron
 huronne
 hurrah
 hurrahs
@@ -58594,7 +58249,6 @@ hygrométrie
 hygrométrique
 hygrométriques
 hylémorphique
-hymen
 hymne
 hymnes
 hyménoptère
@@ -58778,9 +58432,7 @@ hâbleur
 hâbleurs
 hâlait
 hâlant
-hâle
 hâles
-hâlé
 hâlée
 hâlées
 hâlés
@@ -58816,7 +58468,6 @@ hâves
 hèle
 hère
 hères
-hé
 héberge
 hébergea
 hébergeai
@@ -59112,7 +58763,6 @@ iambique
 iambiques
 ibex
 ibis
-ibo
 iboga
 ibère
 ibères
@@ -59485,7 +59135,6 @@ imagé
 imagée
 imagées
 imagés
-imam
 imams
 iman
 imbaisable
@@ -60536,7 +60185,6 @@ inavoué
 inavouée
 inavouées
 inavoués
-inca
 incalculable
 incalculables
 incandescence
@@ -60594,7 +60242,6 @@ incarnées
 incarnés
 incartade
 incartades
-incas
 incassable
 incassables
 incendia
@@ -61349,7 +60996,6 @@ indulgents
 induré
 indurée
 indurées
-indus
 industrialisation
 industrialiser
 industrialisé
@@ -62187,7 +61833,6 @@ innervé
 innocemment
 innocence
 innocences
-innocent
 innocentait
 innocentant
 innocente
@@ -62309,7 +61954,6 @@ inquiets
 inquilisme
 inquisiteur
 inquisiteurs
-inquisition
 inquisitionner
 inquisitions
 inquisitive
@@ -63175,7 +62819,6 @@ intermédiaire
 intermédiaires
 internat
 international
-internationale
 internationalement
 internationales
 internationalisation
@@ -63192,7 +62835,6 @@ interne
 internement
 interner
 internes
-internet
 internez
 interniste
 interné
@@ -64110,7 +63752,6 @@ ippon
 ipse
 ipéca
 ipécas
-ira
 irai
 iraient
 irais
@@ -64138,7 +63779,6 @@ iridium
 iridologie
 iriez
 irions
-iris
 irisaient
 irisait
 irisant
@@ -64172,7 +63812,6 @@ ironiste
 ironisé
 irons
 iront
-iroquois
 iroquoise
 irradia
 irradiaient
@@ -64341,7 +63980,6 @@ irrévérencieuse
 irrévérencieusement
 irrévérencieuses
 irrévérencieux
-isabelle
 isard
 isards
 isatis
@@ -64416,7 +64054,6 @@ israélien
 israélienne
 israéliennes
 israéliens
-israélite
 israélites
 israélo-arabe
 israélo-syrienne
@@ -64512,20 +64149,15 @@ jachère
 jachères
 jacinthe
 jacinthes
-jack
 jacket
 jackets
 jackpot
 jacks
-jacobin
 jacobine
 jacobins
-jacobite
 jacobites
 jacobées
 jacot
-jacquard
-jacqueline
 jacquemart
 jacquemarts
 jacqueries
@@ -64556,7 +64188,6 @@ jaffa
 jaffas
 jaffe
 jaffer
-jaguar
 jaguarondi
 jaguars
 jailli
@@ -64722,7 +64353,6 @@ jasmin
 jasmins
 jaspaient
 jaspe
-jasper
 jaspin
 jaspinaient
 jaspinais
@@ -64774,7 +64404,6 @@ jaunisses
 jaunit
 jaunâtre
 jaunâtres
-java
 javanais
 javanaise
 javanaises
@@ -64803,17 +64432,14 @@ je-m'en-foutisme
 je-m'en-foutiste
 je-m'en-foutistes
 je-ne-sais-quoi
-jean
 jean-foutre
 jean-le-blanc
 jeanneton
 jeannettes
 jeannot
 jeans
-jeep
 jeeps
 jellaba
-jenny
 jerez
 jerk
 jerrican
@@ -64822,8 +64448,6 @@ jerricanes
 jerricans
 jerrycan
 jerrycans
-jersey
-jerseys
 jet
 jet-set
 jet-stream
@@ -64906,19 +64530,15 @@ jingle
 jingles
 jinjin
 jiu-jitsu
-jivaro
 joaillerie
 joaillier
 joailliers
-job
 jobard
 jobardes
 jobardise
 jobards
-jobs
 jociste
 jocistes
-jockey
 jockeys
 jocko
 jocrisse
@@ -64993,7 +64613,6 @@ jolie
 jolies
 joliesse
 joliesses
-joliet
 joliette
 joliment
 jolis
@@ -65325,10 +64944,6 @@ jungien
 jungiens
 jungle
 jungles
-junior
-juniors
-junker
-junkers
 junkie
 junkies
 junky
@@ -65409,7 +65024,6 @@ juste-milieu
 justement
 justes
 justesse
-justice
 justices
 justiciable
 justiciables
@@ -65472,7 +65086,6 @@ jèze
 jèzes
 jéjunale
 jéjunum
-jéroboam
 jéroboams
 jérémiade
 jérémiades
@@ -65500,7 +65113,6 @@ kafir
 kafkaïen
 kaftan
 kaftans
-kaiser
 kaki
 kakis
 kala-azar
@@ -65536,7 +65148,6 @@ karaokés
 karaté
 karatéka
 karatékas
-karen
 karité
 karma
 karmique
@@ -65558,8 +65169,6 @@ kawa
 kayac
 kayak
 kayakiste
-kazakh
-kazakhs
 kebab
 kebabs
 kebla
@@ -65582,12 +65191,9 @@ keum
 keums
 khalife
 khamsin
-khan
 khanat
 khans
 khat
-khazar
-khmer
 khmère
 khâgne
 khâgnes
@@ -65666,7 +65272,6 @@ kiosk
 kiosks
 kiosque
 kiosques
-kip
 kipa
 kippa
 kipper
@@ -65677,7 +65282,6 @@ kirghize
 kirghizes
 kirs
 kirsch
-kit
 kitch
 kitchenette
 kits
@@ -65715,7 +65319,6 @@ koala
 koalas
 kobold
 kobolds
-kohl
 kola
 kolatiers
 kolkhoze
@@ -65779,7 +65382,6 @@ kébour
 kébours
 kéfir
 kéfirs
-kényan
 képi
 képis
 kérabau
@@ -65792,7 +65394,6 @@ l'
 l'un
 l'une
 l-dopa
-la
 la-la-la
 labbe
 labbes
@@ -65913,7 +65514,6 @@ ladrerie
 ladreries
 ladres
 lads
-lady
 ladys
 lagan
 lagon
@@ -66061,7 +65661,6 @@ lamentais
 lamentait
 lamentant
 lamentation
-lamentations
 lamente
 lamentent
 lamenter
@@ -66131,7 +65730,6 @@ lamé
 lamée
 lamées
 lamés
-lance
 lance-engins
 lance-flamme
 lance-flammes
@@ -66181,12 +65779,10 @@ lancine
 lanciné
 lancions
 lancèrent
-lancé
 lancée
 lancées
 lancéolés
 lancés
-land
 landais
 landaise
 landaises
@@ -66445,7 +66041,6 @@ laryngoscopie
 laryngé
 laryngée
 larynx
-las
 lasagne
 lasagnes
 lascar
@@ -66459,7 +66054,6 @@ lascivité
 lascivités
 laser
 lasers
-lassa
 lassai
 lassaient
 lassais
@@ -66500,7 +66094,6 @@ latents
 latex
 laticlave
 latifundistes
-latin
 latine
 latines
 latinisaient
@@ -66514,7 +66107,6 @@ latinités
 latino-américain
 latino-américaine
 latino-américains
-latins
 latitude
 latitudes
 latrine
@@ -66649,7 +66241,6 @@ laïcs
 laïque
 laïques
 laïusse
-le
 leader
 leaders
 leadership
@@ -66681,7 +66272,6 @@ lemming
 lemmings
 lendemain
 lendemains
-lent
 lente
 lentement
 lentes
@@ -66694,14 +66284,12 @@ lentilles
 lentisque
 lentisques
 lento
-lents
 lepton
 leptonique
 leptons
 lequel
 lerch
 lerche
-les
 lesbianisme
 lesbien
 lesbienne
@@ -66728,7 +66316,6 @@ lessivés
 lest
 leste
 lestement
-lester
 lestera
 lesterait
 lestes
@@ -66790,7 +66377,6 @@ levaient
 levain
 levais
 levait
-levant
 levante
 levantin
 levantines
@@ -66910,7 +66496,6 @@ libérai
 libéraient
 libérais
 libérait
-libéral
 libérale
 libéralement
 libérales
@@ -66999,7 +66584,6 @@ licteurs
 licéité
 lido
 lidocaïne
-lie
 lie-de-vin
 lied
 lieder
@@ -67117,7 +66701,6 @@ lilliputienne
 lilliputiens
 lillois
 lilloise
-lima
 limace
 limaces
 limage
@@ -67133,7 +66716,6 @@ limaçons
 limbe
 limbes
 limbique
-limbo
 lime
 liment
 limer
@@ -67178,7 +66760,6 @@ limités
 limoge
 limogeage
 limoger
-limoges
 limogé
 limon
 limonade
@@ -67194,7 +66775,6 @@ limonier
 limonière
 limons
 limoselle
-limousin
 limousine
 limousines
 limousins
@@ -67388,7 +66968,6 @@ lissées
 lissés
 liste
 listel
-lister
 listeria
 listes
 listez
@@ -67528,12 +67107,10 @@ livrés
 livèche
 liâmes
 liât
-liège
 lièges
 lièrent
 lièvre
 lièvres
-lié
 liée
 liées
 liégeois
@@ -67706,7 +67283,6 @@ lolos
 lombaire
 lombaires
 lombalgie
-lombard
 lombarde
 lombardes
 lombardo
@@ -67721,7 +67297,6 @@ londonienne
 londoniennes
 londoniens
 londrès
-long
 long-courrier
 long-courriers
 long-métrage
@@ -67809,10 +67384,8 @@ loquette
 loqué
 loqués
 loran
-lord
 lord-maire
 lordose
-lords
 lorette
 lorettes
 lorgna
@@ -67838,7 +67411,6 @@ loriot
 loriots
 loris
 lorrain
-lorraine
 lorraines
 lorrains
 lors
@@ -67851,7 +67423,6 @@ losangée
 losangés
 loser
 losers
-lot
 loterie
 loteries
 loti
@@ -67945,7 +67516,6 @@ loufoqueries
 loufoques
 louftingue
 louions
-louis
 louis-philippard
 louis-philipparde
 louis-philippards
@@ -68005,7 +67575,6 @@ lourde
 lourdement
 lourder
 lourderie
-lourdes
 lourdeur
 lourdeurs
 lourdingue
@@ -68014,7 +67583,6 @@ lourds
 lourdé
 lourdée
 lourdées
-lourdés
 loustic
 loustics
 loute
@@ -68048,10 +67616,8 @@ lovaient
 lovais
 lovait
 lovant
-love
 lovent
 lover
-lové
 lovée
 lovées
 lovés
@@ -68128,7 +67694,6 @@ luiraient
 luirait
 luire
 luirent
-luis
 luisaient
 luisait
 luisance
@@ -68140,7 +67705,6 @@ luisants
 luise
 luisent
 luit
-lulu
 lulus
 lumbago
 lumbagos
@@ -68190,7 +67754,6 @@ lupanar
 lupanars
 lupin
 lupins
-lupus
 lur
 lurent
 lurex
@@ -68333,7 +67896,6 @@ lymphomes
 lymphopénie
 lymphosarcome
 lymphoïde
-lynch
 lynchage
 lynchages
 lynchait
@@ -68366,7 +67928,6 @@ lysergique
 lysimaque
 lysine
 lysosomes
-là
 là-bas
 là-dedans
 là-dehors
@@ -68426,7 +67987,6 @@ lèches
 lègue
 lèpre
 lèpres
-lès
 lèse
 lèse-majesté
 lève
@@ -68500,7 +68060,6 @@ légende
 légender
 légendes
 légendée
-léger
 légers
 légifère
 légiférait
@@ -68580,7 +68139,6 @@ léniniste
 léninistes
 lénitive
 lénitives
-léonard
 léonin
 léonine
 léonins
@@ -68628,7 +68186,6 @@ léthargie
 léthargies
 léthargique
 léthargiques
-léviathan
 lévitation
 lévite
 lévitent
@@ -68781,7 +68338,6 @@ mademoiselles
 madone
 madones
 madrague
-madras
 madre
 madrier
 madriers
@@ -68805,13 +68361,10 @@ maffiosi
 mafflu
 mafflue
 mafflus
-mafia
-mafias
 mafieuse
 mafieuses
 mafieux
 mafiosi
-mafioso
 maganer
 magasin
 magasinage
@@ -68935,10 +68488,8 @@ magouilleurs
 magouillez
 magouillé
 magret
-magyar
 magyare
 magyares
-magyars
 mah-jong
 maharadja
 maharadjah
@@ -68988,7 +68539,6 @@ maigrissez
 maigrit
 mail
 mail-coach
-mailer
 mailing
 maillait
 maille
@@ -69081,7 +68631,6 @@ majeures
 majeurs
 majo
 majolique
-major
 major-général
 majora
 majoral
@@ -69112,7 +68661,6 @@ mal-baisée
 mal-pensante
 mal-pensants
 mal-être
-malabar
 malabars
 malachite
 malade
@@ -69180,7 +68728,6 @@ malcontent
 malcontents
 maldonne
 maldonnes
-male
 malencontre
 malencontres
 malencontreuse
@@ -69309,7 +68856,6 @@ malséance
 malséant
 malséante
 malt
-malta
 maltais
 maltaises
 maltraitaient
@@ -69430,7 +68976,6 @@ mandale
 mandales
 mandant
 mandants
-mandarin
 mandarine
 mandarines
 mandarinier
@@ -69628,7 +69173,6 @@ manigancée
 manigançaient
 manigançais
 manigançait
-manilla
 manille
 manilles
 manilleurs
@@ -69786,7 +69330,6 @@ manucuré
 manucurée
 manucurées
 manucurés
-manuel
 manuelle
 manuellement
 manuelles
@@ -69815,7 +69358,6 @@ manège
 manèges
 manécanterie
 manégés
-maori
 maorie
 maos
 maous
@@ -69891,7 +69433,6 @@ marante
 marasme
 marasmes
 marasquin
-marathon
 marathonien
 marathonienne
 marathons
@@ -69977,7 +69518,6 @@ marcheriez
 marcherions
 marcherons
 marcheront
-marches
 marcheur
 marcheurs
 marcheuse
@@ -69991,8 +69531,6 @@ marchât
 marchèrent
 marché
 marchées
-marchés
-marconi
 marcotin
 marcotte
 marcs
@@ -70011,7 +69549,6 @@ mareyeuses
 margarine
 margaux
 margay
-marge
 margeait
 margelle
 margelles
@@ -70050,7 +69587,6 @@ margraviat
 marguerites
 marguillier
 marguilliers
-maria
 mariable
 mariachi
 mariachis
@@ -70066,7 +69602,6 @@ marias
 mariassent
 marida
 maridas
-marie
 marie-couche-toi-là
 marie-jeanne
 marie-louise
@@ -70095,9 +69630,7 @@ marihuana
 mariions
 marijuana
 marimba
-marin
 marin-pêcheur
-marina
 marinade
 marinades
 marinage
@@ -70105,20 +69638,16 @@ marinaient
 marinait
 marinant
 marinas
-marine
 mariner
 marinera
-marines
 maringoins
 marinier
 mariniers
 marinière
 marinières
 marins
-mariné
 marinée
 marinées
-marinés
 mariol
 mariole
 marioles
@@ -70143,19 +69672,15 @@ marivaudant
 marivauder
 mariât
 marièrent
-marié
 mariée
 mariées
 mariés
 marjolaine
-mark
 marker
 marketing
 marketings
-marks
 marle
 marles
-marlin
 marlou
 marloupin
 marloupinerie
@@ -70211,18 +69736,15 @@ marmousets
 marna
 marnaise
 marnait
-marne
 marnent
 marner
 marnes
 marneuse
 marnières
-marné
 marocain
 marocaine
 marocaines
 marocains
-maronite
 maronites
 maronner
 maronné
@@ -70264,16 +69786,13 @@ marqueront
 marques
 marqueterie
 marqueteries
-marquette
 marqueté
 marquetées
 marquetés
 marqueur
 marqueurs
-marquez
 marquiez
 marquions
-marquis
 marquisat
 marquisats
 marquise
@@ -70324,11 +69843,8 @@ marrons
 marré
 marrée
 marrés
-mars
 marsaules
 marseillais
-marseillaise
-marseillaises
 marshal
 marshals
 marsouin
@@ -70359,7 +69875,6 @@ martelé
 martelée
 martelées
 martelés
-martial
 martiale
 martiales
 martialités
@@ -70368,12 +69883,10 @@ martien
 martienne
 martiennes
 martiens
-martin
 martin-pêcheur
 martine
 martinet
 martinets
-martinez
 martingale
 martingales
 martini
@@ -70433,7 +69946,6 @@ marée
 marées
 marémotrice
 mas
-masaï
 mascara
 mascarade
 mascarades
@@ -70518,7 +70030,6 @@ masseraient
 masserais
 masseras
 masserez
-masses
 massettes
 masseur
 masseurs
@@ -70542,15 +70053,12 @@ massèrent
 massé
 massée
 massées
-massés
 mastaba
 mastabas
 mastar
 mastard
 mastards
 mastectomie
-master
-masters
 mastic
 masticage
 masticateurs
@@ -70684,7 +70192,6 @@ matins
 matinée
 matinées
 matis
-matisse
 matité
 matière
 matières
@@ -70863,9 +70370,6 @@ maximum
 maximums
 maxis
 maxiton
-maya
-mayas
-mayo
 mayonnaise
 mayonnaises
 mazagran
@@ -70949,17 +70453,14 @@ mecklembourgeois
 mecs
 mecton
 mectons
-media
 medicine-ball
 medium
 meeting
 meetings
-meiji
 meilleur
 meilleure
 meilleures
 meilleurs
-melba
 melkites
 melliflues
 mellifère
@@ -71186,7 +70687,6 @@ menèrent
 mené
 menée
 menées
-menés
 mer
 mer-air
 mercanti
@@ -71266,7 +70766,6 @@ merveilleuses
 merveilleux
 merveillosité
 mes
-mesa
 mescal
 mescaline
 mesclun
@@ -71302,7 +70801,6 @@ messianisme
 messidor
 messie
 messies
-messieurs
 messieurs-dames
 messine
 messire
@@ -71448,7 +70946,6 @@ mexicain
 mexicaine
 mexicaines
 mexicains
-mexico
 mezcal
 mezza-voce
 mezzanine
@@ -71931,7 +71428,6 @@ milanaises
 milans
 mildiou
 mile
-miles
 milice
 milices
 milicien
@@ -71979,7 +71475,6 @@ millefeuille
 millefeuilles
 millenium
 milles
-millet
 milli
 milliaire
 milliard
@@ -72036,13 +71531,11 @@ mimer
 mimerai
 mimerait
 mimes
-mimi
 mimique
 mimiques
 mimis
 mimodrames
 mimolette
-mimosa
 mimosas
 mimosées
 mimâmes
@@ -72105,7 +71598,6 @@ mineur
 mineure
 mineures
 mineurs
-ming
 mini
 mini-chaîne
 mini-jupe
@@ -72228,7 +71720,6 @@ minés
 mioche
 mioches
 miquette
-mira
 mirabelle
 mirabelles
 mirabellier
@@ -72270,7 +71761,6 @@ mirliflore
 mirliton
 mirlitons
 mirmidon
-miro
 mirobolant
 mirobolante
 mirobolantes
@@ -72329,7 +71819,6 @@ misogyne
 misogynes
 misogynie
 misons
-miss
 missel
 missels
 missent
@@ -72346,7 +71835,6 @@ missionnés
 missions
 missive
 missives
-mister
 mistigri
 mistigris
 mistonne
@@ -72373,7 +71861,6 @@ miséricordieuse
 miséricordieusement
 miséricordieuses
 miséricordieux
-mit
 mita
 mitaine
 mitaines
@@ -72488,15 +71975,12 @@ ml
 mlle
 mm
 mme
-mn
 mnémonique
 mnémoniques
 mnémotechnie
 mnémotechnique
 mnésiques
-mob
 mobil-home
-mobile
 mobiles
 mobilier
 mobiliers
@@ -72811,7 +72295,6 @@ mollets
 mollette
 mollettes
 molli
-mollie
 mollir
 mollis
 mollissaient
@@ -72906,7 +72389,6 @@ mondiaux
 mondovision
 mondée
 mongo
-mongol
 mongole
 mongoles
 mongolie
@@ -72917,7 +72399,6 @@ mongoliens
 mongolique
 mongoliques
 mongoloïde
-mongols
 moniale
 moniales
 moniteur
@@ -73045,8 +72526,6 @@ monotype
 monoxyde
 monoxyle
 monseigneur
-monsieur
-monsignor
 monsignore
 monstrance
 monstrances
@@ -73082,7 +72561,6 @@ montant
 montante
 montantes
 montants
-monte
 monte-charge
 monte-charges
 monte-en-l'air
@@ -73170,10 +72648,8 @@ montures
 montâmes
 montât
 montèrent
-monté
 montée
 montées
-monténégrin
 monténégrines
 montés
 monument
@@ -73241,7 +72717,6 @@ morainiques
 moral
 morale
 moralement
-morales
 moralisante
 moralisateur
 moralisateurs
@@ -73348,7 +72823,6 @@ mordue
 mordues
 mordus
 mordît
-more
 moreau
 morelle
 mores
@@ -73419,15 +72893,12 @@ morillon
 morillons
 morlingue
 morlingues
-mormon
 mormone
 mormones
-mormons
 morne
 mornement
 mornes
 mornifle
-moro
 morose
 morosement
 moroses
@@ -73448,7 +72919,6 @@ morpions
 mors
 morsure
 morsures
-mort
 mort-aux-rats
 mort-né
 mort-née
@@ -73853,7 +73323,6 @@ moutardier
 moutards
 moutardé
 moutier
-mouton
 moutonnaient
 moutonnait
 moutonnant
@@ -74191,7 +73660,6 @@ muscadelle
 muscadet
 muscadin
 muscadine
-muscat
 muscats
 musclant
 muscle
@@ -74209,7 +73677,6 @@ musculature
 musculeuse
 musculeuses
 musculeux
-muse
 museau
 museaux
 muselait
@@ -74491,7 +73958,6 @@ mâchée
 mâchés
 mâconnaise
 mâconnaises
-mâle
 mâles
 mânes
 mât
@@ -74522,7 +73988,6 @@ mèneras
 mènerez
 mènerons
 mèneront
-mènes
 mère
 mère-grand
 mère-patrie
@@ -74619,7 +74084,6 @@ médecine
 médecine-ball
 médecines
 médecins
-média
 médian
 médiane
 médianes
@@ -74742,7 +74206,6 @@ médoc
 médocs
 médulla
 médullaire
-médusa
 médusait
 médusant
 méduse
@@ -75284,7 +74747,6 @@ même
 mêmement
 mêmes
 mîmes
-mît
 môle
 môles
 môme
@@ -75320,7 +74782,6 @@ mûrit
 mûron
 mûrs
 n'
-na
 nabab
 nababs
 nabi
@@ -75439,12 +74900,10 @@ napolitain
 napolitaine
 napolitaines
 napolitains
-napoléon
 napoléonien
 napoléonienne
 napoléoniennes
 napoléoniens
-napoléons
 nappa
 nappage
 nappaient
@@ -75565,7 +75024,6 @@ natation
 natatoire
 natif
 natifs
-nation
 national
 national-socialisme
 national-socialiste
@@ -75615,7 +75073,6 @@ naturalistes
 naturalisé
 naturalisée
 naturalisés
-nature
 naturel
 naturelle
 naturellement
@@ -75650,15 +75107,12 @@ nauséeuses
 nauséeux
 nautes
 nautile
-nautilus
 nautique
 nautiques
 nautonier
 nautoniers
 navaja
 navajas
-navajo
-navajos
 naval
 navale
 navales
@@ -75727,11 +75181,9 @@ nay
 nazaréen
 naze
 nazes
-nazi
 nazie
 nazies
 nazillons
-nazis
 nazisme
 naît
 naîtra
@@ -75750,7 +75202,6 @@ naïvement
 naïves
 naïveté
 naïvetés
-ne
 nec
 neck
 nectar
@@ -75758,7 +75209,6 @@ nectarine
 nectarines
 nef
 nefs
-negro
 neige
 neigeait
 neiger
@@ -75939,7 +75389,6 @@ new-yorkaises
 news
 ney
 nez
-ni
 nia
 niable
 niai
@@ -75965,7 +75414,6 @@ nibergue
 nicaraguayen
 nicaraguayenne
 nicaraguayens
-nice
 nicet
 nicha
 nichaient
@@ -76036,10 +75484,7 @@ nigelle
 night-club
 night-clubs
 niguedouille
-nigérian
 nigériane
-nigérians
-nigérien
 nigériens
 nihilisme
 nihiliste
@@ -76072,7 +75517,6 @@ nipper
 nippes
 nippez
 nippo
-nippon
 nippone
 nippones
 nipponne
@@ -76093,9 +75537,7 @@ niquons
 niqué
 niquée
 niqués
-nirvana
 nirvanas
-nirvâna
 nitratant
 nitrate
 nitrates
@@ -76144,7 +75586,6 @@ nobiliaire
 nobiliaires
 nobilitas
 noblaillon
-noble
 noblement
 nobles
 noblesse
@@ -76412,7 +75853,6 @@ nordiste
 nordistes
 noria
 norias
-normal
 normale
 normalement
 normales
@@ -76429,7 +75869,6 @@ normalisée
 normalisées
 normalisés
 normalité
-normand
 normande
 normandes
 normands
@@ -76618,7 +76057,6 @@ noué
 nouée
 nouées
 noués
-nova
 novateur
 novateurs
 novation
@@ -76660,9 +76098,6 @@ noyèrent
 noyé
 noyée
 noyées
-noyés
-noël
-noëls
 nu
 nu-propriétaire
 nu-tête
@@ -76838,7 +76273,6 @@ nègre
 nègres
 nèpe
 nèpes
-né
 néandertalien
 néandertaliens
 néanderthalien
@@ -76985,15 +76419,12 @@ négociée
 négociées
 négociés
 négresse
-négresses
 négrier
 négriers
 négril
 négrillon
 négrillons
-négritude
 négrière
-négro
 négrophile
 négrophiles
 négroïde
@@ -77008,7 +76439,6 @@ nénuphar
 nénuphars
 néné
 nénés
-néo
 néo-barbares
 néo-classique
 néo-colonialisme
@@ -77509,7 +76939,6 @@ occasionnée
 occasionnées
 occasionnés
 occasions
-occidental
 occidentale
 occidentales
 occidentalisation
@@ -77603,7 +77032,6 @@ octant
 octante
 octave
 octaves
-octavia
 octavie
 octavo
 octet
@@ -77940,7 +77368,6 @@ olifant
 oligarchie
 oligo-éléments
 olivaies
-olive
 oliveraie
 oliveraies
 olives
@@ -77973,7 +77400,6 @@ oléiculteurs
 oléine
 oléoduc
 oléoducs
-omani
 ombelle
 ombelles
 ombellifères
@@ -78042,7 +77468,6 @@ omnibus
 omnidirectionnel
 omnidirectionnelle
 omnipotence
-omnipotent
 omnipotente
 omnipotentes
 omniprésence
@@ -78272,7 +77697,6 @@ opposeront
 opposes
 opposez
 opposions
-opposition
 oppositionnel
 oppositionnelle
 oppositions
@@ -78414,7 +77838,6 @@ opérée
 opérées
 opérés
 or
-oracle
 oracles
 orage
 orages
@@ -78432,7 +77855,6 @@ oranais
 oranaise
 orang-outan
 orang-outang
-orange
 orangeade
 orangeades
 oranger
@@ -78445,7 +77867,6 @@ oranges
 orangistes
 orangs-outangs
 orangs-outans
-orangé
 orangée
 orangées
 orangés
@@ -78637,14 +78058,12 @@ orgueilleux
 orgueils
 orgues
 oribus
-orient
 orienta
 orientable
 orientai
 orientaient
 orientais
 orientait
-oriental
 orientale
 orientales
 orientalisme
@@ -78932,7 +78351,6 @@ oto-rhino-laryngologiste
 oto-rhinos
 otoscope
 otospongiose
-ottoman
 ottomane
 ottomanes
 ottomans
@@ -79262,7 +78680,6 @@ oxalate
 oxer
 oxfordien
 oxfordiennes
-oxfords
 oxhydrique
 oxo
 oxonienne
@@ -79299,7 +78716,6 @@ oïl
 où
 p.
 p.m.
-pa
 pacage
 pacages
 pacas
@@ -79388,7 +78804,6 @@ pagayez
 pagayèrent
 pagayé
 pagaïe
-page
 pageais
 pageait
 pageant
@@ -79410,7 +78825,6 @@ pagodon
 pagure
 pagures
 pagus
-pagé
 pagée
 pagés
 paie
@@ -79575,7 +78989,6 @@ palmaire
 palmarès
 palmas
 palme
-palmer
 palmeraie
 palmeraies
 palmes
@@ -79687,7 +79100,6 @@ pamplemoussier
 pamplemoussiers
 pampre
 pampres
-pan
 pana
 panachage
 panachait
@@ -79702,8 +79114,6 @@ panacées
 panade
 panades
 panais
-panama
-panamas
 panamienne
 panamiens
 panaméen
@@ -79855,7 +79265,6 @@ panthère
 panthères
 panthéisme
 panthéiste
-panthéon
 panthéons
 pantin
 pantins
@@ -80535,7 +79944,6 @@ parlés
 parme
 parmentier
 parmentures
-parmesan
 parmesane
 parmi
 parmélies
@@ -80628,7 +80036,6 @@ parsemé
 parsemée
 parsemées
 parsemés
-parsi
 parsème
 parsèment
 part
@@ -80858,7 +80265,6 @@ parût
 pas
 pas-de-porte
 pas-je
-pascal
 pascale
 pascales
 pascalien
@@ -80956,7 +80362,6 @@ passiflore
 passifs
 passim
 passing
-passion
 passionna
 passionnai
 passionnaient
@@ -80984,7 +80389,6 @@ passionnée
 passionnées
 passionnément
 passionnés
-passions
 passive
 passivement
 passiver
@@ -81040,7 +80444,6 @@ pastourelle
 pastourelles
 pastèque
 pastèques
-pat
 patache
 patachon
 patafiole
@@ -81636,8 +81039,6 @@ pelures
 pelvien
 pelvienne
 pelvis
-pelé
-pelée
 pelées
 pelés
 pembina
@@ -81749,7 +81150,6 @@ pennes
 pennies
 pennon
 pennons
-penny
 pennées
 penon
 pensa
@@ -81893,7 +81293,6 @@ perchait
 perche
 perchent
 percher
-percheron
 percheronne
 percheronnes
 percherons
@@ -82088,7 +81487,6 @@ perlé
 perlée
 perlées
 perlés
-perm
 permafrost
 permane
 permanence
@@ -82692,8 +82090,6 @@ philharmonique
 philhellène
 philhellènes
 philippin
-philippine
-philippines
 philippins
 philistin
 philistins
@@ -82741,7 +82137,6 @@ phobies
 phobique
 phobiques
 phocéenne
-phoenix
 phonatoire
 phone
 phones
@@ -82849,7 +82244,6 @@ photos
 photosensibilité
 photosensible
 photosensibles
-photostat
 photosynthèse
 phototaxie
 phototype
@@ -82979,7 +82373,6 @@ pianiste
 pianistes
 piano
 piano-bar
-pianola
 pianos
 pianota
 pianotage
@@ -83392,7 +82785,6 @@ pintade
 pintades
 pintait
 pinte
-pinter
 pintes
 pinté
 pintée
@@ -83598,7 +82990,6 @@ pirouetter
 pirouettes
 pis
 pis-aller
-pisa
 pisan
 pisans
 piscicole
@@ -83868,7 +83259,6 @@ placardé
 placardée
 placardées
 placardés
-place
 placebo
 placebos
 placement
@@ -83907,7 +83297,6 @@ placiez
 placions
 placoplâtre
 placèrent
-placé
 placée
 placées
 placés
@@ -84324,7 +83713,6 @@ play
 play-back
 play-boy
 play-boys
-playboy
 playmate
 playmates
 playon
@@ -85034,7 +84422,6 @@ polarité
 polars
 polder
 polders
-pole
 polenta
 poli
 police
@@ -85066,7 +84453,6 @@ polios
 polir
 poliras
 polis
-polish
 polissage
 polissages
 polissaient
@@ -85088,7 +84474,6 @@ polissonnes
 polissons
 polissure
 polit
-politburo
 politesse
 politesses
 politicard
@@ -85138,7 +84523,6 @@ pollué
 polluée
 polluées
 pollués
-polo
 poloche
 polochon
 polochons
@@ -85267,7 +84651,6 @@ pommé
 pommée
 pommées
 pommés
-pompadour
 pompage
 pompai
 pompaient
@@ -85322,7 +84705,6 @@ poméranienne
 poméraniennes
 poméraniens
 ponant
-ponce
 ponceau
 ponceaux
 poncer
@@ -85358,7 +84740,6 @@ ponctué
 ponctuée
 ponctuées
 ponctués
-poncé
 poncée
 poncées
 poncés
@@ -85449,7 +84830,6 @@ pop
 pop-club
 pop-corn
 popaul
-pope
 popeline
 popes
 popistes
@@ -85616,7 +84996,6 @@ portemanteau
 portemanteaux
 portement
 portent
-porter
 portera
 porterai
 porteraient
@@ -85785,7 +85164,6 @@ possédé
 possédée
 possédées
 possédés
-post
 post-apocalyptique
 post-empire
 post-hypnotique
@@ -86099,7 +85477,6 @@ poulpes
 pouls
 poumon
 poumons
-pound
 pounds
 poupard
 poupards
@@ -86692,7 +86069,6 @@ primée
 primées
 primés
 prin
-prince
 prince-de-galles
 prince-évêque
 princeps
@@ -87257,7 +86633,6 @@ progénitures
 prohibait
 prohibe
 prohibent
-prohibition
 prohibitive
 prohibé
 prohibée
@@ -87793,11 +87168,9 @@ protestai
 protestaient
 protestais
 protestait
-protestant
 protestante
 protestantes
 protestantisme
-protestants
 protestataires
 protestation
 protestations
@@ -87943,7 +87316,6 @@ provenant
 provende
 provenir
 provenu
-provençal
 provençale
 provençales
 provençaux
@@ -87951,7 +87323,6 @@ proverbe
 proverbes
 proverbial
 proverbiale
-providence
 providentiel
 providentielle
 providentiellement
@@ -88045,7 +87416,6 @@ prud'homme
 prud'hommes
 prude
 prudemment
-prudence
 prudences
 prudent
 prudente
@@ -88716,7 +88086,6 @@ présidant
 préside
 présidence
 présidences
-président
 président-directeur
 présidente
 présidentes
@@ -88726,7 +88095,6 @@ présidentiel
 présidentielle
 présidentielles
 présidentiels
-présidents
 présidents-directeurs
 présider
 présidera
@@ -89122,7 +88490,6 @@ psychotiques
 psychotoniques
 psychotrope
 psychotropes
-psyché
 psychédélique
 psychédéliques
 psychés
@@ -89132,7 +88499,6 @@ ptosis
 ptyx
 ptérodactyle
 ptérodactyles
-pu
 pua
 puaient
 puais
@@ -89236,7 +88602,6 @@ pudique
 pudiquement
 pudiques
 pue
-pueblo
 puent
 puer
 puera
@@ -89373,7 +88738,6 @@ punaisé
 punaisée
 punaisées
 punaisés
-punch
 puncheur
 punching-ball
 punchs
@@ -89627,7 +88991,6 @@ pythagoricien
 pythagoriques
 pythie
 pythies
-python
 pythonisse
 pythons
 pyxides
@@ -89681,8 +89044,6 @@ pâquerette
 pâquerettes
 pâques
 pâquis
-pât
-pâte
 pâtes
 pâteuse
 pâteusement
@@ -89724,7 +89085,6 @@ pâturer
 pâtures
 pâturin
 pâturé
-pâté
 pâtée
 pâtées
 pâtés
@@ -89732,7 +89092,6 @@ pâtît
 pèche
 pèchent
 pègre
-pèle
 pèlent
 pèlerai
 pèlerin
@@ -89759,7 +89118,6 @@ pèserait
 pèseras
 pèseront
 pèses
-pète
 pète-sec
 pètent
 pètes
@@ -90169,7 +89527,6 @@ pétasse
 pétassent
 pétasses
 pétaudière
-péter
 pétera
 péterai
 péterais
@@ -90283,7 +89640,6 @@ pétunez
 pétunia
 pétunias
 pétuné
-pété
 pétéchiale
 pétéchie
 pétéchies
@@ -90318,8 +89674,6 @@ pêchées
 pêchés
 pêle-mêle
 pêne
-pôle
-pôles
 pûmes
 pût
 pûtes
@@ -90809,7 +90163,6 @@ quotidiens
 quotient
 quotients
 quotité
-québécois
 québécoise
 quémanda
 quémandaient
@@ -90865,7 +90218,6 @@ raban
 rabane
 rabanes
 rabans
-rabat
 rabat-joie
 rabats
 rabattable
@@ -91807,7 +91159,6 @@ rallège
 ralléger
 rallégé
 ram
-rama
 ramage
 ramageait
 ramager
@@ -93678,7 +93029,6 @@ reconstituée
 reconstituées
 reconstitués
 reconstructeur
-reconstruction
 reconstructions
 reconstructrice
 reconstruira
@@ -94184,7 +93534,6 @@ rediriez
 redirige
 rediriger
 redirigé
-redis
 redisais
 redisait
 redisant
@@ -94506,7 +93855,6 @@ reformait
 reformant
 reformassent
 reformater
-reformation
 reforme
 reforment
 reformer
@@ -95296,7 +94644,6 @@ remarquais
 remarquait
 remarquant
 remarquas
-remarque
 remarquent
 remarquer
 remarquera
@@ -95316,7 +94663,6 @@ remarquons
 remarquâmes
 remarquât
 remarquèrent
-remarqué
 remarquée
 remarquées
 remarqués
@@ -95779,8 +95125,6 @@ renais
 renaissaient
 renaissais
 renaissait
-renaissance
-renaissances
 renaissant
 renaissante
 renaissantes
@@ -96357,8 +95701,6 @@ renâcles
 renâclez
 renâclions
 renâclé
-rené
-renée
 renégat
 renégate
 renégats
@@ -96906,7 +96248,6 @@ représentatif
 représentatifs
 représentation
 représentations
-représentative
 représentatives
 représente
 représentent
@@ -96998,8 +96339,6 @@ repêchée
 repêchées
 repêchés
 requalifier
-requiem
-requiems
 requiers
 requiert
 requin
@@ -98369,9 +97708,7 @@ ricanèrent
 ricané
 ricassant
 ricasser
-richard
 richarde
-richards
 riche
 richelieus
 richement
@@ -98398,7 +97735,6 @@ rida
 ridaient
 ridait
 ridant
-ride
 rideau
 rideaux
 ridelle
@@ -98433,7 +97769,6 @@ ridiculisés
 ridiculités
 ridule
 ridules
-ridé
 ridée
 ridées
 ridés
@@ -98755,8 +98090,6 @@ rivets
 rivette
 riveté
 rivetées
-riviera
-rivieras
 rivière
 rivières
 rivoir
@@ -98778,7 +98111,6 @@ robe
 rober
 robes
 robette
-robin
 robinet
 robinets
 robinetterie
@@ -98824,8 +98156,6 @@ rocheuse
 rocheuses
 rocheux
 rochiers
-roché
-rock
 rock'n'roll
 rock-'n-roll
 rocker
@@ -98909,7 +98239,6 @@ romain
 romaine
 romaines
 romains
-roman
 roman-feuilleton
 roman-fleuve
 roman-photo
@@ -98928,8 +98257,6 @@ romancées
 romande
 romane
 romanes
-romanesque
-romanesques
 romani
 romanichel
 romanichelle
@@ -98939,7 +98266,6 @@ romanisation
 romanistes
 romanité
 romanos
-romans
 romans-feuilletons
 romans-photos
 romanticisme
@@ -99119,7 +98445,6 @@ roquette
 roquettes
 rorqual
 rorquals
-rosa
 rosace
 rosaces
 rosages
@@ -99128,7 +98453,6 @@ rosaires
 rosat
 rosbif
 rosbifs
-rose
 rose-croix
 rose-thé
 roseaux
@@ -99146,7 +98470,6 @@ rosi
 rosicrucien
 rosicrucienne
 rosicruciens
-rosie
 rosier
 rosiers
 rosies
@@ -99183,7 +98506,6 @@ rostre
 rostres
 rosâtre
 rosâtres
-rosé
 rosée
 rosées
 roséole
@@ -99569,7 +98891,6 @@ roux
 roué
 rouée
 roués
-royal
 royale
 royalement
 royales
@@ -99645,7 +98966,6 @@ rues
 ruffian
 ruffians
 rufian
-rugby
 rugbyman
 rugbymen
 rugi
@@ -99777,7 +99097,6 @@ rusera
 ruserai
 ruserais
 ruses
-rush
 rushes
 russe
 russes
@@ -100744,7 +100063,6 @@ réfléchît
 réforma
 réformateur
 réformateurs
-réformation
 réforme
 réformer
 réformera
@@ -101722,7 +101040,6 @@ résistai
 résistaient
 résistais
 résistait
-résistance
 résistances
 résistant
 résistante
@@ -101855,7 +101172,6 @@ résumés
 résurgence
 résurgences
 résurgente
-résurrection
 résurrections
 réséda
 résédas
@@ -102023,7 +101339,6 @@ réunifier
 réunifié
 réunifiée
 réunifiées
-réunion
 réunionnais
 réunionnite
 réunions
@@ -102247,7 +101562,6 @@ révulsés
 révèle
 révèlent
 révèles
-révère
 révèrent
 révéla
 révélai
@@ -102257,8 +101571,6 @@ révélait
 révélant
 révélateur
 révélateurs
-révélation
-révélations
 révélatrice
 révélatrices
 révéler
@@ -102288,14 +101600,12 @@ révérenciel
 révérencieuse
 révérencieusement
 révérencieux
-révérend
 révérende
 révérendissime
 révérends
 révérer
 révérerait
 révérons
-révéré
 révérée
 rééchelonnement
 réécoutais
@@ -102368,7 +101678,6 @@ réévalués
 rêche
 rêches
 rênes
-rêva
 rêvai
 rêvaient
 rêvais
@@ -102479,7 +101788,6 @@ sabbatique
 sabbatiques
 sabbats
 sabelles
-sabin
 sabines
 sabins
 sabir
@@ -102552,7 +101860,6 @@ saboulés
 sabra
 sabrait
 sabrant
-sabre
 sabrent
 sabrer
 sabrerai
@@ -102566,7 +101873,6 @@ sabretaches
 sabreur
 sabreurs
 sabrez
-sabré
 sabrée
 sabrées
 sabrés
@@ -102886,7 +102192,6 @@ saisonnières
 saisons
 saisît
 sait
-saki
 saké
 sakés
 sala
@@ -102911,7 +102216,6 @@ salamalecs
 salamandre
 salamandres
 salami
-salamis
 salanque
 salant
 salants
@@ -102923,7 +102227,6 @@ salarier
 salarié
 salariée
 salariés
-salas
 salat
 salaud
 salauds
@@ -103116,8 +102419,6 @@ sambo
 samedi
 samedis
 samizdats
-samoan
-samoans
 samouraï
 samouraïs
 samovar
@@ -103179,7 +102480,6 @@ sandres
 sandwich
 sandwiches
 sandwichs
-sang
 sang-froid
 sangla
 sanglai
@@ -103251,7 +102551,6 @@ sans-pareil
 sanscrit
 sanscrite
 sanscrits
-sanskrit
 sansonnet
 sansonnets
 santal
@@ -103810,7 +103109,6 @@ savourèrent
 savouré
 savourée
 savourés
-savoyard
 savoyarde
 savoyardes
 savoyards
@@ -103821,10 +103119,8 @@ saxifragacées
 saxifrage
 saxifrages
 saxo
-saxon
 saxonne
 saxonnes
-saxons
 saxophone
 saxophones
 saxophoniste
@@ -104007,7 +103303,6 @@ schlingues
 schlitte
 schmecte
 schnaps
-schnauzer
 schnick
 schnitzel
 schnock
@@ -104153,7 +103448,6 @@ scoops
 scooter
 scooters
 scope
-scopes
 scopie
 scopitones
 scopolamine
@@ -104163,27 +103457,22 @@ scores
 scories
 scorpion
 scorpions
-scotch
 scotch-terrier
 scotchais
 scotcher
-scotches
 scotchons
 scotchs
 scotché
 scotchée
 scotchées
-scotchés
 scotomisant
 scotomiser
 scoubidou
 scoubidous
 scoumoune
-scout
 scoute
 scoutisme
 scouts
-scrabble
 scratch
 scratcher
 scratching
@@ -104302,7 +103591,6 @@ scéniques
 scénographe
 scénographie
 scénographique
-se
 seaborgium
 seau
 seaux
@@ -104397,7 +103685,6 @@ secrétaient
 secrétaire
 secrétairerie
 secrétaires
-secrétariat
 secrétariats
 secréter
 secrété
@@ -104458,7 +103745,6 @@ seille
 seilles
 seillon
 sein
-seine
 seing
 seins
 seize
@@ -104588,7 +103874,6 @@ semées
 semés
 sen
 senestre
-senior
 seniors
 senne
 sens
@@ -104827,7 +104112,6 @@ serpette
 serpillière
 serpillières
 serpolet
-serra
 serrage
 serrai
 serraient
@@ -104955,7 +104239,6 @@ ses
 session
 sessions
 sesterces
-set
 sets
 setter
 setters
@@ -104979,7 +104262,6 @@ sevrer
 sevré
 sevrée
 sevrées
-sevrés
 sex-appeal
 sex-shop
 sex-shops
@@ -105019,10 +104301,8 @@ seyantes
 seyants
 señor
 shabbat
-shah
 shahs
 shake-hand
-shaker
 shakespearien
 shakespearienne
 shakespeariens
@@ -105045,12 +104325,10 @@ shampouineuses
 shampouiné
 shanghaien
 shanghaiens
-shantung
 shed
 shekels
 sheriff
 sherpas
-sherry
 shiatsu
 shift
 shilling
@@ -105094,7 +104372,6 @@ shootée
 shootés
 shopping
 shoppings
-short
 shorts
 show
 show-business
@@ -105110,7 +104387,6 @@ shunter
 shérif
 shérifs
 shôgun
-si
 siamois
 siamoise
 siamoises
@@ -105171,7 +104447,6 @@ siennoise
 siennoises
 siens
 sierra
-sierras
 siesta
 siestant
 sieste
@@ -105487,14 +104762,12 @@ singeaient
 singeait
 singeant
 singent
-singer
 singerie
 singeries
 singes
 singiez
 single
 singles
-singleton
 singularisait
 singularise
 singulariser
@@ -105553,7 +104826,6 @@ sinécures
 sionisme
 sioniste
 sionistes
-sioux
 siphon
 siphonnage
 siphonnait
@@ -105564,7 +104836,6 @@ siphonnée
 siphonnés
 siphons
 sipo
-sir
 sirdar
 sire
 sires
@@ -105746,7 +105017,6 @@ sloop
 sloughi
 slovaque
 slovaques
-slovène
 slow
 slows
 slug
@@ -106146,7 +105416,6 @@ soma
 somalien
 somalienne
 somaliens
-somalis
 somatique
 somatiques
 somatisant
@@ -106191,7 +105460,6 @@ sommait
 sommant
 sommation
 sommations
-somme
 sommeil
 sommeilla
 sommeillaient
@@ -106221,7 +105489,6 @@ sommité
 sommités
 sommons
 sommèrent
-sommé
 sommée
 sommés
 somnambulant
@@ -106260,7 +105527,6 @@ somptueuses
 somptueux
 somptuosité
 somptuosités
-son
 sonagramme
 sonar
 sonars
@@ -107344,7 +106610,6 @@ souvinssent
 souvint
 souvlaki
 souvînt
-soviet
 soviets
 soviétique
 soviétiques
@@ -107435,7 +106700,6 @@ spatulée
 spatulées
 spatulés
 speakeasy
-speaker
 speakerine
 speakerines
 speakers
@@ -107495,7 +106759,6 @@ sphincter
 sphincters
 sphinge
 sphinges
-sphinx
 sphygmomanomètre
 sphère
 sphères
@@ -107628,7 +106891,6 @@ spring
 springer
 sprinkler
 sprinklers
-sprint
 sprinta
 sprintait
 sprintant
@@ -107929,13 +107191,11 @@ steppers
 steppes
 stercoraire
 stercoraires
-sterling
 sternal
 sternale
 sternes
 sterno-cléido-mastoïdien
 sternum
-stetson
 steward
 stick
 sticker
@@ -108008,7 +107268,6 @@ stockée
 stockées
 stockés
 stoker
-stokes
 stomacal
 stomacale
 stomacales
@@ -108016,7 +107275,6 @@ stomacaux
 stomates
 stomie
 stomoxys
-stone
 stones
 stop
 stoppa
@@ -108051,7 +107309,6 @@ store
 stores
 story-board
 story-boards
-stout
 stoïcien
 stoïciens
 stoïcisme
@@ -108743,7 +108000,6 @@ sucez
 sucra
 sucrait
 sucrant
-sucre
 sucrent
 sucrer
 sucrerait
@@ -108757,7 +108013,6 @@ sucriers
 sucrins
 sucrière
 sucrières
-sucré
 sucrée
 sucrées
 sucrés
@@ -108794,7 +108049,6 @@ sudoripare
 sudoripares
 sudète
 sudètes
-sue
 suent
 suer
 suerai
@@ -108804,7 +108058,6 @@ suerte
 sues
 sueur
 sueurs
-suez
 suffi
 sufficit
 suffira
@@ -109048,7 +108301,6 @@ sumérien
 sunlight
 sunlights
 sunna
-sunnites
 suons
 super
 super-espion
@@ -109091,7 +108343,6 @@ superlatif
 superlatifs
 superlative
 superlativement
-superman
 supermarché
 supermarchés
 supermen
@@ -110163,7 +109414,6 @@ suçotent
 suçoter
 suçoté
 suède
-sué
 suédine
 suédois
 suédoise
@@ -110176,7 +109426,6 @@ svelte
 sveltes
 sveltesse
 svp
-swahili
 sweat-shirt
 sweater
 sweaters
@@ -110427,7 +109676,6 @@ sèmeront
 sèmes
 sève
 sèves
-sèvres
 séance
 séances
 séant
@@ -110652,15 +109900,11 @@ séminales
 séminariste
 séminaristes
 séminaux
-séminole
-séminoles
 séminome
 sémiologie
 sémiologue
 sémiotique
 sémiotiques
-sémite
-sémites
 sémitique
 sémitiques
 sénat
@@ -110867,8 +110111,6 @@ tabatière
 tabatières
 tabellion
 tabellions
-tabernacle
-tabernacles
 tabla
 tablais
 tablant
@@ -111281,7 +110523,6 @@ tannante
 tannantes
 tanne
 tannent
-tanner
 tannerai
 tannerie
 tannes
@@ -111451,7 +110692,6 @@ taquins
 taquiné
 taquinée
 taquoir
-tara
 tarabiscot
 tarabiscotages
 tarabiscoté
@@ -111669,8 +110909,6 @@ tatami
 tatamis
 tatane
 tatanes
-tatar
-tatars
 tatas
 tatillon
 tatillonne
@@ -111813,7 +111051,6 @@ technicienne
 techniciens
 technicité
 technico-commerciaux
-technicolor
 technique
 techniquement
 techniques
@@ -111881,7 +111118,6 @@ teintées
 teintés
 tek
 tel
-tell
 telle
 tellement
 telles
@@ -111894,7 +111130,6 @@ tem
 tempera
 tempes
 tempi
-temple
 temples
 templier
 templiers
@@ -112180,7 +111415,6 @@ ternissant
 ternisse
 ternissent
 ternit
-terra
 terrage
 terrai
 terraient
@@ -112233,7 +111467,6 @@ terreuse
 terreuses
 terreux
 terrez
-terri
 terrible
 terriblement
 terribles
@@ -112267,7 +111500,6 @@ terrine
 terrines
 territoire
 territoires
-territorial
 territoriale
 territorialement
 territoriales
@@ -112346,17 +111578,13 @@ testées
 testés
 tette
 teuf-teuf
-teuton
 teutonique
 teutoniques
 teutonne
 teutonnes
-teutons
 tex
-texan
 texane
 texanes
-texans
 texte
 textes
 textile
@@ -112384,17 +111612,14 @@ thanatologie
 thanatologique
 thanatopraxie
 thanatos
-thanksgiving
 thatchériennes
 thaumaturge
 thaumaturges
 thaumaturgie
-thaï
 thaïe
 thaïlandais
 thaïlandaise
 thaïlandaises
-thaïs
 thermal
 thermale
 thermales
@@ -112418,7 +111643,6 @@ thermomètres
 thermonucléaire
 thermonucléaires
 thermorégulateur
-thermos
 thermosensible
 thermostat
 thermostats
@@ -112441,7 +111665,6 @@ thoracotomie
 thorax
 thorine
 thoron
-thrace
 thraces
 thrill
 thriller
@@ -112873,12 +112096,10 @@ tissé
 tissée
 tissées
 tissés
-titan
 titane
 titanesque
 titanesques
 titanique
-titans
 titi
 titilla
 titillaient
@@ -113058,7 +112279,6 @@ toléré
 tolérée
 tolérées
 tolérés
-tom
 tom-pouce
 tom-tom
 toma
@@ -115164,7 +114384,6 @@ tricycles
 tricycliste
 tricéphale
 tricératops
-trident
 tridents
 tridi
 tridimensionnel
@@ -116283,7 +115502,6 @@ tus
 tussent
 tussilage
 tussor
-tut
 tutelle
 tuteur
 tuteurs
@@ -116313,7 +115531,6 @@ tutoyé
 tutoyée
 tutoyés
 tutrice
-tutu
 tutus
 tutute
 tutélaire
@@ -116341,7 +115558,6 @@ tué
 tuée
 tuées
 tués
-tweed
 tweeds
 twill
 twin-set
@@ -116446,7 +115662,6 @@ tâtaient
 tâtais
 tâtait
 tâtant
-tâte
 tâtent
 tâter
 tâtera
@@ -116479,7 +115694,6 @@ tâtonné
 tâtonnée
 tâtons
 tâtèrent
-tâté
 tâtés
 tète
 tètent
@@ -116661,7 +115875,6 @@ télésurveillance
 télétexte
 télétravail
 télétravailleuse
-télétype
 télétypes
 télévangéliste
 télévangélistes
@@ -116770,7 +115983,6 @@ tétine
 tétines
 tétins
 téton
-tétons
 tétra
 tétrachlorure
 tétracycline
@@ -116823,7 +116035,6 @@ tôlière
 tôt
 tôt-fait
 tûmes
-tût
 ubac
 ubique
 ubiquiste
@@ -116968,10 +116179,8 @@ unilatéraux
 uniment
 uninominal
 uninominales
-union
 unioniste
 unionistes
-unions
 uniprix
 unique
 uniquement
@@ -117452,7 +116661,6 @@ valence
 valencien
 valencienne
 valent
-valentine
 valentinien
 valet
 valetaille
@@ -117560,7 +116768,6 @@ vampirisée
 vampirisées
 vamps
 vampé
-van
 vanadium
 vandale
 vandales
@@ -117740,7 +116947,6 @@ vase
 vasectomie
 vaseliner
 vaselinez
-vaseliné
 vaser
 vases
 vaseuse
@@ -118089,7 +117295,6 @@ ventôse
 venu
 venue
 venues
-venus
 ver
 verbal
 verbale
@@ -118116,7 +117321,6 @@ verbosités
 verdelet
 verdeur
 verdeurs
-verdi
 verdict
 verdicts
 verdie
@@ -118741,8 +117945,6 @@ vigueur
 vigueurs
 viguier
 viguiers
-viking
-vikings
 vil
 vilain
 vilaine
@@ -118762,13 +117964,11 @@ vilipender
 vilipendé
 vilipendées
 vilipendés
-villa
 village
 villageois
 villageoise
 villageoises
 villages
-villas
 ville
 ville-champignon
 ville-dortoir
@@ -118843,7 +118043,6 @@ viocard
 viocque
 viocs
 viol
-viola
 violacer
 violacé
 violacée
@@ -118876,7 +118075,6 @@ violerait
 violeras
 violeront
 violes
-violet
 violeta
 violets
 violette
@@ -119010,7 +118208,6 @@ virées
 virés
 vis
 vis-à-vis
-visa
 visage
 visages
 visagiste
@@ -119337,7 +118534,6 @@ voguaient
 voguais
 voguait
 voguant
-vogue
 voguent
 voguer
 voguera
@@ -119348,7 +118544,6 @@ voguerons
 vogues
 voguions
 voguons
-vogué
 voici
 voie
 voient
@@ -119726,7 +118921,6 @@ voyageait
 voyageant
 voyagent
 voyageons
-voyager
 voyagera
 voyagerai
 voyagerais
@@ -120144,7 +119338,6 @@ walkyrie
 wallaby
 wallon
 wallonne
-walter
 wapiti
 wapitis
 warning
@@ -120157,12 +119350,8 @@ water-closet
 water-polo
 waterman
 waterproof
-waters
-watt
 wattman
-watts
 wax
-web
 webcam
 week-end
 week-ends
@@ -120170,9 +119359,7 @@ weimarienne
 weltanschauung
 welter
 welters
-western
 western-spaghetti
-westerns
 westphalien
 westphaliennes
 wharf
@@ -120244,7 +119431,6 @@ yakuzas
 yali
 yalis
 yama
-yang
 yanquis
 yaourt
 yaourtières
@@ -120263,7 +119449,6 @@ yeuse
 yeuses
 yeux
 yeux-radars
-yiddish
 yin
 ylang-ylang
 yo-yo
@@ -120291,7 +119476,6 @@ yoyo
 yoyos
 ypérite
 yu
-yuan
 yuans
 yucca
 yuccas
@@ -120334,10 +119518,7 @@ zeb
 zef
 zelle
 zemstvo
-zen
-zeppelin
 zeppelins
-zest
 zeste
 zester
 zestes
@@ -120399,7 +119580,6 @@ zinzolin
 zip
 zippa
 zippait
-zipper
 zippé
 zircon
 zirconium
@@ -120497,7 +119677,6 @@ zygomatique
 zygomatiques
 zygote
 zyklon
-zzz
 zzzz
 zèbre
 zèbrent
@@ -120595,13 +119774,9 @@ zézettes
 âpretés
 âtre
 âtres
-ça
 çruti
-çà
 ère
 ères
-ès
-ève
 ébahi
 ébahie
 ébahies
@@ -122336,7 +121511,6 @@ zézettes
 élevées
 élevés
 élia
-élias
 éliciter
 élie
 éligibilité
@@ -122392,7 +121566,6 @@ zézettes
 élisais
 élisait
 élisant
-élise
 élisent
 élisez
 élit
@@ -122712,7 +121885,6 @@ zézettes
 émincées
 émincés
 éminemment
-éminence
 éminences
 éminent
 éminente
@@ -123303,7 +122475,6 @@ zézettes
 épique
 épiques
 épis
-épiscopal
 épiscopale
 épiscopales
 épiscopalien
@@ -124739,7 +123910,6 @@ zézettes
 éviscérer
 éviscérée
 éviscérés
-évita
 évitable
 évitables
 évitai

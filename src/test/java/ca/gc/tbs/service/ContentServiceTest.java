@@ -136,6 +136,28 @@ class ContentServiceTest {
   }
 
   @Test
+  void peelHashesPersonalNamesThatAreAlsoOrdinaryWords() {
+    CleanupWords words = new CleanupWords();
+    words.init();
+    var service = new ContentService(badWords, words, nameFinder);
+
+    assertThat(words.containsWord("teacher")).isTrue();
+    assertThat(words.containsWord("john")).isFalse();
+    assertThat(words.containsWord("smith")).isFalse();
+    assertThat(words.containsWord("marie")).isFalse();
+    assertThat(words.containsWord("jean")).isFalse();
+
+    assertThat(service.cleanNames("John Smith called.", List.of(new NameSpan(0, 10))))
+        .isEqualTo("########## called.");
+    assertThat(service.cleanNames("Marie Jean called.", List.of(new NameSpan(0, 10))))
+        .isEqualTo("########## called.");
+    assertThat(
+            service.cleanNames(
+                "I met Prince Edward Island Sarah there.", List.of(new NameSpan(6, 32))))
+        .isEqualTo("I met Prince Edward Island ##### there.");
+  }
+
+  @Test
   void peelAllowedMatchIgnoresCaseButNotAccents() {
     when(badWords.getAllowedWords()).thenReturn(Set.of("josé", "rene"));
 
