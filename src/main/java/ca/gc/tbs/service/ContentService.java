@@ -1,26 +1,19 @@
 package ca.gc.tbs.service;
 
-import jakarta.annotation.PostConstruct;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
-import opennlp.tools.namefind.NameFinderME;
-import opennlp.tools.namefind.TokenNameFinderModel;
-import opennlp.tools.tokenize.TokenizerME;
-import opennlp.tools.tokenize.TokenizerModel;
-import opennlp.tools.util.Span;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 
-@Service
+/**
+ * Not a component: the viewer never creates one, so it starts without the GLiNER model. The cron
+ * job declares it as a bean.
+ */
 public class ContentService {
   private static final Logger logger = LoggerFactory.getLogger(ContentService.class);
 
@@ -69,10 +62,6 @@ public class ContentService {
       Pattern.compile(
           "(?i)\\b(?:street|avenue|road|drive|boulevard|lane|court|place|terrace|parkway|circle|highway|way|loop|trail|pike|row|crescent|close|point|green|grove|gate|heights|landing|link|manor|park|ridge|rise|square|view|walk|crossing|meadow|garden|gardens|glen|heath|hollow|knoll|mews|village|shore|shores|hill|hills|acres|valley|rue|chemin|route|terrasse|rang|promenade|cours|voie|terrain|all[ée]e?|st|ave|av|av\\.|rd|dr|blvd|boul|boul\\.|ln|ct|pl|ter|terr|pkwy|cir|ci|hwy|wy|trl|cres|cr|cl|pt|gr|gv|ga|ht|hts|ld|lk|mr|pa|pk|rg|ri|rw|sq|tc|vi|vw|wk|co|ba|bv|hl|tr|cv|li|me|gd|mt|ca|gw|ce|he|sm|rp|al|ch|ch\\.|chem|chem\\.|rte|all\\.|allee|prom|prom\\.)\\s+(\\d{1,6}[A-Za-zÀ-ÿ]?)\\b");
 
-  // Apache OpenNLP models
-  private TokenizerModel tokenizerModel;
-  private TokenNameFinderModel nerModel;
-
   // Words inside a person-name span
   private static final Pattern WORD_PATTERN = Pattern.compile("\\S+");
 
@@ -81,35 +70,12 @@ public class ContentService {
 
   private final BadWords badWords;
   private final CleanupWords cleanupWords;
+  private final GlinerNameFinder nameFinder;
 
-  @Autowired
-  public ContentService(BadWords badWords, CleanupWords cleanupWords) {
+  public ContentService(BadWords badWords, CleanupWords cleanupWords, GlinerNameFinder nameFinder) {
     this.badWords = badWords;
     this.cleanupWords = cleanupWords;
-  }
-
-  @PostConstruct
-  public void init() {
-    try {
-      try (InputStream tokenStream = getClass().getResourceAsStream("/opennlp/en-token.bin")) {
-        if (tokenStream != null) {
-          tokenizerModel = new TokenizerModel(tokenStream);
-          logger.info("OpenNLP tokenizer model loaded successfully");
-        } else {
-          logger.warn("OpenNLP tokenizer model not found at /opennlp/en-token.bin");
-        }
-      }
-      try (InputStream nerStream = getClass().getResourceAsStream("/opennlp/en-ner-person.bin")) {
-        if (nerStream != null) {
-          nerModel = new TokenNameFinderModel(nerStream);
-          logger.info("OpenNLP NER person model loaded successfully");
-        } else {
-          logger.warn("OpenNLP NER person model not found at /opennlp/en-ner-person.bin");
-        }
-      }
-    } catch (IOException e) {
-      logger.error("Error loading OpenNLP models", e);
-    }
+    this.nameFinder = nameFinder;
   }
 
   private Set<String> getAllowedWords() {
@@ -203,36 +169,9 @@ public class ContentService {
     return content;
   }
 
-  /** Cleans person names from content using Apache OpenNLP entity recognition. */
+  /** Cleans person names from content using GLiNER entity recognition. */
   public String cleanNames(String content) {
-    if (tokenizerModel == null || nerModel == null) {
-      logger.warn("OpenNLP models not loaded, skipping name cleaning");
-      return content;
-    }
-
-    try {
-      // Tokenize the content
-      var tokenizer = new TokenizerME(tokenizerModel);
-      var tokenSpans = tokenizer.tokenizePos(content);
-      var tokens = Span.spansToStrings(tokenSpans, content);
-
-      // Find person names
-      var nameFinder = new NameFinderME(nerModel);
-      var nameSpans = nameFinder.find(tokens);
-      nameFinder.clearAdaptiveData();
-
-      // Convert token spans to character offsets in the content
-      var spans = new ArrayList<NameSpan>();
-      for (Span span : nameSpans) {
-        spans.add(
-            new NameSpan(
-                tokenSpans[span.getStart()].getStart(), tokenSpans[span.getEnd() - 1].getEnd()));
-      }
-      return cleanNames(content, spans);
-    } catch (Exception e) {
-      logger.error("Error during NLP processing", e);
-      return content;
-    }
+    return cleanNames(content, nameFinder.find(content));
   }
 
   /** A person-name span as character offsets in the content, end exclusive. */

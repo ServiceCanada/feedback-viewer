@@ -1,6 +1,7 @@
 package ca.gc.tbs.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -13,6 +14,7 @@ import org.junit.jupiter.api.Test;
 class ContentServiceTest {
 
   private BadWords badWords;
+  private GlinerNameFinder nameFinder;
   private ContentService contentService;
 
   @BeforeEach
@@ -22,34 +24,26 @@ class ContentServiceTest {
     // Small cleanup index: teacher, enseignant, quebec, and the phrase "prince edward island"
     CleanupWords cleanupWords = new CleanupWords("/cleanup-test/");
     cleanupWords.init();
-    contentService = new ContentService(badWords, cleanupWords);
-    contentService.init();
+    // The GLiNER model is not loaded in unit tests, so the finder is a mock
+    nameFinder = mock(GlinerNameFinder.class);
+    contentService = new ContentService(badWords, cleanupWords, nameFinder);
   }
 
   @Test
-  void redactsEveryOccurrenceOfARepeatedName() {
-    String cleaned =
-        contentService.cleanNames("John Smith called me. Later John Smith called again.");
+  void cleansTheSpansTheNameFinderReturns() {
+    String content = "I spoke with John Smith about my file.";
+    when(nameFinder.find(content)).thenReturn(List.of(new NameSpan(13, 23)));
 
-    assertThat(cleaned).doesNotContain("John").doesNotContain("Smith");
+    assertThat(contentService.cleanNames(content))
+        .isEqualTo("I spoke with ########## about my file.");
   }
 
   @Test
-  void redactsDistinctNamesAndKeepsTheRestOfTheText() {
-    String content = "I spoke with John Smith and then with Mary Johnson about my file.";
+  void propagatesANameFinderErrorInsteadOfSkippingNameCleaning() {
+    when(nameFinder.find("John Smith")).thenThrow(new IllegalStateException("inference failed"));
 
-    String cleaned = contentService.cleanNames(content);
-
-    assertThat(cleaned)
-        .isEqualTo("I spoke with ########## and then with ############ about my file.")
-        .hasSameSizeAs(content);
-  }
-
-  @Test
-  void leavesContentWithoutNamesUnchanged() {
-    String content = "The page did not load when I tried to apply.";
-
-    assertThat(contentService.cleanNames(content)).isEqualTo(content);
+    assertThatThrownBy(() -> contentService.cleanNames("John Smith"))
+        .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
@@ -103,7 +97,7 @@ class ContentServiceTest {
   @Test
   void peelKeepsAnAllowedWordThatIsNotInTheCleanupIndex() {
     when(badWords.getAllowedWords()).thenReturn(Set.of("teacher"));
-    var service = new ContentService(badWords, new CleanupWords());
+    var service = new ContentService(badWords, new CleanupWords(), nameFinder);
 
     assertThat(service.cleanNames("John teacher Smith said hi.", List.of(new NameSpan(0, 18))))
         .isEqualTo("#### teacher ##### said hi.");
