@@ -16,14 +16,13 @@ import java.util.function.Consumer;
 import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
 
 /**
- * Ordinary words and phrases that stay visible inside a person-name span. Loads the English and
- * French dictionaries, the extra cleanup words, and the cleanup phrases from the classpath once.
- * Matching is not case sensitive and ignores accents.
+ * Ordinary words and phrases that stay visible inside a person-name span. Not a component: the
+ * viewer never creates one, so it does not load the word lists. The cron job declares this as a
+ * bean, and that is the load of the English and French dictionaries, the extra cleanup words, and
+ * the cleanup phrases. Matching is not case sensitive and ignores accents.
  */
-@Service
 public class CleanupWords {
   private static final Logger logger = LoggerFactory.getLogger(CleanupWords.class);
 
