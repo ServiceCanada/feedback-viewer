@@ -1,3 +1,6 @@
+# Places, organizations, titles, and other words that are not personal names.
+# Place names that are also personal names are omitted (thompson, victoria, jordan,
+# benjamin, regina, paris).
 abbotsford
 abbvie
 abidjan
@@ -55,7 +58,6 @@ algeria
 algerian
 algiers
 algérie
-alma
 american
 americans
 amex
@@ -146,7 +148,6 @@ belles-sœurs
 belleville
 beloeil
 beninese
-benjamin
 berlin
 bestbuy
 bhoutan
@@ -185,7 +186,6 @@ botswanan
 boucherville
 bowp
 brampton
-brandon
 brantford
 brazil
 brazilian
@@ -194,7 +194,6 @@ britain
 britanno-colombien
 britanno-colombienne
 british-columbian
-brossard
 brother-in-law
 brothers-in-law
 brunei
@@ -273,7 +272,6 @@ cesb
 cesg
 cews
 cfia
-chad
 chadian
 chambly
 chanukah
@@ -281,7 +279,6 @@ charlottetown
 chauffeuses
 cheffe
 cheffes
-chelsea
 chennai
 chevrolet
 chevy
@@ -314,7 +311,6 @@ colombia
 colombian
 colombie
 colombie-britannique
-colombo
 columbia
 commis-comptable
 commis-comptables
@@ -392,7 +388,6 @@ denturists
 denturologiste
 denturologistes
 denver
-desjardins
 detroit
 dhaka
 dhl
@@ -413,7 +408,6 @@ doha
 dollarama
 dominica
 dominican
-dominique
 door-dash
 doordash
 dpsp
@@ -512,7 +506,6 @@ forklift-operators
 formworker
 formworkers
 fournisseuse
-france
 franco-ténois
 franco-ténoise
 frankfurt
@@ -536,7 +529,6 @@ gckey
 gcms
 geneva
 genève
-georgia
 georgian
 german
 germany
@@ -587,7 +579,6 @@ haligonians
 haligonien
 haligonienne
 halloween
-hamilton
 hanoi
 hanoucca
 hanukah
@@ -612,7 +603,6 @@ hongrie
 honoraria
 hotels.com
 hotmail
-houston
 hsbc
 hst
 hungarian
@@ -690,7 +680,6 @@ japanese
 jeddah
 johannesburg
 jonquière
-jordan
 jordanian
 jordanie
 jordanien
@@ -752,11 +741,9 @@ latina
 latino
 latvia
 latvian
-laval
 lcbo
 lebanese
 lebanon
-leduc
 lesotho
 lethbridge
 letter-carrier
@@ -858,7 +845,6 @@ mdsc
 melbourne
 menuisière
 menuisières
-mercedes
 mexican
 mexique
 mi-temps
@@ -866,8 +852,6 @@ miami
 micronesia
 microsoft
 migrantes
-milan
-milton
 minneapolis
 mirabel
 miramichi
@@ -1044,7 +1028,6 @@ paraguay
 paraguayan
 parajuriste
 parajuristes
-paris
 parrainages
 part-time
 passover
@@ -1163,7 +1146,6 @@ reeis
 reep
 reer
 reers
-regina
 reir
 remitly
 repentigny
@@ -1172,7 +1154,6 @@ resps
 ressortissantes
 revendeuses
 rexall
-richmond
 rimouski
 riyadh
 rncan
@@ -1229,7 +1210,6 @@ samoane
 samsung
 san-francisco
 sans-emploi
-santiago
 santoméen
 santoméenne
 sao-paulo
@@ -1358,7 +1338,6 @@ sweden
 swedish
 swiss
 switzerland
-sydney
 syria
 syrian
 syrie
@@ -1415,7 +1394,6 @@ thailand
 thaïlande
 thermopompe
 thermopompes
-thompson
 tik-tok
 tiktok
 timmins
@@ -1483,13 +1461,10 @@ vanuatu
 vapotage
 vapoter
 varsovie
-vaughan
 venezuela
 venezuelan
-vernon
 vesak
 viap
-victoria
 victoriaville
 vidéotron
 vienna
@@ -1506,7 +1481,6 @@ vétéranes
 wal-mart
 walmart
 warsaw
-washington
 waterloo
 wawanesa
 wayfair

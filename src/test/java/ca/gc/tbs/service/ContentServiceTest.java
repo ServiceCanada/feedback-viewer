@@ -146,11 +146,31 @@ class ContentServiceTest {
     assertThat(words.containsWord("smith")).isFalse();
     assertThat(words.containsWord("marie")).isFalse();
     assertThat(words.containsWord("jean")).isFalse();
+    assertThat(words.containsWord("fortin")).isFalse();
+    assertThat(words.containsWord("mercier")).isFalse();
+    assertThat(words.containsWord("boucher")).isFalse();
+    assertThat(words.containsWord("poirier")).isFalse();
+    assertThat(words.containsWord("gilles")).isFalse();
+    assertThat(words.containsWord("guillaume")).isFalse();
+    assertThat(words.containsWord("thompson")).isFalse();
+    assertThat(words.containsWord("brandon")).isFalse();
+    assertThat(words.containsWord("victoria")).isFalse();
+    assertThat(words.containsWord("jordan")).isFalse();
+    assertThat(words.containsWord("benjamin")).isFalse();
 
     assertThat(service.cleanNames("John Smith called.", List.of(new NameSpan(0, 10))))
         .isEqualTo("########## called.");
     assertThat(service.cleanNames("Marie Jean called.", List.of(new NameSpan(0, 10))))
         .isEqualTo("########## called.");
+    assertThat(service.cleanNames("Guillaume Fortin called.", List.of(new NameSpan(0, 16))))
+        .isEqualTo("################ called.");
+    assertThat(service.cleanNames("Gilles Mercier called.", List.of(new NameSpan(0, 14))))
+        .isEqualTo("############## called.");
+    assertThat(service.cleanNames("Victoria Jordan called.", List.of(new NameSpan(0, 15))))
+        .isEqualTo("############### called.");
+    // Three-letter words stay visible. Ken is kept by that rule; Thompson is a name.
+    assertThat(service.cleanNames("Ken Thompson called.", List.of(new NameSpan(0, 12))))
+        .isEqualTo("Ken ######## called.");
     assertThat(
             service.cleanNames(
                 "I met Prince Edward Island Sarah there.", List.of(new NameSpan(6, 32))))

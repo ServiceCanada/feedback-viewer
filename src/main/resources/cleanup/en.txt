@@ -4,6 +4,8 @@
 # Words that those same SCOWL editions mark as normally capitalized (the upper lists)
 # or as a proper name, at size 60 and below, are removed. A personal name that is also
 # an ordinary word (john, smith) is therefore not kept visible inside a person span.
+# French and Quebec personal names that are also ordinary English words (parent, blanc,
+# serge) are removed as well. See fr.txt for how those names were chosen.
 # Copyright 2000-2018 Kevin Atkinson.
 # Permission to use, copy, modify, distribute and sell these word lists for any
 # purpose is granted without fee, provided this copyright and permission notice
@@ -7007,7 +7009,6 @@ consist
 consistency
 consistent
 consists
-constant
 constraint
 constraint's
 constraints
@@ -7237,7 +7238,6 @@ designed
 designing
 designs
 desirable
-desire
 desired
 desires
 desiring
@@ -7871,7 +7871,6 @@ gotten
 government
 gradually
 graduate
-grand
 grand's
 grands
 granted
@@ -8853,7 +8852,6 @@ package
 package's
 packages
 packet
-pages
 paid
 pain
 painful
@@ -8865,7 +8863,6 @@ paper's
 papers
 paragraph
 parallel
-parent
 part
 part's
 partial
@@ -20247,7 +20244,6 @@ barnyards
 barometer
 barometer's
 barometers
-baron
 baron's
 barons
 barrage
@@ -21072,7 +21068,6 @@ blossom's
 blossomed
 blossoming
 blossoms
-blot
 blot's
 blotch
 blotch's
@@ -21257,7 +21252,6 @@ bonfires
 bonier
 boniest
 boning
-bonnet
 bonnet's
 bonnets
 bonus's
@@ -21398,7 +21392,6 @@ bounty's
 bouquet
 bouquet's
 bouquets
-bourgeois
 bourgeois's
 bourgeoisie
 bourgeoisie's
@@ -24726,7 +24719,6 @@ corneas
 corned
 cornered
 cornering
-cornet
 cornet's
 cornets
 cornflakes
@@ -36413,7 +36405,6 @@ lop
 lope
 lope's
 loped
-lopes
 loping
 lopped
 lopping
@@ -36759,7 +36750,6 @@ mallard
 mallard's
 mallards
 malleable
-mallet
 mallet's
 mallets
 malls
@@ -39120,7 +39110,6 @@ octagon's
 octagonal
 octagons
 octal
-octave
 octave's
 octaves
 octopus
@@ -42310,7 +42299,6 @@ prospectors
 prospectus
 prospectus's
 prospectuses
-prosper
 prospered
 prospering
 prosperity
@@ -45042,7 +45030,6 @@ salivating
 sallow
 sallower
 sallowest
-salmon
 salmon's
 salmons
 salon
@@ -49443,7 +49430,6 @@ tardier
 tardiest
 tardiness
 tardiness's
-tardy
 targeted
 targeting
 tariff
@@ -49736,7 +49722,6 @@ terrains
 terrestrial
 terrestrial's
 terrestrials
-terrier
 terrier's
 terriers
 terrific
@@ -52062,7 +52047,6 @@ viability
 viaduct
 viaduct's
 viaducts
-vial
 vial's
 vials
 vibrant
@@ -54458,7 +54442,6 @@ cohesion
 cohesion's
 cola
 cola's
-colas
 coleslaw
 coleslaw's
 colloquially
@@ -57581,7 +57564,6 @@ potlucks
 potpourri
 potpourri's
 potpourris
-pottier
 potties
 pottiest
 potty
@@ -57737,7 +57719,6 @@ protesters
 protraction
 protraction's
 provident
-provost
 provost's
 provosts
 prudently
@@ -60961,7 +60942,6 @@ audibility's
 audiophile
 audiophile's
 audiophiles
-auger
 auger's
 augers
 aught
@@ -62251,7 +62231,6 @@ bruins
 bruiser
 bruiser's
 bruisers
-brunet
 brunet's
 brunets
 brushwood
@@ -68375,7 +68354,6 @@ grandiloquence's
 grandiloquent
 grandness
 grandness's
-grange
 grange's
 granges
 granularity
@@ -70493,7 +70471,6 @@ jujubes
 julep
 julep's
 juleps
-julienne
 jumpiness
 jumpiness's
 junco
@@ -71755,13 +71732,11 @@ marriageable
 marten
 marten's
 martens
-martinet
 martinet's
 martinets
 martini
 martini's
 martinis
-martins
 marzipan
 marzipan's
 masher
@@ -74620,7 +74595,6 @@ pinnate
 pinochle
 pinochle's
 pinstriped
-pinto
 pinto's
 pintos
 pinwheel
@@ -76899,7 +76873,6 @@ rosebuds
 rosebush
 rosebush's
 rosebushes
-rosette
 rosette's
 rosettes
 rosewood
@@ -77780,7 +77753,6 @@ serf's
 serfdom
 serfdom's
 serfs
-serge
 serge's
 serially
 serous
@@ -83365,7 +83337,6 @@ basilisk's
 basilisks
 basketry
 basketwork
-basset
 basset's
 bassets
 bathwater
@@ -84216,8 +84187,6 @@ coursebook
 coursebooks
 coursework
 couscous
-couture
-couturier
 couturier's
 couturiers
 cowbell
@@ -85362,7 +85331,6 @@ guildhall
 guildhall's
 guildhalls
 guilelessly
-guillemot
 guillemots
 gumball
 gumballs
@@ -86137,7 +86105,6 @@ marketeer's
 marketeers
 marque
 marque's
-marques
 marshland
 marshlands
 massif
@@ -87050,7 +87017,6 @@ prang
 pranged
 pranging
 prangs
-prat
 prats
 prattler
 prattler's
@@ -87484,7 +87450,6 @@ roust
 rousted
 rousting
 rousts
-roux
 rowan
 rowans
 rowdily
@@ -89470,7 +89435,6 @@ amide
 amide's
 amides
 amidship
-amine
 amines
 amitriptyline
 ammonium
@@ -90033,7 +89997,6 @@ barometrically
 baronage
 baronage's
 baronages
-barre
 barre's
 barres
 barterer
@@ -95860,7 +95823,6 @@ magus's
 mahout
 mahout's
 mahouts
-maillot
 maillot's
 maillots
 maintop
@@ -96398,7 +96360,6 @@ morbidness
 morbidness's
 mordancy
 mordancy's
-morel
 morel's
 morels
 moronically
@@ -97762,7 +97723,6 @@ pibroch
 pibroch's
 pibrochs
 pickiness
-picot
 picot's
 picots
 pictogram
