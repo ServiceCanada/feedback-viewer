@@ -208,7 +208,9 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
                     <!-- The viewer never loads GLiNER. Cron uses the classes jar and its own copy. -->
-                    <excludeGroupIds>io.gravitee.ai.gliner4j,com.microsoft.onnxruntime,ai.djl,ai.djl.huggingface</excludeGroupIds>
+                    <excludeGroupIds>
+                        io.gravitee.ai.gliner4j,com.microsoft.onnxruntime,ai.djl,ai.djl.huggingface
+                    </excludeGroupIds>
                 </configuration>
             </plugin>
             <plugin>
