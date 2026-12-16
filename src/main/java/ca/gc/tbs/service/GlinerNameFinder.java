@@ -2,6 +2,7 @@ package ca.gc.tbs.service;
 
 import ca.gc.tbs.service.ContentService.NameSpan;
 import io.gravitee.lab.gliner4j.GLiNER4jNER;
+import io.gravitee.lab.gliner4j.runtime.RuntimeConfig;
 import io.gravitee.lab.gliner4j.schema.EntityDefinition;
 import io.gravitee.lab.gliner4j.schema.EntitySpan;
 import jakarta.annotation.PostConstruct;
@@ -27,6 +28,17 @@ public class GlinerNameFinder {
   private static final String VARIANT = "onnx_quantized";
   private static final float THRESHOLD = 0.5f;
 
+  // Cron pods are fresh and limited to one CPU. The default writes an optimized copy of the model
+  // beside the original and starts one ONNX thread per node core.
+  private static final RuntimeConfig RUNTIME =
+      RuntimeConfig.builder()
+          .optimizedModelCacheEnabled(false)
+          .encoderIntraOpThreads(1)
+          .encoderInterOpThreads(1)
+          .scoringIntraOpThreads(1)
+          .scoringInterOpThreads(1)
+          .build();
+
   private final String modelPath;
 
   private GLiNER4jNER model;
@@ -45,7 +57,7 @@ public class GlinerNameFinder {
       throw new IllegalStateException("GLiNER model directory not found: " + modelDir);
     }
     try {
-      model = GLiNER4jNER.load(modelDir, ENTITIES, VARIANT);
+      model = GLiNER4jNER.load(modelDir, ENTITIES, VARIANT, RUNTIME);
     } catch (Exception e) {
       throw new IllegalStateException("Could not load GLiNER model from " + modelDir, e);
     }

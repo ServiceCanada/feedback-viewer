@@ -21,12 +21,15 @@ import org.slf4j.LoggerFactory;
  * Ordinary words and phrases that stay visible inside a person-name span. Not a component: the
  * viewer never creates one, so it does not load the word lists. The cron job declares this as a
  * bean, and that is the load of the English and French dictionaries, the extra cleanup words, and
- * the cleanup phrases. Matching is not case sensitive and ignores accents.
+ * the cleanup phrases. Matching is not case sensitive, ignores accents, and ignores punctuation
+ * around a word.
  */
 public class CleanupWords {
   private static final Logger logger = LoggerFactory.getLogger(CleanupWords.class);
 
   private static final Pattern COMBINING_MARKS = Pattern.compile("\\p{M}+");
+  private static final Pattern EDGE_PUNCTUATION =
+      Pattern.compile("^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}]+$");
   private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 
   private final String directory;
@@ -62,14 +65,15 @@ public class CleanupWords {
               .toArray();
       logger.info("Cleanup words loaded: {} words, {} phrases", words.size(), phrases.size());
     } catch (IOException e) {
-      logger.error("Error loading cleanup words", e);
+      throw new IllegalStateException("Could not load cleanup words from " + directory, e);
     }
   }
 
-  /** Lowercases a word and drops its accents, so "Québec" and "quebec" match. */
+  /** Lowercases a word and drops its accents and surrounding punctuation, so "Québec," matches. */
   public static String fold(String word) {
     String decomposed = Normalizer.normalize(word.toLowerCase(), Normalizer.Form.NFKD);
-    return COMBINING_MARKS.matcher(decomposed).replaceAll("");
+    String stripped = COMBINING_MARKS.matcher(decomposed).replaceAll("");
+    return EDGE_PUNCTUATION.matcher(stripped).replaceAll("");
   }
 
   /** True when the folded word is a cleanup word. */
@@ -97,8 +101,7 @@ public class CleanupWords {
     String path = directory + name;
     try (InputStream stream = getClass().getResourceAsStream(path)) {
       if (stream == null) {
-        logger.warn("Cleanup file not found at {}", path);
-        return;
+        throw new IOException("Cleanup file not found at " + path);
       }
       var reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8));
       String line;

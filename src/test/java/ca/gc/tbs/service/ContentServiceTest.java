@@ -64,6 +64,14 @@ class ContentServiceTest {
   }
 
   @Test
+  void peelKeepsACleanupWordWithTrailingPunctuation() {
+    String content = "John teacher, Smith said hi.";
+
+    assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 19))))
+        .isEqualTo("#### teacher, ##### said hi.");
+  }
+
+  @Test
   void peelKeepsACleanupWordInTheMiddleOfASpan() {
     String content = "John teacher Smith said hi.";
 
