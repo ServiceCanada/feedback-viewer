@@ -5,6 +5,7 @@
 
 <head>
   <meta charset="utf-8" />
+  <th:block th:replace="~{adobe-analytics :: launch}"></th:block>
   <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
   <title th:text="#{title}"></title>
   <meta content="width=device-width,initial-scale=1" name="viewport" />
@@ -254,6 +255,7 @@
     );
   </script>
   <th:block layout:fragment="script"></th:block>
+  <th:block th:replace="~{adobe-analytics :: pageBottom}"></th:block>
 </body>
 
 </html>

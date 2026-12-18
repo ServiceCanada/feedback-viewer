@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <body>
+    <th:block th:fragment="launch" th:with="adobeLaunchSrc=${@environment.getProperty('adobe.analytics.launch-src')}">
+      <!-- Adobe Analytics (Run) -->
+      <th:block th:if="${!#strings.isEmpty(adobeLaunchSrc)}">
+        <script th:src="${adobeLaunchSrc}"></script>
+        <meta name="dcterms.title" th:content="#{title}" />
+        <meta name="dcterms.language" th:content="${session.lang == 'en' ? 'eng' : 'fra'}" />
+        <meta name="dcterms.creator" th:content="#{adobe.analytics.creator}" />
+        <!-- Intranet-only app: manual value 3 on every page (not 1/2 public vs authenticated). -->
+        <meta name="dcterms.accessRights" content="3" />
+        <meta name="gcaaterms.sitename" th:content="#{adobe.analytics.siteName}" />
+      </th:block>
+    </th:block>
+
+    <th:block th:fragment="pageBottom" th:with="adobeLaunchSrc=${@environment.getProperty('adobe.analytics.launch-src')}">
+      <!-- Adobe Analytics (Run) -->
+      <th:block th:if="${!#strings.isEmpty(adobeLaunchSrc)}">
+        <script type="text/javascript">
+          /*
+              <![CDATA[*/
+          // The shared document title is the app name. Use the page heading when one exists.
+          var titleMeta = document.querySelector('meta[name="dcterms.title"]');
+          if (titleMeta) {
+            var pageHeading = document.getElementById("wb-cont");
+            if (!pageHeading) {
+              var main = document.querySelector("main");
+              if (main) {
+                pageHeading = main.querySelector("h1") || main.querySelector("h2");
+              }
+            }
+            if (pageHeading) {
+              var headingText = pageHeading.textContent.replace(/\s+/g, " ").trim();
+              if (headingText) {
+                titleMeta.setAttribute("content", headingText);
+              }
+            }
+          }
+          // pageBottom is a no-op when the Launch script did not load.
+          if (window._satellite) {
+            window._satellite.pageBottom();
+          }
+          /*]]>*/
+        </script>
+      </th:block>
+    </th:block>
+  </body>
+</html>
