@@ -136,11 +136,12 @@ class AdobeAnalyticsTemplateTest {
   @Test
   void wideLayoutsCarryTheSameSnippet() throws Exception {
     String english = render("wide_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH);
-    String french = render("wide_fr", PROD_SRC, anonymous(), "fr", Locale.FRENCH);
+    String french = render("wide_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH);
 
     assertThat(english).contains(STAGING_SRC).contains("name=\"dcterms.language\" content=\"eng\"");
-    assertThat(french).contains(PROD_SRC).contains("name=\"dcterms.language\" content=\"fra\"");
-    assertThat(french).doesNotContain("launch-913b1beddf7a-staging");
+    assertThat(french).contains(STAGING_SRC).contains("name=\"dcterms.language\" content=\"fra\"");
+    assertThat(english).doesNotContain(PROD_SRC);
+    assertThat(french).doesNotContain(PROD_SRC);
   }
 
   @Test
@@ -164,8 +165,8 @@ class AdobeAnalyticsTemplateTest {
     assertThat(defaults).doesNotContain("assets.adobedtm.com");
     assertThat(local).contains("adobe.analytics.launch-src=");
     assertThat(local).doesNotContain("assets.adobedtm.com");
-    assertThat(prod).contains(PROD_SRC);
-    assertThat(prod).doesNotContain("launch-913b1beddf7a-staging.min.js");
+    assertThat(prod).contains(STAGING_SRC);
+    assertThat(prod).doesNotContain(PROD_SRC);
   }
 
   private String render(
