@@ -9,7 +9,6 @@ import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -66,37 +65,23 @@ public class ContentService {
       Pattern.compile(
           "(?i)\\b(?:street|avenue|road|drive|boulevard|lane|court|place|terrace|parkway|circle|highway|way|loop|trail|pike|row|crescent|close|point|green|grove|gate|heights|landing|link|manor|park|ridge|rise|square|view|walk|crossing|meadow|garden|gardens|glen|heath|hollow|knoll|mews|village|shore|shores|hill|hills|acres|valley|rue|chemin|route|terrasse|rang|promenade|cours|voie|terrain|all[ée]e?|st|ave|av|av\\.|rd|dr|blvd|boul|boul\\.|ln|ct|pl|ter|terr|pkwy|cir|ci|hwy|wy|trl|cres|cr|cl|pt|gr|gv|ga|ht|hts|ld|lk|mr|pa|pk|rg|ri|rw|sq|tc|vi|vw|wk|co|ba|bv|hl|tr|cv|li|me|gd|mt|ca|gw|ce|he|sm|rp|al|ch|ch\\.|chem|chem\\.|rte|all\\.|allee|prom|prom\\.)\\s+(\\d{1,6}[A-Za-zÀ-ÿ]?)\\b");
 
-  /** What replaces each kind of personal information, in the comment's language. */
+  /**
+   * What replaces each kind of personal information. Bilingual, so one search finds a type across
+   * English and French comments.
+   */
   enum Label {
-    NAME("[NAME]", "[NOM]"),
-    EMAIL("[EMAIL]", "[COURRIEL]"),
-    PHONE("[PHONE]", "[TÉLÉPHONE]"),
-    ADDRESS("[ADDRESS]", "[ADRESSE]"),
-    POSTAL_CODE("[POSTAL CODE]", "[CODE POSTAL]"),
-    SIN("[SIN]", "[NAS]"),
-    PASSPORT("[PASSPORT]", "[PASSEPORT]");
+    NAME("[NAME/NOM]"),
+    EMAIL("[EMAIL/COURRIEL]"),
+    PHONE("[PHONE/TÉLÉPHONE]"),
+    ADDRESS("[ADDRESS/ADRESSE]"),
+    POSTAL_CODE("[POSTAL CODE/CODE POSTAL]"),
+    SIN("[SIN/NAS]"),
+    PASSPORT("[PASSPORT/PASSEPORT]");
 
-    private final String english;
-    private final String french;
+    final String text;
 
-    Label(String english, String french) {
-      this.english = english;
-      this.french = french;
-    }
-
-    String in(LabelLanguage language) {
-      return language == LabelLanguage.FRENCH ? french : english;
-    }
-  }
-
-  /** The language of the labels, which follows the comment's language. */
-  enum LabelLanguage {
-    ENGLISH,
-    FRENCH;
-
-    /** French for "fr", English for anything else, including a missing language. */
-    static LabelLanguage of(String language) {
-      return "fr".equalsIgnoreCase(language) ? FRENCH : ENGLISH;
+    Label(String text) {
+      this.text = text;
     }
   }
 
@@ -104,8 +89,7 @@ public class ContentService {
   private static final Pattern LABEL_PATTERN =
       Pattern.compile(
           Arrays.stream(Label.values())
-              .flatMap(label -> Stream.of(label.english, label.french))
-              .map(Pattern::quote)
+              .map(label -> Pattern.quote(label.text))
               .collect(Collectors.joining("|")));
 
   // Words inside a person-name span
@@ -128,20 +112,13 @@ public class ContentService {
     return badWords.getAllowedWords();
   }
 
-  /** Cleans with English labels. Kept for callers that do not pass the comment's language. */
-  public String cleanContent(String content) {
-    return cleanContent(content, "en");
-  }
-
   /**
-   * Replaces personal information with a label saying what was hidden, such as [PHONE]. The labels
-   * are French when the language is "fr" and English otherwise.
+   * Replaces personal information with a label saying what was hidden, such as [PHONE/TÉLÉPHONE].
    */
-  public String cleanContent(String content, String language) {
+  public String cleanContent(String content) {
     if (content.isEmpty()) {
       return content;
     }
-    LabelLanguage labelLanguage = LabelLanguage.of(language);
     content = StringUtils.normalizeSpace(content);
 
     var newContent = badWords.censor(content);
@@ -150,43 +127,43 @@ public class ContentService {
       logger.debug("Profanity filtered");
     }
 
-    newContent = this.cleanPostalCode(content, labelLanguage);
+    newContent = this.cleanPostalCode(content);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("Postal code cleaned");
     }
 
-    newContent = this.cleanPhoneNumber(content, labelLanguage);
+    newContent = this.cleanPhoneNumber(content);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("Phone number cleaned");
     }
 
-    newContent = this.cleanPassportNumber(content, labelLanguage);
+    newContent = this.cleanPassportNumber(content);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("Passport number cleaned");
     }
 
-    newContent = this.cleanSIN(content, labelLanguage);
+    newContent = this.cleanSIN(content);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("SIN cleaned");
     }
 
-    newContent = this.cleanEmailAddress(content, labelLanguage);
+    newContent = this.cleanEmailAddress(content);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("Email address cleaned");
     }
 
-    newContent = this.cleanStreetAddress(content, labelLanguage);
+    newContent = this.cleanStreetAddress(content);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("Street address cleaned");
     }
 
-    newContent = this.cleanNames(content, labelLanguage);
+    newContent = this.cleanNames(content);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("Names cleaned");
@@ -195,30 +172,30 @@ public class ContentService {
     return content;
   }
 
-  private String cleanPostalCode(String content, LabelLanguage labelLanguage) {
-    return replaceAll(POSTAL_CODE_PATTERN, content, Label.POSTAL_CODE.in(labelLanguage));
+  private String cleanPostalCode(String content) {
+    return replaceAll(POSTAL_CODE_PATTERN, content, Label.POSTAL_CODE.text);
   }
 
-  private String cleanPassportNumber(String content, LabelLanguage labelLanguage) {
-    return replaceAll(PASSPORT_PATTERN, content, Label.PASSPORT.in(labelLanguage));
+  private String cleanPassportNumber(String content) {
+    return replaceAll(PASSPORT_PATTERN, content, Label.PASSPORT.text);
   }
 
-  private String cleanSIN(String content, LabelLanguage labelLanguage) {
-    return replaceAll(SIN_PATTERN, content, Label.SIN.in(labelLanguage));
+  private String cleanSIN(String content) {
+    return replaceAll(SIN_PATTERN, content, Label.SIN.text);
   }
 
-  private String cleanPhoneNumber(String content, LabelLanguage labelLanguage) {
-    String label = Label.PHONE.in(labelLanguage);
+  private String cleanPhoneNumber(String content) {
+    String label = Label.PHONE.text;
     content = replaceAll(PHONE_PATTERN_1, content, label);
     return replaceAll(PHONE_PATTERN_2, content, label);
   }
 
-  private String cleanEmailAddress(String content, LabelLanguage labelLanguage) {
-    return replaceAll(EMAIL_PATTERN, content, Label.EMAIL.in(labelLanguage));
+  private String cleanEmailAddress(String content) {
+    return replaceAll(EMAIL_PATTERN, content, Label.EMAIL.text);
   }
 
-  private String cleanStreetAddress(String content, LabelLanguage labelLanguage) {
-    String label = Label.ADDRESS.in(labelLanguage);
+  private String cleanStreetAddress(String content) {
+    String label = Label.ADDRESS.text;
     content = replaceAll(ADDRESS_PATTERN_1, content, label);
     content = replaceAll(ADDRESS_PATTERN_2, content, label);
     content = replaceAll(ADDRESS_PATTERN_3, content, label);
@@ -241,30 +218,21 @@ public class ContentService {
             });
   }
 
-  /** Cleans person names from content using GLiNER entity recognition, with English labels. */
+  /** Cleans person names from content using GLiNER entity recognition. */
   public String cleanNames(String content) {
-    return cleanNames(content, LabelLanguage.ENGLISH);
-  }
-
-  private String cleanNames(String content, LabelLanguage labelLanguage) {
-    return cleanNames(content, nameFinder.find(content), labelLanguage);
+    return cleanNames(content, nameFinder.find(content));
   }
 
   /** A person-name span as character offsets in the content, end exclusive. */
   record NameSpan(int start, int end) {}
 
-  /** {@link #cleanNames(String, List, LabelLanguage)} with English labels. */
-  String cleanNames(String content, List<NameSpan> spans) {
-    return cleanNames(content, spans, LabelLanguage.ENGLISH);
-  }
-
   /**
    * Replaces the words of each name span with the name label, except words that stay visible: a
    * word of 3 letters or less, a cleanup word, a word inside a whole cleanup phrase, an exact
    * allowed word, or a label put there by an earlier step. Consecutive hidden words get one label,
-   * so "John Smith" becomes "[NAME]".
+   * so "John Smith" becomes "[NAME/NOM]".
    */
-  String cleanNames(String content, List<NameSpan> spans, LabelLanguage labelLanguage) {
+  String cleanNames(String content, List<NameSpan> spans) {
     if (spans.isEmpty()) {
       return content;
     }
@@ -315,7 +283,7 @@ public class ContentService {
     }
 
     // A label changes the text length, so replace from the end to keep earlier offsets valid
-    String label = Label.NAME.in(labelLanguage);
+    String label = Label.NAME.text;
     var sb = new StringBuilder(content);
     for (int i = hidden.size() - 1; i >= 0; i--) {
       sb.replace(hidden.get(i)[0], hidden.get(i)[1], label);

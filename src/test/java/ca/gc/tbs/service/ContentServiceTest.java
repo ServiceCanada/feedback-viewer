@@ -6,7 +6,6 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import ca.gc.tbs.service.ContentService.LabelLanguage;
 import ca.gc.tbs.service.ContentService.NameSpan;
 import java.util.List;
 import java.util.Set;
@@ -36,7 +35,8 @@ class ContentServiceTest {
     String content = "I spoke with John Smith about my file.";
     when(nameFinder.find(content)).thenReturn(List.of(new NameSpan(13, 23)));
 
-    assertThat(contentService.cleanNames(content)).isEqualTo("I spoke with [NAME] about my file.");
+    assertThat(contentService.cleanNames(content))
+        .isEqualTo("I spoke with [NAME/NOM] about my file.");
   }
 
   @Test
@@ -54,7 +54,7 @@ class ContentServiceTest {
     String cleaned =
         contentService.cleanNames(content, List.of(new NameSpan(0, 10), new NameSpan(28, 38)));
 
-    assertThat(cleaned).isEqualTo("[NAME] called me. Later [NAME] called again.");
+    assertThat(cleaned).isEqualTo("[NAME/NOM] called me. Later [NAME/NOM] called again.");
   }
 
   @Test
@@ -69,7 +69,7 @@ class ContentServiceTest {
     String content = "John teacher, Smith said hi.";
 
     assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 19))))
-        .isEqualTo("[NAME] teacher, [NAME] said hi.");
+        .isEqualTo("[NAME/NOM] teacher, [NAME/NOM] said hi.");
   }
 
   @Test
@@ -77,7 +77,7 @@ class ContentServiceTest {
     String content = "John teacher Smith said hi.";
 
     assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 18))))
-        .isEqualTo("[NAME] teacher [NAME] said hi.");
+        .isEqualTo("[NAME/NOM] teacher [NAME/NOM] said hi.");
   }
 
   @Test
@@ -85,7 +85,7 @@ class ContentServiceTest {
     String content = "I met Prince Edward Island Sarah there.";
 
     assertThat(contentService.cleanNames(content, List.of(new NameSpan(6, 32))))
-        .isEqualTo("I met Prince Edward Island [NAME] there.");
+        .isEqualTo("I met Prince Edward Island [NAME/NOM] there.");
   }
 
   @Test
@@ -93,7 +93,7 @@ class ContentServiceTest {
     String content = "Edward called.";
 
     assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 6))))
-        .isEqualTo("[NAME] called.");
+        .isEqualTo("[NAME/NOM] called.");
   }
 
   @Test
@@ -109,7 +109,7 @@ class ContentServiceTest {
     var service = new ContentService(badWords, new CleanupWords(), nameFinder);
 
     assertThat(service.cleanNames("John teacher Smith said hi.", List.of(new NameSpan(0, 18))))
-        .isEqualTo("[NAME] teacher [NAME] said hi.");
+        .isEqualTo("[NAME/NOM] teacher [NAME/NOM] said hi.");
   }
 
   @Test
@@ -117,7 +117,7 @@ class ContentServiceTest {
     when(badWords.getAllowedWords()).thenReturn(Set.of("mary anne"));
 
     assertThat(contentService.cleanNames("Mary Anne Smith called.", List.of(new NameSpan(0, 15))))
-        .isEqualTo("[NAME] called.");
+        .isEqualTo("[NAME/NOM] called.");
   }
 
   @Test
@@ -125,7 +125,7 @@ class ContentServiceTest {
     String content = "Mary Ann Li Smith called.";
 
     assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 17))))
-        .isEqualTo("[NAME] Ann Li [NAME] called.");
+        .isEqualTo("[NAME/NOM] Ann Li [NAME/NOM] called.");
   }
 
   @Test
@@ -133,7 +133,7 @@ class ContentServiceTest {
     String content = "Smith, Al. called.";
 
     assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 10))))
-        .isEqualTo("[NAME] Al. called.");
+        .isEqualTo("[NAME/NOM] Al. called.");
   }
 
   @Test
@@ -141,7 +141,7 @@ class ContentServiceTest {
     String content = "TEACHER Teacher Québec Smith";
 
     assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 28))))
-        .isEqualTo("TEACHER Teacher Québec [NAME]");
+        .isEqualTo("TEACHER Teacher Québec [NAME/NOM]");
   }
 
   @Test
@@ -168,78 +168,50 @@ class ContentServiceTest {
     assertThat(words.containsWord("benjamin")).isFalse();
 
     assertThat(service.cleanNames("John Smith called.", List.of(new NameSpan(0, 10))))
-        .isEqualTo("[NAME] called.");
+        .isEqualTo("[NAME/NOM] called.");
     assertThat(service.cleanNames("Marie Jean called.", List.of(new NameSpan(0, 10))))
-        .isEqualTo("[NAME] called.");
+        .isEqualTo("[NAME/NOM] called.");
     assertThat(service.cleanNames("Guillaume Fortin called.", List.of(new NameSpan(0, 16))))
-        .isEqualTo("[NAME] called.");
+        .isEqualTo("[NAME/NOM] called.");
     assertThat(service.cleanNames("Gilles Mercier called.", List.of(new NameSpan(0, 14))))
-        .isEqualTo("[NAME] called.");
+        .isEqualTo("[NAME/NOM] called.");
     assertThat(service.cleanNames("Victoria Jordan called.", List.of(new NameSpan(0, 15))))
-        .isEqualTo("[NAME] called.");
+        .isEqualTo("[NAME/NOM] called.");
     // Three-letter words stay visible. Ken is kept by that rule; Thompson is a name.
     assertThat(service.cleanNames("Ken Thompson called.", List.of(new NameSpan(0, 12))))
-        .isEqualTo("Ken [NAME] called.");
+        .isEqualTo("Ken [NAME/NOM] called.");
     assertThat(
             service.cleanNames(
                 "I met Prince Edward Island Sarah there.", List.of(new NameSpan(6, 32))))
-        .isEqualTo("I met Prince Edward Island [NAME] there.");
+        .isEqualTo("I met Prince Edward Island [NAME/NOM] there.");
   }
 
   @Test
-  void labelsEachKindOfPersonalInfoInEnglish() {
+  void labelsEachKindOfPersonalInfoInBothLanguages() {
     passProfanityThrough();
 
     assertThat(
-            contentService.cleanContent(
-                "Email me at jane.doe@example.com or call 613-555-0199.", "en"))
-        .isEqualTo("Email me at [EMAIL] or call [PHONE].");
+            contentService.cleanContent("Email me at jane.doe@example.com or call 613-555-0199."))
+        .isEqualTo("Email me at [EMAIL/COURRIEL] or call [PHONE/TÉLÉPHONE].");
     assertThat(
             contentService.cleanContent(
-                "My postal code K1A 0B1 and SIN 046 454 286 were rejected.", "en"))
-        .isEqualTo("My postal code [POSTAL CODE] and SIN [SIN] were rejected.");
-    assertThat(contentService.cleanContent("My passport AB123456 expired.", "en"))
-        .isEqualTo("My passport [PASSPORT] expired.");
-    assertThat(contentService.cleanContent("I live at 123 Main Street now.", "en"))
-        .isEqualTo("I live at [ADDRESS] now.");
+                "My postal code K1A 0B1 and SIN 046 454 286 were rejected."))
+        .isEqualTo("My postal code [POSTAL CODE/CODE POSTAL] and SIN [SIN/NAS] were rejected.");
+    assertThat(contentService.cleanContent("My passport AB123456 expired."))
+        .isEqualTo("My passport [PASSPORT/PASSEPORT] expired.");
+    assertThat(contentService.cleanContent("I live at 123 Main Street now."))
+        .isEqualTo("I live at [ADDRESS/ADRESSE] now.");
+    assertThat(contentService.cleanContent("J'habite au 123 rue Principale."))
+        .isEqualTo("J'habite au [ADDRESS/ADRESSE].");
   }
 
   @Test
-  void labelsEachKindOfPersonalInfoInFrench() {
-    passProfanityThrough();
-
-    assertThat(
-            contentService.cleanContent(
-                "Écrivez à jane.doe@example.com ou appelez 613-555-0199.", "fr"))
-        .isEqualTo("Écrivez à [COURRIEL] ou appelez [TÉLÉPHONE].");
-    assertThat(contentService.cleanContent("Mon code postal K1A 0B1 et NAS 046 454 286.", "fr"))
-        .isEqualTo("Mon code postal [CODE POSTAL] et NAS [NAS].");
-    assertThat(contentService.cleanContent("Mon passeport AB123456 est expiré.", "fr"))
-        .isEqualTo("Mon passeport [PASSEPORT] est expiré.");
-    assertThat(contentService.cleanContent("J'habite au 123 rue Principale.", "fr"))
-        .isEqualTo("J'habite au [ADRESSE].");
-  }
-
-  @Test
-  void labelsNamesInTheCommentsLanguage() {
+  void labelsNamesFoundInTheCleanedContent() {
     passProfanityThrough();
     when(nameFinder.find("Je suis Marie Tremblay.")).thenReturn(List.of(new NameSpan(8, 22)));
-    when(nameFinder.find("I am Marie Tremblay.")).thenReturn(List.of(new NameSpan(5, 19)));
 
-    assertThat(contentService.cleanContent("Je suis Marie Tremblay.", "fr"))
-        .isEqualTo("Je suis [NOM].");
-    assertThat(contentService.cleanContent("I am Marie Tremblay.", "en")).isEqualTo("I am [NAME].");
-  }
-
-  @Test
-  void usesFrenchLabelsForAnyCaseOfFrAndEnglishOtherwise() {
-    passProfanityThrough();
-    String content = "Call 613-555-0199.";
-
-    assertThat(contentService.cleanContent(content, "FR")).isEqualTo("Call [TÉLÉPHONE].");
-    assertThat(contentService.cleanContent(content, null)).isEqualTo("Call [PHONE].");
-    assertThat(contentService.cleanContent(content, "es")).isEqualTo("Call [PHONE].");
-    assertThat(contentService.cleanContent(content)).isEqualTo("Call [PHONE].");
+    assertThat(contentService.cleanContent("Je suis Marie Tremblay."))
+        .isEqualTo("Je suis [NAME/NOM].");
   }
 
   @Test
@@ -249,21 +221,20 @@ class ContentServiceTest {
     assertThat(
             contentService.cleanNames(
                 content, List.of(new NameSpan(5, 16), new NameSpan(0, 10), new NameSpan(5, 10))))
-        .isEqualTo("[NAME] called.");
+        .isEqualTo("[NAME/NOM] called.");
   }
 
   @Test
   void peelLeavesAnEarlierLabelVisible() {
     assertThat(
             contentService.cleanNames(
-                "[EMAIL] Smith wrote.", List.of(new NameSpan(0, 13)), LabelLanguage.ENGLISH))
-        .isEqualTo("[EMAIL] [NAME] wrote.");
+                "[EMAIL/COURRIEL] Smith wrote.", List.of(new NameSpan(0, 22))))
+        .isEqualTo("[EMAIL/COURRIEL] [NAME/NOM] wrote.");
+    // A label with spaces is several words, and each stays visible
     assertThat(
             contentService.cleanNames(
-                "[CODE POSTAL] Tremblay a écrit.",
-                List.of(new NameSpan(0, 22)),
-                LabelLanguage.FRENCH))
-        .isEqualTo("[CODE POSTAL] [NOM] a écrit.");
+                "[POSTAL CODE/CODE POSTAL] Tremblay a écrit.", List.of(new NameSpan(0, 34))))
+        .isEqualTo("[POSTAL CODE/CODE POSTAL] [NAME/NOM] a écrit.");
   }
 
   /** BadWords is a mock, so censor returns null unless stubbed. */
@@ -276,6 +247,6 @@ class ContentServiceTest {
     when(badWords.getAllowedWords()).thenReturn(Set.of("josé", "rene"));
 
     assertThat(contentService.cleanNames("JOSÉ René Smith", List.of(new NameSpan(0, 15))))
-        .isEqualTo("JOSÉ [NAME]");
+        .isEqualTo("JOSÉ [NAME/NOM]");
   }
 }
