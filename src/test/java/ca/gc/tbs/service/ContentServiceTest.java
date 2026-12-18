@@ -6,6 +6,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import ca.gc.tbs.service.ContentService.LabelLanguage;
 import ca.gc.tbs.service.ContentService.NameSpan;
 import java.util.List;
 import java.util.Set;
@@ -254,11 +255,14 @@ class ContentServiceTest {
   @Test
   void peelLeavesAnEarlierLabelVisible() {
     assertThat(
-            contentService.cleanNames("[EMAIL] Smith wrote.", List.of(new NameSpan(0, 13)), false))
+            contentService.cleanNames(
+                "[EMAIL] Smith wrote.", List.of(new NameSpan(0, 13)), LabelLanguage.ENGLISH))
         .isEqualTo("[EMAIL] [NAME] wrote.");
     assertThat(
             contentService.cleanNames(
-                "[CODE POSTAL] Tremblay a écrit.", List.of(new NameSpan(0, 22)), true))
+                "[CODE POSTAL] Tremblay a écrit.",
+                List.of(new NameSpan(0, 22)),
+                LabelLanguage.FRENCH))
         .isEqualTo("[CODE POSTAL] [NOM] a écrit.");
   }
 
