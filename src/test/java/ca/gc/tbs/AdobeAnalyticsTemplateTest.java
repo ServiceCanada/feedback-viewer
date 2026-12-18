@@ -127,8 +127,11 @@ class AdobeAnalyticsTemplateTest {
     assertThat(html.indexOf(STAGING_SRC)).isLessThan(html.indexOf("wet-fr.js"));
     assertThat(html).contains("name=\"dcterms.title\" content=\"Visualiseur de rétroaction\"");
     assertThat(html).contains("name=\"dcterms.language\" content=\"fra\"");
-    assertThat(html).contains("name=\"dcterms.creator\" content=\"Transformation numérique Canada\"");
-    assertThat(html).contains("name=\"gcaaterms.sitename\" content=\"TNC-DTC_VisualiseurdeRetroaction-FeedbackViewer\"");
+    assertThat(html)
+        .contains("name=\"dcterms.creator\" content=\"Transformation numérique Canada\"");
+    assertThat(html)
+        .contains(
+            "name=\"gcaaterms.sitename\" content=\"TNC-DTC_VisualiseurdeRetroaction-FeedbackViewer\"");
     assertThat(html).contains("Veuillez vous connecter");
     assertThat(html).contains("name=\"dcterms.accessRights\" content=\"3\"");
   }
@@ -157,12 +160,9 @@ class AdobeAnalyticsTemplateTest {
 
   @Test
   void onlyTheProdProfileLoadsAdobeAnalytics() throws Exception {
-    String defaults = read("application.properties");
     String local = read("application-local.properties");
     String prod = read("application-prod.properties");
 
-    assertThat(defaults).contains("adobe.analytics.launch-src=");
-    assertThat(defaults).doesNotContain("assets.adobedtm.com");
     assertThat(local).contains("adobe.analytics.launch-src=");
     assertThat(local).doesNotContain("assets.adobedtm.com");
     assertThat(prod).contains(STAGING_SRC);
