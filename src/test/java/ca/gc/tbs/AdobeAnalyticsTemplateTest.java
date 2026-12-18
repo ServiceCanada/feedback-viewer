@@ -128,7 +128,7 @@ class AdobeAnalyticsTemplateTest {
     assertThat(html).contains("name=\"dcterms.title\" content=\"Visualiseur de rétroaction\"");
     assertThat(html).contains("name=\"dcterms.language\" content=\"fra\"");
     assertThat(html).contains("name=\"dcterms.creator\" content=\"Transformation numérique Canada\"");
-    assertThat(html).contains("name=\"gcaaterms.sitename\" content=\"VisualiseurdeRetroaction\"");
+    assertThat(html).contains("name=\"gcaaterms.sitename\" content=\"TNC-DTC_VisualiseurdeRetroaction-FeedbackViewer\"");
     assertThat(html).contains("Veuillez vous connecter");
     assertThat(html).contains("name=\"dcterms.accessRights\" content=\"3\"");
   }
