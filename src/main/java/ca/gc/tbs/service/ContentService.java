@@ -1,11 +1,14 @@
 package ca.gc.tbs.service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.MatchResult;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -62,6 +65,33 @@ public class ContentService {
       Pattern.compile(
           "(?i)\\b(?:street|avenue|road|drive|boulevard|lane|court|place|terrace|parkway|circle|highway|way|loop|trail|pike|row|crescent|close|point|green|grove|gate|heights|landing|link|manor|park|ridge|rise|square|view|walk|crossing|meadow|garden|gardens|glen|heath|hollow|knoll|mews|village|shore|shores|hill|hills|acres|valley|rue|chemin|route|terrasse|rang|promenade|cours|voie|terrain|all[ée]e?|st|ave|av|av\\.|rd|dr|blvd|boul|boul\\.|ln|ct|pl|ter|terr|pkwy|cir|ci|hwy|wy|trl|cres|cr|cl|pt|gr|gv|ga|ht|hts|ld|lk|mr|pa|pk|rg|ri|rw|sq|tc|vi|vw|wk|co|ba|bv|hl|tr|cv|li|me|gd|mt|ca|gw|ce|he|sm|rp|al|ch|ch\\.|chem|chem\\.|rte|all\\.|allee|prom|prom\\.)\\s+(\\d{1,6}[A-Za-zÀ-ÿ]?)\\b");
 
+  /**
+   * What replaces each kind of personal information. Bilingual, so one search finds a type across
+   * English and French comments.
+   */
+  enum Label {
+    NAME("[NAME/NOM]"),
+    EMAIL("[EMAIL/COURRIEL]"),
+    PHONE("[PHONE/TÉLÉPHONE]"),
+    ADDRESS("[ADDRESS/ADRESSE]"),
+    POSTAL_CODE("[POSTAL CODE/CODE POSTAL]"),
+    SIN("[SIN/NAS]"),
+    PASSPORT("[PASSPORT/PASSEPORT]");
+
+    final String text;
+
+    Label(String text) {
+      this.text = text;
+    }
+  }
+
+  // A label already in the content, so name cleaning leaves it alone
+  private static final Pattern LABEL_PATTERN =
+      Pattern.compile(
+          Arrays.stream(Label.values())
+              .map(label -> Pattern.quote(label.text))
+              .collect(Collectors.joining("|")));
+
   // Words inside a person-name span
   private static final Pattern WORD_PATTERN = Pattern.compile("\\S+");
 
@@ -82,6 +112,9 @@ public class ContentService {
     return badWords.getAllowedWords();
   }
 
+  /**
+   * Replaces personal information with a label saying what was hidden, such as [PHONE/TÉLÉPHONE].
+   */
   public String cleanContent(String content) {
     if (content.isEmpty()) {
       return content;
@@ -140,33 +173,49 @@ public class ContentService {
   }
 
   private String cleanPostalCode(String content) {
-    return POSTAL_CODE_PATTERN.matcher(content).replaceAll("### ###");
+    return replaceAll(POSTAL_CODE_PATTERN, content, Label.POSTAL_CODE.text);
   }
 
   private String cleanPassportNumber(String content) {
-    return PASSPORT_PATTERN.matcher(content).replaceAll("## ######");
+    return replaceAll(PASSPORT_PATTERN, content, Label.PASSPORT.text);
   }
 
   private String cleanSIN(String content) {
-    return SIN_PATTERN.matcher(content).replaceAll("### ### ###");
+    return replaceAll(SIN_PATTERN, content, Label.SIN.text);
   }
 
   private String cleanPhoneNumber(String content) {
-    content = PHONE_PATTERN_1.matcher(content).replaceAll("# ### ### ###");
-    content = PHONE_PATTERN_2.matcher(content).replaceAll("# ### ### ###");
-    return content;
+    String label = Label.PHONE.text;
+    content = replaceAll(PHONE_PATTERN_1, content, label);
+    return replaceAll(PHONE_PATTERN_2, content, label);
   }
 
   private String cleanEmailAddress(String content) {
-    return EMAIL_PATTERN.matcher(content).replaceAll("####@####.####");
+    return replaceAll(EMAIL_PATTERN, content, Label.EMAIL.text);
   }
 
   private String cleanStreetAddress(String content) {
-    content = ADDRESS_PATTERN_1.matcher(content).replaceAll("### #### ######");
-    content = ADDRESS_PATTERN_2.matcher(content).replaceAll("### #### ######");
-    content = ADDRESS_PATTERN_3.matcher(content).replaceAll("### #### ######");
-    content = ADDRESS_PATTERN_4.matcher(content).replaceAll("### #### ######");
-    return content;
+    String label = Label.ADDRESS.text;
+    content = replaceAll(ADDRESS_PATTERN_1, content, label);
+    content = replaceAll(ADDRESS_PATTERN_2, content, label);
+    content = replaceAll(ADDRESS_PATTERN_3, content, label);
+    return replaceAll(ADDRESS_PATTERN_4, content, label);
+  }
+
+  /**
+   * Replaces each match with the label, keeping whitespace the match took at either end: the phone
+   * pattern takes the space before a number, which would join the label to the word before it.
+   */
+  private static String replaceAll(Pattern pattern, String content, String label) {
+    return pattern
+        .matcher(content)
+        .replaceAll(
+            match -> {
+              String text = match.group();
+              String before = text.substring(0, text.length() - text.stripLeading().length());
+              String after = text.substring(text.stripTrailing().length());
+              return Matcher.quoteReplacement(before + label + after);
+            });
   }
 
   /** Cleans person names from content using GLiNER entity recognition. */
@@ -178,9 +227,10 @@ public class ContentService {
   record NameSpan(int start, int end) {}
 
   /**
-   * Hashes the words of each name span with # of the same length, except words that stay visible: a
-   * word of 3 letters or less, a cleanup word, a word inside a whole cleanup phrase, or an exact
-   * allowed word.
+   * Replaces the words of each name span with the name label, except words that stay visible: a
+   * word of 3 letters or less, a cleanup word, a word inside a whole cleanup phrase, an exact
+   * allowed word, or a label put there by an earlier step. Consecutive hidden words get one label,
+   * so "John Smith" becomes "[NAME/NOM]".
    */
   String cleanNames(String content, List<NameSpan> spans) {
     if (spans.isEmpty()) {
@@ -188,14 +238,11 @@ public class ContentService {
     }
 
     Set<String> allowedWords = getAllowedWords();
+    List<MatchResult> labels = LABEL_PATTERN.matcher(content).results().toList();
 
-    // Process spans in reverse order to preserve character offsets
-    var spanList = new ArrayList<>(spans);
-    spanList.sort(Comparator.comparingInt(NameSpan::start).reversed());
-
-    var sb = new StringBuilder(content);
-
-    for (NameSpan span : spanList) {
+    // Runs of hidden words as [start, end], in content order
+    var hidden = new ArrayList<int[]>();
+    for (NameSpan span : mergeOverlapping(spans)) {
       var words = new ArrayList<MatchResult>();
       var matcher = WORD_PATTERN.matcher(content).region(span.start(), span.end());
       while (matcher.find()) {
@@ -208,7 +255,6 @@ public class ContentService {
       }
       boolean[] inPhrase = cleanupWords.phraseHits(folded);
 
-      // Hash each run of consecutive hidden words as one block, so "John Smith" is one run of #
       int runStart = -1;
       int runEnd = -1;
       for (int i = 0; i < words.size(); i++) {
@@ -217,9 +263,12 @@ public class ContentService {
             inPhrase[i]
                 || isShortWord(word.group())
                 || cleanupWords.containsWord(folded.get(i))
-                || allowedWords.contains(word.group().trim().toLowerCase());
+                || allowedWords.contains(word.group().trim().toLowerCase())
+                || isInsideLabel(word, labels);
         if (visible) {
-          hashRange(sb, runStart, runEnd);
+          if (runStart >= 0) {
+            hidden.add(new int[] {runStart, runEnd});
+          }
           runStart = -1;
         } else {
           if (runStart < 0) {
@@ -228,20 +277,47 @@ public class ContentService {
           runEnd = word.end();
         }
       }
-      hashRange(sb, runStart, runEnd);
+      if (runStart >= 0) {
+        hidden.add(new int[] {runStart, runEnd});
+      }
     }
 
+    // A label changes the text length, so replace from the end to keep earlier offsets valid
+    String label = Label.NAME.text;
+    var sb = new StringBuilder(content);
+    for (int i = hidden.size() - 1; i >= 0; i--) {
+      sb.replace(hidden.get(i)[0], hidden.get(i)[1], label);
+    }
     return sb.toString();
+  }
+
+  /** Sorted by start, with overlapping spans joined, so no text gets two labels. */
+  private static List<NameSpan> mergeOverlapping(List<NameSpan> spans) {
+    var sorted = new ArrayList<>(spans);
+    sorted.sort(Comparator.comparingInt(NameSpan::start));
+    var merged = new ArrayList<NameSpan>();
+    for (NameSpan span : sorted) {
+      if (!merged.isEmpty() && span.start() < merged.getLast().end()) {
+        NameSpan last = merged.removeLast();
+        merged.add(new NameSpan(last.start(), Math.max(last.end(), span.end())));
+      } else {
+        merged.add(span);
+      }
+    }
+    return merged;
+  }
+
+  private static boolean isInsideLabel(MatchResult word, List<MatchResult> labels) {
+    for (MatchResult label : labels) {
+      if (word.start() >= label.start() && word.end() <= label.end()) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /** Counts letters and digits only, so "Al," is a short word. */
   private static boolean isShortWord(String word) {
     return word.codePoints().filter(Character::isLetterOrDigit).count() <= MAX_VISIBLE_WORD_LENGTH;
-  }
-
-  private static void hashRange(StringBuilder sb, int start, int end) {
-    if (start >= 0) {
-      sb.replace(start, end, "#".repeat(end - start));
-    }
   }
 }
