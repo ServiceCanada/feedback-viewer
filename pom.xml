@@ -172,11 +172,16 @@
             <artifactId>caffeine</artifactId>
         </dependency>
 
-        <!-- Apache OpenNLP (replaces Stanford CoreNLP) -->
+        <!-- GLiNER4j person-name finder; declares onnxruntime as provided, built against 1.27.0 -->
         <dependency>
-            <groupId>org.apache.opennlp</groupId>
-            <artifactId>opennlp-tools</artifactId>
-            <version>2.5.9</version>
+            <groupId>io.gravitee.ai.gliner4j</groupId>
+            <artifactId>gliner4j-core</artifactId>
+            <version>1.1.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.microsoft.onnxruntime</groupId>
+            <artifactId>onnxruntime</artifactId>
+            <version>1.27.0</version>
         </dependency>
 
         <!-- LOGGING DEPENDENCIES -->
@@ -201,6 +206,12 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- The viewer never loads GLiNER. Cron uses the classes jar and its own copy. -->
+                    <excludeGroupIds>
+                        io.gravitee.ai.gliner4j,com.microsoft.onnxruntime,ai.djl,ai.djl.huggingface
+                    </excludeGroupIds>
+                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -216,7 +227,7 @@
                             <classifier>classes</classifier>
                             <includes>
                                 <include>**/*.class</include>
-                                <include>opennlp/**</include>
+                                <include>cleanup/**</include>
                             </includes>
                         </configuration>
                     </execution>

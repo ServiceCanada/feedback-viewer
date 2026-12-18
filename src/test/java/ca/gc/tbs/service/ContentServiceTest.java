@@ -1,48 +1,195 @@
 package ca.gc.tbs.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import ca.gc.tbs.service.ContentService.NameSpan;
+import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class ContentServiceTest {
 
+  private BadWords badWords;
+  private GlinerNameFinder nameFinder;
   private ContentService contentService;
 
   @BeforeEach
   void setUp() {
-    BadWords badWords = mock(BadWords.class);
+    badWords = mock(BadWords.class);
     when(badWords.getAllowedWords()).thenReturn(Set.of());
-    contentService = new ContentService(badWords);
-    contentService.init();
+    // Small cleanup index: teacher, enseignant, quebec, and the phrase "prince edward island"
+    CleanupWords cleanupWords = new CleanupWords("/cleanup-test/");
+    cleanupWords.init();
+    // The GLiNER model is not loaded in unit tests, so the finder is a mock
+    nameFinder = mock(GlinerNameFinder.class);
+    contentService = new ContentService(badWords, cleanupWords, nameFinder);
   }
 
   @Test
-  void redactsEveryOccurrenceOfARepeatedName() {
+  void cleansTheSpansTheNameFinderReturns() {
+    String content = "I spoke with John Smith about my file.";
+    when(nameFinder.find(content)).thenReturn(List.of(new NameSpan(13, 23)));
+
+    assertThat(contentService.cleanNames(content))
+        .isEqualTo("I spoke with ########## about my file.");
+  }
+
+  @Test
+  void propagatesANameFinderErrorInsteadOfSkippingNameCleaning() {
+    when(nameFinder.find("John Smith")).thenThrow(new IllegalStateException("inference failed"));
+
+    assertThatThrownBy(() -> contentService.cleanNames("John Smith"))
+        .isInstanceOf(IllegalStateException.class);
+  }
+
+  @Test
+  void peelHashesARepeatedNameAtBothSpans() {
+    String content = "John Smith called me. Later John Smith called again.";
+
     String cleaned =
-        contentService.cleanNames("John Smith called me. Later John Smith called again.");
+        contentService.cleanNames(content, List.of(new NameSpan(0, 10), new NameSpan(28, 38)));
 
-    assertThat(cleaned).doesNotContain("John").doesNotContain("Smith");
+    assertThat(cleaned).isEqualTo("########## called me. Later ########## called again.");
   }
 
   @Test
-  void redactsDistinctNamesAndKeepsTheRestOfTheText() {
-    String content = "I spoke with John Smith and then with Mary Johnson about my file.";
+  void peelLeavesASpanOfOnlyCleanupWordsVisible() {
+    String content = "Ask Teacher Enseignant today.";
 
-    String cleaned = contentService.cleanNames(content);
-
-    assertThat(cleaned)
-        .isEqualTo("I spoke with ########## and then with ############ about my file.")
-        .hasSameSizeAs(content);
+    assertThat(contentService.cleanNames(content, List.of(new NameSpan(4, 22)))).isEqualTo(content);
   }
 
   @Test
-  void leavesContentWithoutNamesUnchanged() {
-    String content = "The page did not load when I tried to apply.";
+  void peelKeepsACleanupWordWithTrailingPunctuation() {
+    String content = "John teacher, Smith said hi.";
 
-    assertThat(contentService.cleanNames(content)).isEqualTo(content);
+    assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 19))))
+        .isEqualTo("#### teacher, ##### said hi.");
+  }
+
+  @Test
+  void peelKeepsACleanupWordInTheMiddleOfASpan() {
+    String content = "John teacher Smith said hi.";
+
+    assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 18))))
+        .isEqualTo("#### teacher ##### said hi.");
+  }
+
+  @Test
+  void peelKeepsAPhraseInsideALongerSpan() {
+    String content = "I met Prince Edward Island Sarah there.";
+
+    assertThat(contentService.cleanNames(content, List.of(new NameSpan(6, 32))))
+        .isEqualTo("I met Prince Edward Island ##### there.");
+  }
+
+  @Test
+  void peelHashesAPhraseTokenThatIsTheWholeSpan() {
+    String content = "Edward called.";
+
+    assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 6))))
+        .isEqualTo("###### called.");
+  }
+
+  @Test
+  void peelLeavesContentWithNoSpansUnchanged() {
+    String content = "John Smith called me.";
+
+    assertThat(contentService.cleanNames(content, List.of())).isEqualTo(content);
+  }
+
+  @Test
+  void peelKeepsAnAllowedWordThatIsNotInTheCleanupIndex() {
+    when(badWords.getAllowedWords()).thenReturn(Set.of("teacher"));
+    var service = new ContentService(badWords, new CleanupWords(), nameFinder);
+
+    assertThat(service.cleanNames("John teacher Smith said hi.", List.of(new NameSpan(0, 18))))
+        .isEqualTo("#### teacher ##### said hi.");
+  }
+
+  @Test
+  void peelDoesNotPeelATokenOutOfAMultiWordAllowedEntry() {
+    when(badWords.getAllowedWords()).thenReturn(Set.of("mary anne"));
+
+    assertThat(contentService.cleanNames("Mary Anne Smith called.", List.of(new NameSpan(0, 15))))
+        .isEqualTo("############### called.");
+  }
+
+  @Test
+  void peelKeepsWordsOfThreeLettersOrLess() {
+    String content = "Mary Ann Li Smith called.";
+
+    assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 17))))
+        .isEqualTo("#### Ann Li ##### called.");
+  }
+
+  @Test
+  void peelIgnoresPunctuationWhenCountingLetters() {
+    String content = "Smith, Al. called.";
+
+    assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 10))))
+        .isEqualTo("###### Al. called.");
+  }
+
+  @Test
+  void peelCleanupMatchIgnoresCaseAndAccents() {
+    String content = "TEACHER Teacher Québec Smith";
+
+    assertThat(contentService.cleanNames(content, List.of(new NameSpan(0, 28))))
+        .isEqualTo("TEACHER Teacher Québec #####");
+  }
+
+  @Test
+  void peelHashesPersonalNamesThatAreAlsoOrdinaryWords() {
+    CleanupWords words = new CleanupWords();
+    words.init();
+    var service = new ContentService(badWords, words, nameFinder);
+
+    assertThat(words.containsWord("teacher")).isTrue();
+    assertThat(words.containsWord("john")).isFalse();
+    assertThat(words.containsWord("smith")).isFalse();
+    assertThat(words.containsWord("marie")).isFalse();
+    assertThat(words.containsWord("jean")).isFalse();
+    assertThat(words.containsWord("fortin")).isFalse();
+    assertThat(words.containsWord("mercier")).isFalse();
+    assertThat(words.containsWord("boucher")).isFalse();
+    assertThat(words.containsWord("poirier")).isFalse();
+    assertThat(words.containsWord("gilles")).isFalse();
+    assertThat(words.containsWord("guillaume")).isFalse();
+    assertThat(words.containsWord("thompson")).isFalse();
+    assertThat(words.containsWord("brandon")).isFalse();
+    assertThat(words.containsWord("victoria")).isFalse();
+    assertThat(words.containsWord("jordan")).isFalse();
+    assertThat(words.containsWord("benjamin")).isFalse();
+
+    assertThat(service.cleanNames("John Smith called.", List.of(new NameSpan(0, 10))))
+        .isEqualTo("########## called.");
+    assertThat(service.cleanNames("Marie Jean called.", List.of(new NameSpan(0, 10))))
+        .isEqualTo("########## called.");
+    assertThat(service.cleanNames("Guillaume Fortin called.", List.of(new NameSpan(0, 16))))
+        .isEqualTo("################ called.");
+    assertThat(service.cleanNames("Gilles Mercier called.", List.of(new NameSpan(0, 14))))
+        .isEqualTo("############## called.");
+    assertThat(service.cleanNames("Victoria Jordan called.", List.of(new NameSpan(0, 15))))
+        .isEqualTo("############### called.");
+    // Three-letter words stay visible. Ken is kept by that rule; Thompson is a name.
+    assertThat(service.cleanNames("Ken Thompson called.", List.of(new NameSpan(0, 12))))
+        .isEqualTo("Ken ######## called.");
+    assertThat(
+            service.cleanNames(
+                "I met Prince Edward Island Sarah there.", List.of(new NameSpan(6, 32))))
+        .isEqualTo("I met Prince Edward Island ##### there.");
+  }
+
+  @Test
+  void peelAllowedMatchIgnoresCaseButNotAccents() {
+    when(badWords.getAllowedWords()).thenReturn(Set.of("josé", "rene"));
+
+    assertThat(contentService.cleanNames("JOSÉ René Smith", List.of(new NameSpan(0, 15))))
+        .isEqualTo("JOSÉ ##########");
   }
 }

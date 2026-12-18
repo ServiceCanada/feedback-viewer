@@ -1,26 +1,19 @@
 package ca.gc.tbs.service;
 
-import jakarta.annotation.PostConstruct;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Set;
+import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
-import opennlp.tools.namefind.NameFinderME;
-import opennlp.tools.namefind.TokenNameFinderModel;
-import opennlp.tools.tokenize.TokenizerME;
-import opennlp.tools.tokenize.TokenizerModel;
-import opennlp.tools.util.Span;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 
-@Service
+/**
+ * Not a component: the viewer never creates one, so it starts without the GLiNER model. The cron
+ * job declares it as a bean.
+ */
 public class ContentService {
   private static final Logger logger = LoggerFactory.getLogger(ContentService.class);
 
@@ -69,39 +62,20 @@ public class ContentService {
       Pattern.compile(
           "(?i)\\b(?:street|avenue|road|drive|boulevard|lane|court|place|terrace|parkway|circle|highway|way|loop|trail|pike|row|crescent|close|point|green|grove|gate|heights|landing|link|manor|park|ridge|rise|square|view|walk|crossing|meadow|garden|gardens|glen|heath|hollow|knoll|mews|village|shore|shores|hill|hills|acres|valley|rue|chemin|route|terrasse|rang|promenade|cours|voie|terrain|all[ée]e?|st|ave|av|av\\.|rd|dr|blvd|boul|boul\\.|ln|ct|pl|ter|terr|pkwy|cir|ci|hwy|wy|trl|cres|cr|cl|pt|gr|gv|ga|ht|hts|ld|lk|mr|pa|pk|rg|ri|rw|sq|tc|vi|vw|wk|co|ba|bv|hl|tr|cv|li|me|gd|mt|ca|gw|ce|he|sm|rp|al|ch|ch\\.|chem|chem\\.|rte|all\\.|allee|prom|prom\\.)\\s+(\\d{1,6}[A-Za-zÀ-ÿ]?)\\b");
 
-  // Apache OpenNLP models
-  private TokenizerModel tokenizerModel;
-  private TokenNameFinderModel nerModel;
+  // Words inside a person-name span
+  private static final Pattern WORD_PATTERN = Pattern.compile("\\S+");
+
+  // Words this short stay visible inside a person-name span
+  private static final int MAX_VISIBLE_WORD_LENGTH = 3;
 
   private final BadWords badWords;
+  private final CleanupWords cleanupWords;
+  private final GlinerNameFinder nameFinder;
 
-  @Autowired
-  public ContentService(BadWords badWords) {
+  public ContentService(BadWords badWords, CleanupWords cleanupWords, GlinerNameFinder nameFinder) {
     this.badWords = badWords;
-  }
-
-  @PostConstruct
-  public void init() {
-    try {
-      try (InputStream tokenStream = getClass().getResourceAsStream("/opennlp/en-token.bin")) {
-        if (tokenStream != null) {
-          tokenizerModel = new TokenizerModel(tokenStream);
-          logger.info("OpenNLP tokenizer model loaded successfully");
-        } else {
-          logger.warn("OpenNLP tokenizer model not found at /opennlp/en-token.bin");
-        }
-      }
-      try (InputStream nerStream = getClass().getResourceAsStream("/opennlp/en-ner-person.bin")) {
-        if (nerStream != null) {
-          nerModel = new TokenNameFinderModel(nerStream);
-          logger.info("OpenNLP NER person model loaded successfully");
-        } else {
-          logger.warn("OpenNLP NER person model not found at /opennlp/en-ner-person.bin");
-        }
-      }
-    } catch (IOException e) {
-      logger.error("Error loading OpenNLP models", e);
-    }
+    this.cleanupWords = cleanupWords;
+    this.nameFinder = nameFinder;
   }
 
   private Set<String> getAllowedWords() {
@@ -195,72 +169,79 @@ public class ContentService {
     return content;
   }
 
-  /** Cleans person names from content using Apache OpenNLP entity recognition. */
+  /** Cleans person names from content using GLiNER entity recognition. */
   public String cleanNames(String content) {
-    if (tokenizerModel == null || nerModel == null) {
-      logger.warn("OpenNLP models not loaded, skipping name cleaning");
+    return cleanNames(content, nameFinder.find(content));
+  }
+
+  /** A person-name span as character offsets in the content, end exclusive. */
+  record NameSpan(int start, int end) {}
+
+  /**
+   * Hashes the words of each name span with # of the same length, except words that stay visible: a
+   * word of 3 letters or less, a cleanup word, a word inside a whole cleanup phrase, or an exact
+   * allowed word.
+   */
+  String cleanNames(String content, List<NameSpan> spans) {
+    if (spans.isEmpty()) {
       return content;
     }
 
-    try {
-      // Tokenize the content
-      var tokenizer = new TokenizerME(tokenizerModel);
-      var tokenSpans = tokenizer.tokenizePos(content);
-      var tokens = Span.spansToStrings(tokenSpans, content);
+    Set<String> allowedWords = getAllowedWords();
 
-      // Find person names
-      var nameFinder = new NameFinderME(nerModel);
-      var nameSpans = nameFinder.find(tokens);
+    // Process spans in reverse order to preserve character offsets
+    var spanList = new ArrayList<>(spans);
+    spanList.sort(Comparator.comparingInt(NameSpan::start).reversed());
 
-      if (nameSpans.length == 0) {
-        return content;
+    var sb = new StringBuilder(content);
+
+    for (NameSpan span : spanList) {
+      var words = new ArrayList<MatchResult>();
+      var matcher = WORD_PATTERN.matcher(content).region(span.start(), span.end());
+      while (matcher.find()) {
+        words.add(matcher.toMatchResult());
       }
 
-      var commonPronouns =
-          new HashSet<String>(Arrays.asList("he", "she", "him", "her", "his", "hers"));
+      var folded = new ArrayList<String>();
+      for (MatchResult word : words) {
+        folded.add(CleanupWords.fold(word.group()));
+      }
+      boolean[] inPhrase = cleanupWords.phraseHits(folded);
 
-      // Process spans in reverse order to preserve character offsets
-      var spanList = new ArrayList<>(Arrays.asList(nameSpans));
-      Collections.reverse(spanList);
-
-      var sb = new StringBuilder(content);
-
-      for (Span span : spanList) {
-        // Build the name text from tokens
-        var nameBuilder = new StringBuilder();
-        for (int i = span.getStart(); i < span.getEnd(); i++) {
-          if (i > span.getStart()) {
-            nameBuilder.append(" ");
+      // Hash each run of consecutive hidden words as one block, so "John Smith" is one run of #
+      int runStart = -1;
+      int runEnd = -1;
+      for (int i = 0; i < words.size(); i++) {
+        MatchResult word = words.get(i);
+        boolean visible =
+            inPhrase[i]
+                || isShortWord(word.group())
+                || cleanupWords.containsWord(folded.get(i))
+                || allowedWords.contains(word.group().trim().toLowerCase());
+        if (visible) {
+          hashRange(sb, runStart, runEnd);
+          runStart = -1;
+        } else {
+          if (runStart < 0) {
+            runStart = word.start();
           }
-          nameBuilder.append(tokens[i]);
-        }
-        String nameText = nameBuilder.toString();
-        String nameLower = nameText.toLowerCase();
-
-        // Check if allowed
-        boolean isAllowed = getAllowedWords().contains(nameLower);
-        if (!isAllowed && nameLower.contains(" ")) {
-          for (String word : nameLower.split("\\s+")) {
-            if (getAllowedWords().contains(word)) {
-              isAllowed = true;
-              break;
-            }
-          }
-        }
-
-        if (!commonPronouns.contains(nameLower) && !isAllowed) {
-          // Replace the name at its position in the content
-          int nameStart = tokenSpans[span.getStart()].getStart();
-          int nameEnd = tokenSpans[span.getEnd() - 1].getEnd();
-          sb.replace(nameStart, nameEnd, "#".repeat(nameEnd - nameStart));
+          runEnd = word.end();
         }
       }
+      hashRange(sb, runStart, runEnd);
+    }
 
-      nameFinder.clearAdaptiveData();
-      return sb.toString();
-    } catch (Exception e) {
-      logger.error("Error during NLP processing", e);
-      return content;
+    return sb.toString();
+  }
+
+  /** Counts letters and digits only, so "Al," is a short word. */
+  private static boolean isShortWord(String word) {
+    return word.codePoints().filter(Character::isLetterOrDigit).count() <= MAX_VISIBLE_WORD_LENGTH;
+  }
+
+  private static void hashRange(StringBuilder sb, int start, int end) {
+    if (start >= 0) {
+      sb.replace(start, end, "#".repeat(end - start));
     }
   }
 }

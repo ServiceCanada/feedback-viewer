@@ -2,7 +2,6 @@ package ca.gc.tbs.controller;
 
 import ca.gc.tbs.domain.Problem;
 import ca.gc.tbs.repository.ProblemRepository;
-import ca.gc.tbs.service.ContentService;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.net.URL;
@@ -23,9 +22,6 @@ import org.springframework.web.servlet.view.RedirectView;
 public class ImportController {
 
   @Autowired ProblemRepository problemRepository;
-
-  @Autowired ContentService contentService;
-
   SimpleDateFormat OUTPUT_FORMAT = new SimpleDateFormat("yyyy-MM-dd");
 
   @GetMapping(value = "/importcsv")
