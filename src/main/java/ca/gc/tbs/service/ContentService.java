@@ -1,11 +1,15 @@
 package ca.gc.tbs.service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.MatchResult;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -62,6 +66,37 @@ public class ContentService {
       Pattern.compile(
           "(?i)\\b(?:street|avenue|road|drive|boulevard|lane|court|place|terrace|parkway|circle|highway|way|loop|trail|pike|row|crescent|close|point|green|grove|gate|heights|landing|link|manor|park|ridge|rise|square|view|walk|crossing|meadow|garden|gardens|glen|heath|hollow|knoll|mews|village|shore|shores|hill|hills|acres|valley|rue|chemin|route|terrasse|rang|promenade|cours|voie|terrain|all[ée]e?|st|ave|av|av\\.|rd|dr|blvd|boul|boul\\.|ln|ct|pl|ter|terr|pkwy|cir|ci|hwy|wy|trl|cres|cr|cl|pt|gr|gv|ga|ht|hts|ld|lk|mr|pa|pk|rg|ri|rw|sq|tc|vi|vw|wk|co|ba|bv|hl|tr|cv|li|me|gd|mt|ca|gw|ce|he|sm|rp|al|ch|ch\\.|chem|chem\\.|rte|all\\.|allee|prom|prom\\.)\\s+(\\d{1,6}[A-Za-zÀ-ÿ]?)\\b");
 
+  /** What replaces each kind of personal information, in the comment's language. */
+  enum Label {
+    NAME("[NAME]", "[NOM]"),
+    EMAIL("[EMAIL]", "[COURRIEL]"),
+    PHONE("[PHONE]", "[TÉLÉPHONE]"),
+    ADDRESS("[ADDRESS]", "[ADRESSE]"),
+    POSTAL_CODE("[POSTAL CODE]", "[CODE POSTAL]"),
+    SIN("[SIN]", "[NAS]"),
+    PASSPORT("[PASSPORT]", "[PASSEPORT]");
+
+    private final String english;
+    private final String french;
+
+    Label(String english, String french) {
+      this.english = english;
+      this.french = french;
+    }
+
+    String in(boolean french) {
+      return french ? this.french : english;
+    }
+  }
+
+  // A label already in the content, so name cleaning leaves it alone
+  private static final Pattern LABEL_PATTERN =
+      Pattern.compile(
+          Arrays.stream(Label.values())
+              .flatMap(label -> Stream.of(label.english, label.french))
+              .map(Pattern::quote)
+              .collect(Collectors.joining("|")));
+
   // Words inside a person-name span
   private static final Pattern WORD_PATTERN = Pattern.compile("\\S+");
 
@@ -82,10 +117,20 @@ public class ContentService {
     return badWords.getAllowedWords();
   }
 
+  /** Cleans with English labels. Kept for callers that do not pass the comment's language. */
   public String cleanContent(String content) {
+    return cleanContent(content, "en");
+  }
+
+  /**
+   * Replaces personal information with a label saying what was hidden, such as [PHONE]. The labels
+   * are French when the language is "fr" and English otherwise.
+   */
+  public String cleanContent(String content, String language) {
     if (content.isEmpty()) {
       return content;
     }
+    boolean french = "fr".equalsIgnoreCase(language);
     content = StringUtils.normalizeSpace(content);
 
     var newContent = badWords.censor(content);
@@ -94,43 +139,43 @@ public class ContentService {
       logger.debug("Profanity filtered");
     }
 
-    newContent = this.cleanPostalCode(content);
+    newContent = this.cleanPostalCode(content, french);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("Postal code cleaned");
     }
 
-    newContent = this.cleanPhoneNumber(content);
+    newContent = this.cleanPhoneNumber(content, french);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("Phone number cleaned");
     }
 
-    newContent = this.cleanPassportNumber(content);
+    newContent = this.cleanPassportNumber(content, french);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("Passport number cleaned");
     }
 
-    newContent = this.cleanSIN(content);
+    newContent = this.cleanSIN(content, french);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("SIN cleaned");
     }
 
-    newContent = this.cleanEmailAddress(content);
+    newContent = this.cleanEmailAddress(content, french);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("Email address cleaned");
     }
 
-    newContent = this.cleanStreetAddress(content);
+    newContent = this.cleanStreetAddress(content, french);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("Street address cleaned");
     }
 
-    newContent = this.cleanNames(content);
+    newContent = this.cleanNames(content, french);
     if (!newContent.contentEquals(content)) {
       content = newContent;
       logger.debug("Names cleaned");
@@ -139,63 +184,86 @@ public class ContentService {
     return content;
   }
 
-  private String cleanPostalCode(String content) {
-    return POSTAL_CODE_PATTERN.matcher(content).replaceAll("### ###");
+  private String cleanPostalCode(String content, boolean french) {
+    return replaceAll(POSTAL_CODE_PATTERN, content, Label.POSTAL_CODE.in(french));
   }
 
-  private String cleanPassportNumber(String content) {
-    return PASSPORT_PATTERN.matcher(content).replaceAll("## ######");
+  private String cleanPassportNumber(String content, boolean french) {
+    return replaceAll(PASSPORT_PATTERN, content, Label.PASSPORT.in(french));
   }
 
-  private String cleanSIN(String content) {
-    return SIN_PATTERN.matcher(content).replaceAll("### ### ###");
+  private String cleanSIN(String content, boolean french) {
+    return replaceAll(SIN_PATTERN, content, Label.SIN.in(french));
   }
 
-  private String cleanPhoneNumber(String content) {
-    content = PHONE_PATTERN_1.matcher(content).replaceAll("# ### ### ###");
-    content = PHONE_PATTERN_2.matcher(content).replaceAll("# ### ### ###");
-    return content;
+  private String cleanPhoneNumber(String content, boolean french) {
+    String label = Label.PHONE.in(french);
+    content = replaceAll(PHONE_PATTERN_1, content, label);
+    return replaceAll(PHONE_PATTERN_2, content, label);
   }
 
-  private String cleanEmailAddress(String content) {
-    return EMAIL_PATTERN.matcher(content).replaceAll("####@####.####");
+  private String cleanEmailAddress(String content, boolean french) {
+    return replaceAll(EMAIL_PATTERN, content, Label.EMAIL.in(french));
   }
 
-  private String cleanStreetAddress(String content) {
-    content = ADDRESS_PATTERN_1.matcher(content).replaceAll("### #### ######");
-    content = ADDRESS_PATTERN_2.matcher(content).replaceAll("### #### ######");
-    content = ADDRESS_PATTERN_3.matcher(content).replaceAll("### #### ######");
-    content = ADDRESS_PATTERN_4.matcher(content).replaceAll("### #### ######");
-    return content;
+  private String cleanStreetAddress(String content, boolean french) {
+    String label = Label.ADDRESS.in(french);
+    content = replaceAll(ADDRESS_PATTERN_1, content, label);
+    content = replaceAll(ADDRESS_PATTERN_2, content, label);
+    content = replaceAll(ADDRESS_PATTERN_3, content, label);
+    return replaceAll(ADDRESS_PATTERN_4, content, label);
   }
 
-  /** Cleans person names from content using GLiNER entity recognition. */
+  /**
+   * Replaces each match with the label, keeping whitespace the match took at either end: the phone
+   * pattern takes the space before a number, which would join the label to the word before it.
+   */
+  private static String replaceAll(Pattern pattern, String content, String label) {
+    return pattern
+        .matcher(content)
+        .replaceAll(
+            match -> {
+              String text = match.group();
+              String before = text.substring(0, text.length() - text.stripLeading().length());
+              String after = text.substring(text.stripTrailing().length());
+              return Matcher.quoteReplacement(before + label + after);
+            });
+  }
+
+  /** Cleans person names from content using GLiNER entity recognition, with English labels. */
   public String cleanNames(String content) {
-    return cleanNames(content, nameFinder.find(content));
+    return cleanNames(content, false);
+  }
+
+  private String cleanNames(String content, boolean french) {
+    return cleanNames(content, nameFinder.find(content), french);
   }
 
   /** A person-name span as character offsets in the content, end exclusive. */
   record NameSpan(int start, int end) {}
 
-  /**
-   * Hashes the words of each name span with # of the same length, except words that stay visible: a
-   * word of 3 letters or less, a cleanup word, a word inside a whole cleanup phrase, or an exact
-   * allowed word.
-   */
+  /** {@link #cleanNames(String, List, boolean)} with English labels. */
   String cleanNames(String content, List<NameSpan> spans) {
+    return cleanNames(content, spans, false);
+  }
+
+  /**
+   * Replaces the words of each name span with the name label, except words that stay visible: a
+   * word of 3 letters or less, a cleanup word, a word inside a whole cleanup phrase, an exact
+   * allowed word, or a label put there by an earlier step. Consecutive hidden words get one label,
+   * so "John Smith" becomes "[NAME]".
+   */
+  String cleanNames(String content, List<NameSpan> spans, boolean french) {
     if (spans.isEmpty()) {
       return content;
     }
 
     Set<String> allowedWords = getAllowedWords();
+    List<MatchResult> labels = LABEL_PATTERN.matcher(content).results().toList();
 
-    // Process spans in reverse order to preserve character offsets
-    var spanList = new ArrayList<>(spans);
-    spanList.sort(Comparator.comparingInt(NameSpan::start).reversed());
-
-    var sb = new StringBuilder(content);
-
-    for (NameSpan span : spanList) {
+    // Runs of hidden words as [start, end], in content order
+    var hidden = new ArrayList<int[]>();
+    for (NameSpan span : mergeOverlapping(spans)) {
       var words = new ArrayList<MatchResult>();
       var matcher = WORD_PATTERN.matcher(content).region(span.start(), span.end());
       while (matcher.find()) {
@@ -208,7 +276,6 @@ public class ContentService {
       }
       boolean[] inPhrase = cleanupWords.phraseHits(folded);
 
-      // Hash each run of consecutive hidden words as one block, so "John Smith" is one run of #
       int runStart = -1;
       int runEnd = -1;
       for (int i = 0; i < words.size(); i++) {
@@ -217,9 +284,12 @@ public class ContentService {
             inPhrase[i]
                 || isShortWord(word.group())
                 || cleanupWords.containsWord(folded.get(i))
-                || allowedWords.contains(word.group().trim().toLowerCase());
+                || allowedWords.contains(word.group().trim().toLowerCase())
+                || isInsideLabel(word, labels);
         if (visible) {
-          hashRange(sb, runStart, runEnd);
+          if (runStart >= 0) {
+            hidden.add(new int[] {runStart, runEnd});
+          }
           runStart = -1;
         } else {
           if (runStart < 0) {
@@ -228,20 +298,47 @@ public class ContentService {
           runEnd = word.end();
         }
       }
-      hashRange(sb, runStart, runEnd);
+      if (runStart >= 0) {
+        hidden.add(new int[] {runStart, runEnd});
+      }
     }
 
+    // A label changes the text length, so replace from the end to keep earlier offsets valid
+    String label = Label.NAME.in(french);
+    var sb = new StringBuilder(content);
+    for (int i = hidden.size() - 1; i >= 0; i--) {
+      sb.replace(hidden.get(i)[0], hidden.get(i)[1], label);
+    }
     return sb.toString();
+  }
+
+  /** Sorted by start, with overlapping spans joined, so no text gets two labels. */
+  private static List<NameSpan> mergeOverlapping(List<NameSpan> spans) {
+    var sorted = new ArrayList<>(spans);
+    sorted.sort(Comparator.comparingInt(NameSpan::start));
+    var merged = new ArrayList<NameSpan>();
+    for (NameSpan span : sorted) {
+      if (!merged.isEmpty() && span.start() < merged.getLast().end()) {
+        NameSpan last = merged.removeLast();
+        merged.add(new NameSpan(last.start(), Math.max(last.end(), span.end())));
+      } else {
+        merged.add(span);
+      }
+    }
+    return merged;
+  }
+
+  private static boolean isInsideLabel(MatchResult word, List<MatchResult> labels) {
+    for (MatchResult label : labels) {
+      if (word.start() >= label.start() && word.end() <= label.end()) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /** Counts letters and digits only, so "Al," is a short word. */
   private static boolean isShortWord(String word) {
     return word.codePoints().filter(Character::isLetterOrDigit).count() <= MAX_VISIBLE_WORD_LENGTH;
-  }
-
-  private static void hashRange(StringBuilder sb, int start, int end) {
-    if (start >= 0) {
-      sb.replace(start, end, "#".repeat(end - start));
-    }
   }
 }
