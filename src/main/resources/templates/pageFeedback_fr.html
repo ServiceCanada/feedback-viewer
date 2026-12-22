@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{wide_fr}" lang="fr">
+<th:block layout:fragment="adobeLaunch">
+  <th:block th:replace="~{adobe-analytics :: launch(#{adobe.analytics.title.pageFeedback})}"></th:block>
+</th:block>
 
 <head>
   <link href='https://fonts.googleapis.com/css?family=Noto+Sans' rel='stylesheet' type='text/css' />

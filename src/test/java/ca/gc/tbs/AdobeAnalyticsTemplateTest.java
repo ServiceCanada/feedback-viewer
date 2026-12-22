@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import jakarta.servlet.ServletContext;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import nz.net.ultraq.thymeleaf.layoutdialect.LayoutDialect;
@@ -21,6 +22,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.access.expression.DefaultWebSecurityExpressionHandler;
+import org.springframework.security.web.csrf.DefaultCsrfToken;
 import org.springframework.web.context.WebApplicationContext;
 import org.springframework.web.context.support.StaticWebApplicationContext;
 import org.thymeleaf.context.WebContext;
@@ -97,8 +99,8 @@ class AdobeAnalyticsTemplateTest {
     assertThat(html).contains("name=\"dcterms.accessRights\" content=\"3\"");
     assertThat(html).doesNotContain("name=\"dcterms.accessRights\" content=\"1\"");
     assertThat(html).doesNotContain("name=\"dcterms.accessRights\" content=\"2\"");
-    assertThat(html).contains("name=\"dcterms.title\" content=\"Feedback Viewer\"");
-    assertThat(html).contains("meta[name=\"dcterms.title\"]");
+    assertThat(html).contains("name=\"dcterms.title\" content=\"Sign in\"");
+    assertThat(html).doesNotContain("name=\"dcterms.title\" content=\"Feedback Viewer\"");
     assertThat(html).contains("if (window._satellite)");
     assertThat(html).contains("_satellite.pageBottom()");
     assertThat(html.indexOf("pageBottom")).isLessThan(html.lastIndexOf("</body>"));
@@ -125,7 +127,7 @@ class AdobeAnalyticsTemplateTest {
 
     assertThat(html).contains("src=\"" + STAGING_SRC + "\"");
     assertThat(html.indexOf(STAGING_SRC)).isLessThan(html.indexOf("wet-fr.js"));
-    assertThat(html).contains("name=\"dcterms.title\" content=\"Visualiseur de rétroaction\"");
+    assertThat(html).contains("name=\"dcterms.title\" content=\"Connexion\"");
     assertThat(html).contains("name=\"dcterms.language\" content=\"fra\"");
     assertThat(html)
         .contains("name=\"dcterms.creator\" content=\"Transformation numérique Canada\"");
@@ -134,6 +136,42 @@ class AdobeAnalyticsTemplateTest {
             "name=\"gcaaterms.sitename\" content=\"TNC-DTC_VisualiseurdeRetroaction-FeedbackViewer\"");
     assertThat(html).contains("Veuillez vous connecter");
     assertThat(html).contains("name=\"dcterms.accessRights\" content=\"3\"");
+  }
+
+  @Test
+  void pagesUseTheirManualAnalyticsTitles() throws Exception {
+    assertThat(render("signup_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("name=\"dcterms.title\" content=\"Sign up\"");
+    assertThat(render("signup_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("name=\"dcterms.title\" content=\"Inscription\"");
+    assertThat(render("success_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("name=\"dcterms.title\" content=\"Success\"");
+    assertThat(render("success_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("name=\"dcterms.title\" content=\"Succès\"");
+    assertThat(render("error_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("name=\"dcterms.title\" content=\"Error\"");
+    assertThat(render("error_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("name=\"dcterms.title\" content=\"Erreur\"");
+    assertThat(render("users_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("name=\"dcterms.title\" content=\"User management\"");
+    assertThat(render("users_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("name=\"dcterms.title\" content=\"Gestion des utilisateurs\"");
+    assertThat(render("pageFeedback_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("name=\"dcterms.title\" content=\"GC Feedback\"");
+    assertThat(render("pageFeedback_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("name=\"dcterms.title\" content=\"Rétroaction GC\"");
+    assertThat(render("pageFeedbackDashboard_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("name=\"dcterms.title\" content=\"GC Feedback - Dashboard\"");
+    assertThat(render("pageFeedbackDashboard_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("name=\"dcterms.title\" content=\"Rétroaction GC - Tableau de bord\"");
+    assertThat(render("topTaskSurvey_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("name=\"dcterms.title\" content=\"GC Task Success Survey\"");
+    assertThat(render("topTaskSurvey_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("name=\"dcterms.title\" content=\"Sondage sur la réussite des tâches\"");
+    assertThat(render("keywords_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("name=\"dcterms.title\" content=\"Keywords Management\"");
+    assertThat(render("keywords_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("name=\"dcterms.title\" content=\"Gestion des mots-clés\"");
   }
 
   @Test
@@ -200,6 +238,13 @@ class AdobeAnalyticsTemplateTest {
     context.setVariable(
         ThymeleafEvaluationContext.THYMELEAF_EVALUATION_CONTEXT_CONTEXT_VARIABLE_NAME,
         evaluationContext);
+    context.setVariable("institutions", List.of());
+    context.setVariable("successMessage", "ok");
+    context.setVariable("errorMessage", "failed");
+    context.setVariable("data", "");
+    context.setVariable("earliestDate", "");
+    context.setVariable("latestDate", "");
+    context.setVariable("_csrf", new DefaultCsrfToken("X-CSRF-TOKEN", "_csrf", "token"));
     return engine.process(template, context);
   }
 

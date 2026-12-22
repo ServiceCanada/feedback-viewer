@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
 	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{default_en}">
+<th:block layout:fragment="adobeLaunch">
+	<th:block th:replace="~{adobe-analytics :: launch(#{adobe.analytics.title.signup})}"></th:block>
+</th:block>
 <div layout:fragment="content" class="wb-frmvld">
 	<form class="formsignin" th:action="@{/signup}" method="post">
 		<div class="form-group">

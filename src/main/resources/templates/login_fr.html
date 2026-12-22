@@ -2,6 +2,9 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr" dir="ltr" th:lang="${lang}"
     xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
     layout:decorate="~{default_fr}">
+<th:block layout:fragment="adobeLaunch">
+    <th:block th:replace="~{adobe-analytics :: launch(#{adobe.analytics.title.login})}"></th:block>
+</th:block>
 
 <div layout:fragment="content" class="wb-frmvld">
 
