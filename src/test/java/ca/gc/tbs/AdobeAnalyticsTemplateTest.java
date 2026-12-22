@@ -99,7 +99,7 @@ class AdobeAnalyticsTemplateTest {
     assertThat(html).contains("name=\"dcterms.accessRights\" content=\"3\"");
     assertThat(html).doesNotContain("name=\"dcterms.accessRights\" content=\"1\"");
     assertThat(html).doesNotContain("name=\"dcterms.accessRights\" content=\"2\"");
-    assertThat(html).contains("name=\"dcterms.title\" content=\"Sign in\"");
+    assertThat(html).contains("name=\"dcterms.title\" content=\"Feedback Viewer - Sign in\"");
     assertThat(html).doesNotContain("name=\"dcterms.title\" content=\"Feedback Viewer\"");
     assertThat(html).contains("if (window._satellite)");
     assertThat(html).contains("_satellite.pageBottom()");
@@ -127,7 +127,8 @@ class AdobeAnalyticsTemplateTest {
 
     assertThat(html).contains("src=\"" + STAGING_SRC + "\"");
     assertThat(html.indexOf(STAGING_SRC)).isLessThan(html.indexOf("wet-fr.js"));
-    assertThat(html).contains("name=\"dcterms.title\" content=\"Connexion\"");
+    assertThat(html)
+        .contains("name=\"dcterms.title\" content=\"Visualiseur de rétroaction - Connexion\"");
     assertThat(html).contains("name=\"dcterms.language\" content=\"fra\"");
     assertThat(html)
         .contains("name=\"dcterms.creator\" content=\"Transformation numérique Canada\"");
@@ -141,21 +142,17 @@ class AdobeAnalyticsTemplateTest {
   @Test
   void pagesUseTheirManualAnalyticsTitles() throws Exception {
     assertThat(render("signup_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
-        .contains("name=\"dcterms.title\" content=\"Sign up\"");
+        .contains("name=\"dcterms.title\" content=\"Feedback Viewer - Sign up\"");
     assertThat(render("signup_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
-        .contains("name=\"dcterms.title\" content=\"Inscription\"");
+        .contains("name=\"dcterms.title\" content=\"Visualiseur de rétroaction - Inscription\"");
     assertThat(render("success_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
-        .contains("name=\"dcterms.title\" content=\"Success\"");
+        .contains("name=\"dcterms.title\" content=\"Feedback Viewer - Success\"");
     assertThat(render("success_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
-        .contains("name=\"dcterms.title\" content=\"Succès\"");
+        .contains("name=\"dcterms.title\" content=\"Visualiseur de rétroaction - Succès\"");
     assertThat(render("error_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
-        .contains("name=\"dcterms.title\" content=\"Error\"");
+        .contains("name=\"dcterms.title\" content=\"Feedback Viewer - Error\"");
     assertThat(render("error_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
-        .contains("name=\"dcterms.title\" content=\"Erreur\"");
-    assertThat(render("users_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
-        .contains("name=\"dcterms.title\" content=\"User management\"");
-    assertThat(render("users_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
-        .contains("name=\"dcterms.title\" content=\"Gestion des utilisateurs\"");
+        .contains("name=\"dcterms.title\" content=\"Visualiseur de rétroaction - Erreur\"");
     assertThat(render("pageFeedback_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
         .contains("name=\"dcterms.title\" content=\"GC Feedback\"");
     assertThat(render("pageFeedback_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
@@ -168,10 +165,38 @@ class AdobeAnalyticsTemplateTest {
         .contains("name=\"dcterms.title\" content=\"GC Task Success Survey\"");
     assertThat(render("topTaskSurvey_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
         .contains("name=\"dcterms.title\" content=\"Sondage sur la réussite des tâches\"");
-    assertThat(render("keywords_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
-        .contains("name=\"dcterms.title\" content=\"Keywords Management\"");
-    assertThat(render("keywords_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
-        .contains("name=\"dcterms.title\" content=\"Gestion des mots-clés\"");
+  }
+
+  @Test
+  void usersAndKeywordsPagesLoadNoAnalytics() throws Exception {
+    for (String template : List.of("users_en", "users_fr", "keywords_en", "keywords_fr")) {
+      String lang = template.endsWith("_fr") ? "fr" : "en";
+      Locale locale = "fr".equals(lang) ? Locale.FRENCH : Locale.ENGLISH;
+      String html = render(template, STAGING_SRC, anonymous(), lang, locale);
+      assertThat(html).doesNotContain("adobedtm");
+      assertThat(html).doesNotContain("dcterms.");
+      assertThat(html).doesNotContain("gcaaterms.sitename");
+      assertThat(html).doesNotContain("pageBottom");
+      assertThat(html).doesNotContain("/js/adobe-download.js");
+    }
+  }
+
+  @Test
+  void exportPagesLoadTheDownloadTracker() throws Exception {
+    assertThat(render("pageFeedback_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("pageFeedback_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("pageFeedbackDashboard_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("pageFeedbackDashboard_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("topTaskSurvey_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("topTaskSurvey_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("login_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .doesNotContain("/js/adobe-download.js");
   }
 
   @Test
