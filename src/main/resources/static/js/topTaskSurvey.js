@@ -86,6 +86,8 @@ $(document).ready(function () {
     a.style.display = "none";
     a.href = url;
     a.download = filename;
+    // Track the export on the button click, and skip this helper link.
+    a.setAttribute("data-gc-analytics-exempt", "");
     document.body.appendChild(a);
     a.click();
     window.URL.revokeObjectURL(url);
@@ -945,12 +947,20 @@ $(document).ready(function () {
   }
 
   $("#downloadCSV").on("click", function () {
+    trackAdobeDownload(
+      window.location.origin + ENDPOINTS.EXPORT_CSV,
+      $(this).text().trim(),
+    );
     const url = new URL(window.location.origin + ENDPOINTS.EXPORT_CSV);
     url.search = getFilterParams().toString();
     handleDownload(url, "top_task_survey_export.csv", "ERROR_CSV_DOWNLOAD");
   });
 
   $("#downloadExcel").on("click", function () {
+    trackAdobeDownload(
+      window.location.origin + ENDPOINTS.EXPORT_EXCEL,
+      $(this).text().trim(),
+    );
     const url = new URL(window.location.origin + ENDPOINTS.EXPORT_EXCEL);
     url.search = getFilterParams().toString();
     handleDownload(url, "top_task_survey_export.xlsx", "ERROR_EXCEL_DOWNLOAD");

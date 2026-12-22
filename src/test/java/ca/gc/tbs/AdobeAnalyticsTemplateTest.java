@@ -175,6 +175,28 @@ class AdobeAnalyticsTemplateTest {
   }
 
   @Test
+  void exportPagesLoadTheDownloadTracker() throws Exception {
+    assertThat(render("pageFeedback_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("pageFeedback_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("pageFeedbackDashboard_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("pageFeedbackDashboard_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("topTaskSurvey_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("topTaskSurvey_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("keywords_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("keywords_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH))
+        .contains("/js/adobe-download.js");
+    assertThat(render("login_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH))
+        .doesNotContain("/js/adobe-download.js");
+  }
+
+  @Test
   void wideLayoutsCarryTheSameSnippet() throws Exception {
     String english = render("wide_en", STAGING_SRC, anonymous(), "en", Locale.ENGLISH);
     String french = render("wide_fr", STAGING_SRC, anonymous(), "fr", Locale.FRENCH);
