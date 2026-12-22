@@ -276,10 +276,6 @@ $(document).ready(function () {
 
   // Export button
   $("#exportBtn").on("click", function () {
-    trackAdobeDownload(
-      window.location.origin + "/keywords/export",
-      $(this).text().trim(),
-    );
     window.location.href = "/keywords/export";
   });
 });

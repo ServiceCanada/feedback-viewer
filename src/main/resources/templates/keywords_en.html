@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
 	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{wide_en}" lang="en">
-<th:block layout:fragment="adobeLaunch">
-	<th:block th:replace="~{adobe-analytics :: launch(#{adobe.analytics.title.keywords})}"></th:block>
-</th:block>
+<th:block layout:fragment="adobeLaunch"></th:block>
+<th:block layout:fragment="adobePageBottom"></th:block>
 
 <head>
 	<link
@@ -165,7 +164,6 @@
 			}
 		});
 	</script>
-	<script src="/js/adobe-download.js"></script>
 	<script src="/js/keywords_en.js"></script>
 </th:block>
 
