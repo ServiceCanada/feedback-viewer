@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
 	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{default_fr}">
+<th:block layout:fragment="adobeLaunch">
+	<th:block th:replace="~{adobe-analytics :: launch(#{adobe.analytics.title.success})}"></th:block>
+</th:block>
 
 <body>
 	<div layout:fragment="content">
