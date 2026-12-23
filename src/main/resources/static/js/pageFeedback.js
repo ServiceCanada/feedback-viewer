@@ -67,6 +67,7 @@ $(document).ready(function () {
     $("#errorComments").prop("checked", false);
     $("#theme").val("");
     $("#section").val("");
+    $("#personalInfo").val("");
     // Clear text input fields
     $("#url").val("");
     $("#comments").val("");
@@ -326,6 +327,10 @@ $(document).ready(function () {
         d.section = $("#section").val();
         d.theme = $("#theme").val();
         d.url = $("#url").val();
+        var personalInfo = $("#personalInfo").val();
+        if (personalInfo) {
+          d.personal_info = personalInfo; // Only send if a non-default option is selected
+        }
         if ($("#errorComments").prop("checked")) {
           d.error_keyword = "true"; // Only send if checked
         }
@@ -485,9 +490,12 @@ $(document).ready(function () {
     }
   });
 
-  $("#language, #department, #section, #theme").on("change", function () {
-    table.ajax.reload();
-  });
+  $("#language, #department, #section, #theme, #personalInfo").on(
+    "change",
+    function () {
+      table.ajax.reload();
+    },
+  );
 
   // Handle error comments checkbox
   $("#errorComments").on("change", function () {
@@ -525,6 +533,11 @@ $(document).ready(function () {
       theme: $("#theme").val(),
       url: $("#url").val(),
     };
+
+    var personalInfo = $("#personalInfo").val();
+    if (personalInfo) {
+      params.personal_info = personalInfo; // Only send if a non-default option is selected
+    }
 
     const selectedPages = getSelectedPages();
     if (selectedPages && selectedPages.length > 0) {
