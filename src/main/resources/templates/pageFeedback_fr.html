@@ -99,7 +99,7 @@
                   <input type="text" id="comments" name="comments" class="form-control" placeholder="Rechercher...">
                 </div>
               </div>
-              <!-- Row 3: Section, Theme, Error filter -->
+              <!-- Row 3: Section, Theme, Personal information removed, Error filter -->
               <div class="pf-filter-row">
                 <div class="pf-filter-field">
                   <label for="section">Section</label>
@@ -165,6 +165,21 @@
                     <option value="taxes">Impôts</option>
                     <option value="travel">Voyage</option>
                     <option value="youth">Jeunesse</option>
+                  </select>
+                </div>
+                <div class="pf-filter-field">
+                  <label for="personalInfo">Renseignements personnels retirés</label>
+                  <select class="form-control" id="personalInfo" name="personalInfo">
+                    <option value>Tous les commentaires</option>
+                    <option value="with">Commentaires avec renseignements retirés</option>
+                    <option value="without">Commentaires sans renseignements retirés</option>
+                    <option value="name">Nom</option>
+                    <option value="email">Courriel</option>
+                    <option value="phone">Numéro de téléphone</option>
+                    <option value="address">Adresse</option>
+                    <option value="postal">Code postal</option>
+                    <option value="sin">NAS</option>
+                    <option value="passport">Numéro de passeport</option>
                   </select>
                 </div>
                 <div class="pf-filter-field pf-filter-checkbox-row">
