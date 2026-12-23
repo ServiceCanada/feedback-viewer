@@ -342,8 +342,7 @@ $(document).ready(function () {
           console.log("Sending titles to server:", d.titles);
         }
 
-        var dateRangePickerValue = $("#dateRangePicker").val();
-        if (dateRangePickerValue) {
+        if ($("#dateRangePicker").val()) {
           var dateRange = $("#dateRangePicker").data("daterangepicker");
           d.startDate = dateRange.startDate.format("YYYY-MM-DD");
           d.endDate = dateRange.endDate.format("YYYY-MM-DD");

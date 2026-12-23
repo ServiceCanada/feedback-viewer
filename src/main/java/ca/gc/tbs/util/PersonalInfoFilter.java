@@ -11,8 +11,9 @@ import org.springframework.data.mongodb.core.query.Criteria;
  * Maps the Page feedback {@code personal_info} value to a {@code problemDetails} criterion.
  *
  * <p>{@code personalInfoProcessed} only means the cleaning step ran, including comments where
- * nothing was removed. Matching uses the labels stored in the comment, plus {@code ###} for older
- * hash masks.
+ * nothing was removed. Matching uses the labels stored in the comment, plus {@code ##} for older
+ * hash masks. Every mask written before labels, except a one-character name, contains at least two
+ * consecutive hashes.
  */
 public final class PersonalInfoFilter {
 
@@ -25,7 +26,10 @@ public final class PersonalInfoFilter {
   private static final String POSTAL_CODE = "[POSTAL CODE/CODE POSTAL]";
   private static final String SIN = "[SIN/NAS]";
   private static final String PASSPORT = "[PASSPORT/PASSEPORT]";
-  private static final String HASH_MASK = "###";
+  // Older comments used hash masks: postal ### ###, SIN ### ### ###, phone # ### ### ###, address
+  // ### #### ######, email ####@####.####, passport ## ######, and names as # repeated to the name
+  // length. Two consecutive hashes match all of those except a one-character name.
+  private static final String HASH_MASK = "##";
 
   private static final List<String> LABELS =
       List.of(NAME, EMAIL, PHONE, ADDRESS, POSTAL_CODE, SIN, PASSPORT);
@@ -61,8 +65,8 @@ public final class PersonalInfoFilter {
     if (label == null) {
       return null;
     }
-    // Type filters look only for that bilingual label. Older comments used ### with no type, so
-    // they appear under with/without removals and never under a type.
+    // Type filters look only for that bilingual label. Older comments used hash masks with no
+    // reliable type, so they appear under with/without removals and never under a type.
     return Criteria.where("problemDetails").regex(Pattern.quote(label));
   }
 

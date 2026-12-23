@@ -40,9 +40,29 @@ class PersonalInfoFilterTest {
       assertThat(regex).contains(Pattern.quote(label));
       assertThat(pattern.matcher("before " + label + " after").find()).isTrue();
     }
-    assertThat(regex).contains(Pattern.quote("###"));
+    assertThat(regex).contains(Pattern.quote("##"));
     assertThat(pattern.matcher("hidden ### here").find()).isTrue();
     assertThat(pattern.matcher("no markers").find()).isFalse();
+    assertThat(pattern.matcher("item #4").find()).isFalse();
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+      strings = {
+        "### ###",
+        "### ### ###",
+        "# ### ### ###",
+        "### #### ######",
+        "####@####.####",
+        "## ######",
+        "##",
+        "####",
+        "##########"
+      })
+  void withRemovalsMatchesEveryOlderHashMask(String mask) {
+    Pattern pattern = Pattern.compile(regexOf(PersonalInfoFilter.criteria("with")));
+
+    assertThat(pattern.matcher("before " + mask + " after").find()).isTrue();
   }
 
   @Test
@@ -71,7 +91,8 @@ class PersonalInfoFilterTest {
 
     assertThat(regex).isEqualTo(Pattern.quote(label));
     assertThat(pattern.matcher("kept " + label).find()).isTrue();
-    assertThat(regex).doesNotContain(Pattern.quote("###"));
+    assertThat(regex).doesNotContain(Pattern.quote("##"));
+    assertThat(pattern.matcher("hidden ## here").find()).isFalse();
     assertThat(pattern.matcher("hidden ### here").find()).isFalse();
     for (String other : LABELS) {
       if (!other.equals(label)) {
