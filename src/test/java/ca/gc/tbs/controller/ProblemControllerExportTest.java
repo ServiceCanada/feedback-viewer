@@ -201,6 +201,23 @@ class ProblemControllerExportTest {
   }
 
   @Test
+  void commentFilterMatchesAnyApostropheStyle() throws Exception {
+    request.setParameter("comments", "can't");
+    givenRows(Stream.empty());
+    controller.exportExcel(request, new MockHttpServletResponse());
+    givenRows(Stream.empty());
+    request.setParameter("comments", "can’t");
+    controller.exportCSV(request, new MockHttpServletResponse());
+
+    ArgumentCaptor<Query> queries = ArgumentCaptor.forClass(Query.class);
+    verify(mongoTemplate, times(2)).stream(queries.capture(), eq(Problem.class));
+    for (Query query : queries.getAllValues()) {
+      // Mongo JSON escapes ʼ as \\u02bc
+      assertThat(query.getQueryObject().toJson()).contains("can['’‘\\u02bc]t");
+    }
+  }
+
+  @Test
   void urlFilterIsMatchedAsPlainText() throws Exception {
     request.setParameter("url", "(a+)+$");
     givenRows(Stream.empty());

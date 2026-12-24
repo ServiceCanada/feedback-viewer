@@ -21,7 +21,6 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.bson.Document;
 import org.slf4j.Logger;
@@ -870,7 +869,7 @@ public class DashboardController {
       keywords.addAll(errorKeywordService.getBilingualKeywords());
       if (!keywords.isEmpty()) {
         String combinedRegex =
-            keywords.stream().map(Pattern::quote).collect(Collectors.joining("|"));
+            keywords.stream().map(RegexUtils::commentLiteral).collect(Collectors.joining("|"));
         regexCriteria.add(Criteria.where("problemDetails").regex(combinedRegex, "i"));
       }
     }
@@ -878,7 +877,7 @@ public class DashboardController {
         && !comments.trim().isEmpty()
         && !"null".equalsIgnoreCase(comments.trim())) {
       regexCriteria.add(
-          Criteria.where("problemDetails").regex(RegexUtils.literal(comments.trim()), "i"));
+          Criteria.where("problemDetails").regex(RegexUtils.commentLiteral(comments.trim()), "i"));
     }
     if (!regexCriteria.isEmpty()) {
       criteria =
