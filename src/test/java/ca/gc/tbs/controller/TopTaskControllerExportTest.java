@@ -135,6 +135,18 @@ class TopTaskControllerExportTest {
   }
 
   @Test
+  void commentFilterMatchesAnyApostropheStyle() throws Exception {
+    request.setParameter("comments", "can't");
+    givenRows(Stream.of(survey("2026-07-01", "plain")));
+    controller.exportTopTaskCSV(request, new MockHttpServletResponse());
+
+    ArgumentCaptor<Query> query = ArgumentCaptor.forClass(Query.class);
+    verify(mongoTemplate).stream(query.capture(), eq(TopTaskSurvey.class));
+    // Mongo JSON escapes ʼ as \\u02bc
+    assertThat(query.getValue().getQueryObject().toJson()).contains("can['’‘\\u02bc]t");
+  }
+
+  @Test
   void csvIsUtf8WithHeadersAndPreservesAccentsQuotesAndMultilineComments() throws Exception {
     String comment = "Très “bien”, l’accès – \"OK\"\nsecond line 😀";
     TopTaskSurvey withComment = survey("2026-07-01", comment);

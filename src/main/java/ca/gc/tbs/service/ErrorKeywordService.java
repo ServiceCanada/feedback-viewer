@@ -1,5 +1,6 @@
 package ca.gc.tbs.service;
 
+import ca.gc.tbs.util.RegexUtils;
 import jakarta.annotation.PostConstruct;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -86,7 +87,7 @@ public class ErrorKeywordService {
     // Join all keywords with OR operator and compile once
     String pattern =
         keywords.stream()
-            .map(Pattern::quote)
+            .map(RegexUtils::commentLiteral)
             .reduce((a, b) -> a + "|" + b)
             .map(p -> "(?i)(" + p + ")")
             .orElse("$^");

@@ -795,7 +795,7 @@ public class ProblemController {
     if (trimmedComments != null
         && !trimmedComments.isEmpty()
         && !"null".equalsIgnoreCase(trimmedComments)) {
-      String safeComments = RegexUtils.literal(trimmedComments);
+      String safeComments = RegexUtils.commentLiteral(trimmedComments);
       regexCriteria.add(Criteria.where("problemDetails").regex(safeComments, "i"));
     }
 
@@ -807,7 +807,7 @@ public class ProblemController {
 
       if (!keywords.isEmpty()) {
         String combinedRegex =
-            keywords.stream().map(Pattern::quote).collect(Collectors.joining("|"));
+            keywords.stream().map(RegexUtils::commentLiteral).collect(Collectors.joining("|"));
         regexCriteria.add(Criteria.where("problemDetails").regex(combinedRegex, "i"));
       }
     }
@@ -889,7 +889,7 @@ public class ProblemController {
     if (comments != null
         && !comments.trim().isEmpty()
         && !"null".equalsIgnoreCase(comments.trim())) {
-      String safeComments = RegexUtils.literal(comments.trim());
+      String safeComments = RegexUtils.commentLiteral(comments.trim());
       regexCriteria.add(Criteria.where("problemDetails").regex(safeComments, "i"));
     }
 
@@ -901,7 +901,7 @@ public class ProblemController {
 
       if (!keywords.isEmpty()) {
         String combinedRegex =
-            keywords.stream().map(Pattern::quote).collect(Collectors.joining("|"));
+            keywords.stream().map(RegexUtils::commentLiteral).collect(Collectors.joining("|"));
         regexCriteria.add(Criteria.where("problemDetails").regex(combinedRegex, "i"));
       }
     }
@@ -1039,7 +1039,7 @@ public class ProblemController {
     if (comments != null
         && !comments.trim().isEmpty()
         && !"null".equalsIgnoreCase(comments.trim())) {
-      String safeComments = RegexUtils.literal(comments.trim());
+      String safeComments = RegexUtils.commentLiteral(comments.trim());
       regexCriteria.add(Criteria.where("problemDetails").regex(safeComments, "i"));
     }
     // error keywords filtering
@@ -1051,7 +1051,7 @@ public class ProblemController {
 
       if (!keywords.isEmpty()) {
         String combinedRegex =
-            keywords.stream().map(Pattern::quote).collect(Collectors.joining("|"));
+            keywords.stream().map(RegexUtils::commentLiteral).collect(Collectors.joining("|"));
         regexCriteria.add(Criteria.where("problemDetails").regex(combinedRegex, "i"));
       }
     }

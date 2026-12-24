@@ -675,7 +675,7 @@ public class TopTaskController {
     if (comments != null
         && !comments.trim().isEmpty()
         && !"null".equalsIgnoreCase(comments.trim())) {
-      String escapedComment = RegexUtils.literal(comments.trim());
+      String escapedComment = RegexUtils.commentLiteral(comments.trim());
       List<Criteria> commentCriteria = new ArrayList<>();
       commentCriteria.add(Criteria.where("taskImproveComment").regex(escapedComment, "i"));
       commentCriteria.add(Criteria.where("taskWhyNotComment").regex(escapedComment, "i"));
@@ -883,7 +883,7 @@ public class TopTaskController {
     }
 
     if (comments != null && !comments.isEmpty()) {
-      String escapedComment = RegexUtils.literal(comments);
+      String escapedComment = RegexUtils.commentLiteral(comments);
       List<Criteria> commentCriteria = new ArrayList<>();
       commentCriteria.add(Criteria.where("taskImproveComment").regex(escapedComment, "i"));
       commentCriteria.add(Criteria.where("taskWhyNotComment").regex(escapedComment, "i"));
