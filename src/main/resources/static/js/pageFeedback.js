@@ -441,6 +441,10 @@ $(document).ready(function () {
   initializeDateRangePicker();
 
   $("#downloadCSV").on("click", function () {
+    trackAdobeDownload(
+      window.location.origin + "/exportCSV",
+      $(this).text().trim(),
+    );
     var url = new URL(window.location.origin + "/exportCSV");
     var params = getFilterParams();
     Object.keys(params).forEach((key) =>
@@ -450,6 +454,10 @@ $(document).ready(function () {
   });
 
   $("#downloadExcel").on("click", function () {
+    trackAdobeDownload(
+      window.location.origin + "/exportExcel",
+      $(this).text().trim(),
+    );
     var url = new URL(window.location.origin + "/exportExcel");
     var params = getFilterParams();
     Object.keys(params).forEach((key) =>

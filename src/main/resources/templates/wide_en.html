@@ -256,7 +256,9 @@
     );
   </script>
   <th:block layout:fragment="script"></th:block>
-  <th:block th:replace="~{adobe-analytics :: pageBottom}"></th:block>
+  <th:block layout:fragment="adobePageBottom">
+    <th:block th:replace="~{adobe-analytics :: pageBottom}"></th:block>
+  </th:block>
 </body>
 
 </html>

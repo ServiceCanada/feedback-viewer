@@ -417,10 +417,18 @@ $(document).ready(function () {
   });
 
   $("#downloadCSV").on("click", function () {
+    trackAdobeDownload(
+      window.location.origin + "/dashboard/exportCSV",
+      $(this).text().trim(),
+    );
     downloadDashboardExport("/dashboard/exportCSV");
   });
 
   $("#downloadExcel").on("click", function () {
+    trackAdobeDownload(
+      window.location.origin + "/dashboard/exportExcel",
+      $(this).text().trim(),
+    );
     downloadDashboardExport("/dashboard/exportExcel");
   });
 
