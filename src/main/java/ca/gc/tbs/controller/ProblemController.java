@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 import org.bson.Document;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -800,14 +799,8 @@ public class ProblemController {
     }
 
     if (error_keyword) {
-      var keywords = new HashSet<String>();
-      keywords.addAll(errorKeywordService.getEnglishKeywords());
-      keywords.addAll(errorKeywordService.getFrenchKeywords());
-      keywords.addAll(errorKeywordService.getBilingualKeywords());
-
-      if (!keywords.isEmpty()) {
-        String combinedRegex =
-            keywords.stream().map(RegexUtils::commentLiteral).collect(Collectors.joining("|"));
+      String combinedRegex = errorKeywordService.getKeywordRegex();
+      if (!combinedRegex.isEmpty()) {
         regexCriteria.add(Criteria.where("problemDetails").regex(combinedRegex, "i"));
       }
     }
@@ -894,14 +887,8 @@ public class ProblemController {
     }
 
     if (error_keyword) {
-      var keywords = new HashSet<String>();
-      keywords.addAll(errorKeywordService.getEnglishKeywords());
-      keywords.addAll(errorKeywordService.getFrenchKeywords());
-      keywords.addAll(errorKeywordService.getBilingualKeywords());
-
-      if (!keywords.isEmpty()) {
-        String combinedRegex =
-            keywords.stream().map(RegexUtils::commentLiteral).collect(Collectors.joining("|"));
+      String combinedRegex = errorKeywordService.getKeywordRegex();
+      if (!combinedRegex.isEmpty()) {
         regexCriteria.add(Criteria.where("problemDetails").regex(combinedRegex, "i"));
       }
     }
@@ -952,14 +939,6 @@ public class ProblemController {
 
     mav.setViewName("pageFeedback_" + lang);
     return mav;
-  }
-
-  private boolean containsErrorKeywords(Problem problem) {
-    if (problem == null || problem.getProblemDetails() == null) {
-      return false;
-    }
-    return errorKeywordService.containsErrorKeywords(
-        problem.getProblemDetails(), problem.getLanguage());
   }
 
   @GetMapping(value = "/feedbackData")
@@ -1044,14 +1023,8 @@ public class ProblemController {
     }
     // error keywords filtering
     if (error_keyword) {
-      var keywords = new HashSet<String>();
-      keywords.addAll(errorKeywordService.getEnglishKeywords());
-      keywords.addAll(errorKeywordService.getFrenchKeywords());
-      keywords.addAll(errorKeywordService.getBilingualKeywords());
-
-      if (!keywords.isEmpty()) {
-        String combinedRegex =
-            keywords.stream().map(RegexUtils::commentLiteral).collect(Collectors.joining("|"));
+      String combinedRegex = errorKeywordService.getKeywordRegex();
+      if (!combinedRegex.isEmpty()) {
         regexCriteria.add(Criteria.where("problemDetails").regex(combinedRegex, "i"));
       }
     }

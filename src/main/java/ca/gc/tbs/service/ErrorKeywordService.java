@@ -38,6 +38,18 @@ public class ErrorKeywordService {
     return bilingualKeywords;
   }
 
+  // One regex for the live error-keyword filter: any apostrophe style matches.
+  public String getKeywordRegex() {
+    var keywords = new HashSet<String>();
+    keywords.addAll(englishKeywords);
+    keywords.addAll(frenchKeywords);
+    keywords.addAll(bilingualKeywords);
+    return keywords.stream()
+        .map(RegexUtils::commentLiteral)
+        .reduce((a, b) -> a + "|" + b)
+        .orElse("");
+  }
+
   @PostConstruct
   public void init() {
     try {

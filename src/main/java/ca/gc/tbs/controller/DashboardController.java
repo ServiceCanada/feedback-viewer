@@ -863,13 +863,8 @@ public class DashboardController {
   private Criteria applyRegexCriteria(Criteria criteria, String comments, boolean error_keyword) {
     var regexCriteria = new ArrayList<Criteria>();
     if (error_keyword) {
-      var keywords = new HashSet<String>();
-      keywords.addAll(errorKeywordService.getEnglishKeywords());
-      keywords.addAll(errorKeywordService.getFrenchKeywords());
-      keywords.addAll(errorKeywordService.getBilingualKeywords());
-      if (!keywords.isEmpty()) {
-        String combinedRegex =
-            keywords.stream().map(RegexUtils::commentLiteral).collect(Collectors.joining("|"));
+      String combinedRegex = errorKeywordService.getKeywordRegex();
+      if (!combinedRegex.isEmpty()) {
         regexCriteria.add(Criteria.where("problemDetails").regex(combinedRegex, "i"));
       }
     }
