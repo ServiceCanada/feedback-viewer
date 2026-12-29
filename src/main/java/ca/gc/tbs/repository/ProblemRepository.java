@@ -4,10 +4,7 @@ import ca.gc.tbs.domain.Problem;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.regex.Pattern;
 import org.springframework.data.mongodb.core.aggregation.AggregationResults;
-import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.datatables.DataTablesInput;
 import org.springframework.data.mongodb.datatables.DataTablesOutput;
 import org.springframework.data.mongodb.datatables.DataTablesRepository;
@@ -16,23 +13,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ProblemRepository extends DataTablesRepository<Problem, String> {
-  default DataTablesOutput<Problem> findAllWithErrorKeywords(
-      @Valid DataTablesInput input, Set<String> keywords, Criteria baseCriteria) {
-    if (!keywords.isEmpty()) {
-      // Combine all keywords into a single regex pattern
-      String combinedPattern =
-          keywords.stream()
-              .map(Pattern::quote)
-              .reduce((a, b) -> a + "|" + b)
-              .map(p -> "(" + p + ")")
-              .orElse("");
-
-      // Add a single regex criteria for all keywords
-      baseCriteria.and("problemDetails").regex(combinedPattern, "i");
-    }
-    return findAll(input, baseCriteria);
-  }
-
   List<Problem> findByAirTableSync(String syncd);
 
   List<Problem> findByProcessed(String processed);

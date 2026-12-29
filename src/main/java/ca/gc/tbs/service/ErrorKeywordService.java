@@ -1,5 +1,6 @@
 package ca.gc.tbs.service;
 
+import ca.gc.tbs.util.RegexUtils;
 import jakarta.annotation.PostConstruct;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -35,6 +36,18 @@ public class ErrorKeywordService {
 
   public Set<String> getBilingualKeywords() {
     return bilingualKeywords;
+  }
+
+  // One regex for the live error-keyword filter: any apostrophe style matches.
+  public String getKeywordRegex() {
+    var keywords = new HashSet<String>();
+    keywords.addAll(englishKeywords);
+    keywords.addAll(frenchKeywords);
+    keywords.addAll(bilingualKeywords);
+    return keywords.stream()
+        .map(RegexUtils::commentLiteral)
+        .reduce((a, b) -> a + "|" + b)
+        .orElse("");
   }
 
   @PostConstruct
@@ -86,7 +99,7 @@ public class ErrorKeywordService {
     // Join all keywords with OR operator and compile once
     String pattern =
         keywords.stream()
-            .map(Pattern::quote)
+            .map(RegexUtils::commentLiteral)
             .reduce((a, b) -> a + "|" + b)
             .map(p -> "(?i)(" + p + ")")
             .orElse("$^");
