@@ -7,6 +7,7 @@ import ca.gc.tbs.service.ErrorKeywordService;
 import ca.gc.tbs.service.ProblemCacheService;
 import ca.gc.tbs.service.ProblemDateService;
 import ca.gc.tbs.service.UserService;
+import ca.gc.tbs.util.PersonalInfoFilter;
 import ca.gc.tbs.util.RegexUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -812,6 +813,15 @@ public class ProblemController {
       }
     }
 
+    // Empty or unknown personal_info adds no criterion, so the export still includes every comment.
+    // Keep this on the same problemDetails AND chain as comments and error keywords so every regex
+    // still applies.
+    Criteria personalInfoCriteria =
+        PersonalInfoFilter.criteria(request.getParameter("personal_info"));
+    if (personalInfoCriteria != null) {
+      regexCriteria.add(personalInfoCriteria);
+    }
+
     if (!regexCriteria.isEmpty()) {
       criteria =
           new Criteria()
@@ -904,6 +914,15 @@ public class ProblemController {
             keywords.stream().map(Pattern::quote).collect(Collectors.joining("|"));
         regexCriteria.add(Criteria.where("problemDetails").regex(combinedRegex, "i"));
       }
+    }
+
+    // Empty or unknown personal_info adds no criterion, so the export still includes every comment.
+    // Keep this on the same problemDetails AND chain as comments and error keywords so every regex
+    // still applies.
+    Criteria personalInfoCriteria =
+        PersonalInfoFilter.criteria(request.getParameter("personal_info"));
+    if (personalInfoCriteria != null) {
+      regexCriteria.add(personalInfoCriteria);
     }
 
     if (!regexCriteria.isEmpty()) {
@@ -1056,6 +1075,15 @@ public class ProblemController {
       }
     }
 
+    // Empty or unknown personal_info adds no criterion, so the table still shows every comment.
+    // Keep this on the same problemDetails AND chain as comments and error keywords so every regex
+    // still applies.
+    Criteria personalInfoCriteria =
+        PersonalInfoFilter.criteria(request.getParameter("personal_info"));
+    if (personalInfoCriteria != null) {
+      regexCriteria.add(personalInfoCriteria);
+    }
+
     if (!regexCriteria.isEmpty()) {
       criteria =
           new Criteria()
@@ -1076,7 +1104,8 @@ public class ProblemController {
             || (url != null && !url.isEmpty())
             || (comments != null && !comments.isEmpty())
             || (titles != null && titles.length > 0)
-            || error_keyword;
+            || error_keyword
+            || personalInfoCriteria != null;
     long cachedCount = isFiltered ? -1 : problemCacheService.getProcessedProblems().size();
     results = problemRepository.findAll(input, criteria, cachedCount);
 

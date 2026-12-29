@@ -15,9 +15,11 @@ import ca.gc.tbs.service.ErrorKeywordService;
 import ca.gc.tbs.service.ProblemCacheService;
 import ca.gc.tbs.service.ProblemDateService;
 import ca.gc.tbs.service.UserService;
+import ca.gc.tbs.util.PersonalInfoFilter;
 import java.io.ByteArrayInputStream;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -31,6 +33,10 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.bson.Document;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
@@ -218,6 +224,107 @@ class ProblemControllerExportTest {
     }
   }
 
+  @Test
+  void defaultExportQueriesHaveNoPersonalInfoRegex() throws Exception {
+    givenRows(Stream.empty());
+    controller.exportExcel(request, new MockHttpServletResponse());
+    givenRows(Stream.empty());
+    controller.exportCSV(request, new MockHttpServletResponse());
+
+    ArgumentCaptor<Query> queries = ArgumentCaptor.forClass(Query.class);
+    verify(mongoTemplate, times(2)).stream(queries.capture(), eq(Problem.class));
+    for (Query query : queries.getAllValues()) {
+      assertThat(problemDetailsValues(query.getQueryObject())).isEmpty();
+    }
+  }
+
+  @ParameterizedTest
+  @NullAndEmptySource
+  @ValueSource(strings = {"unknown", "WITH"})
+  void unknownOrEmptyPersonalInfoLeavesExportQueriesUnchanged(String personalInfo)
+      throws Exception {
+    if (personalInfo != null) {
+      request.setParameter("personal_info", personalInfo);
+    }
+    givenRows(Stream.empty());
+    MockHttpServletResponse csv = new MockHttpServletResponse();
+    controller.exportCSV(request, csv);
+    givenRows(Stream.empty());
+    MockHttpServletResponse excel = new MockHttpServletResponse();
+    controller.exportExcel(request, excel);
+
+    assertThat(csv.getStatus()).isEqualTo(200);
+    assertThat(excel.getStatus()).isEqualTo(200);
+    ArgumentCaptor<Query> queries = ArgumentCaptor.forClass(Query.class);
+    verify(mongoTemplate, times(2)).stream(queries.capture(), eq(Problem.class));
+    for (Query query : queries.getAllValues()) {
+      assertThat(problemDetailsValues(query.getQueryObject())).isEmpty();
+    }
+  }
+
+  @ParameterizedTest
+  @CsvSource({"with", "without", "name"})
+  void personalInfoAddsTheHelperCriterionToBothExports(String personalInfo) throws Exception {
+    request.setParameter("personal_info", personalInfo);
+    givenRows(Stream.of(problem("kept [NAME/NOM]")));
+    MockHttpServletResponse csv = new MockHttpServletResponse();
+    controller.exportCSV(request, csv);
+    givenRows(Stream.of(problem("kept [NAME/NOM]")));
+    MockHttpServletResponse excel = new MockHttpServletResponse();
+    controller.exportExcel(request, excel);
+
+    ArgumentCaptor<Query> queries = ArgumentCaptor.forClass(Query.class);
+    verify(mongoTemplate, times(2)).stream(queries.capture(), eq(Problem.class));
+    String expected =
+        describeProblemDetails(
+            PersonalInfoFilter.criteria(personalInfo).getCriteriaObject().get("problemDetails"));
+    Query csvQuery = queries.getAllValues().get(0);
+    Query excelQuery = queries.getAllValues().get(1);
+    for (Query query : List.of(csvQuery, excelQuery)) {
+      assertThat(problemDetailsValues(query.getQueryObject()))
+          .extracting(ProblemControllerExportTest::describeProblemDetails)
+          .containsExactly(expected);
+    }
+    // Excel has always matched language exactly and CSV case-insensitively
+    assertThat(findField(excelQuery.getQueryObject(), "language")).isEqualTo("fr");
+    assertThat(findField(csvQuery.getQueryObject(), "language"))
+        .isInstanceOfSatisfying(
+            Pattern.class,
+            pattern -> {
+              assertThat(pattern.pattern()).isEqualTo(Pattern.quote("fr"));
+              assertThat(pattern.flags() & Pattern.CASE_INSENSITIVE).isNotZero();
+            });
+    assertThat(csv.getContentAsString(StandardCharsets.UTF_8)).startsWith(HEADER_LINE);
+    try (XSSFWorkbook workbook =
+        new XSSFWorkbook(new ByteArrayInputStream(excel.getContentAsByteArray()))) {
+      Sheet sheet = workbook.getSheet("Feedback Data");
+      for (int i = 0; i < HEADERS.size(); i++) {
+        assertThat(sheet.getRow(0).getCell(i).getStringCellValue()).isEqualTo(HEADERS.get(i));
+      }
+    }
+  }
+
+  @Test
+  void commentsSearchAndPersonalInfoBothStayOnProblemDetails() throws Exception {
+    request.setParameter("comments", "passport");
+    request.setParameter("personal_info", "name");
+    givenRows(Stream.empty());
+    controller.exportExcel(request, new MockHttpServletResponse());
+    givenRows(Stream.empty());
+    controller.exportCSV(request, new MockHttpServletResponse());
+
+    ArgumentCaptor<Query> queries = ArgumentCaptor.forClass(Query.class);
+    verify(mongoTemplate, times(2)).stream(queries.capture(), eq(Problem.class));
+    String nameCriterion =
+        describeProblemDetails(
+            PersonalInfoFilter.criteria("name").getCriteriaObject().get("problemDetails"));
+    for (Query query : queries.getAllValues()) {
+      List<Object> details = problemDetailsValues(query.getQueryObject());
+      assertThat(details).hasSize(2);
+      assertThat(describeProblemDetails(details.get(1))).isEqualTo(nameCriterion);
+    }
+  }
+
   private void givenRows(Stream<Problem> rows) {
     when(mongoTemplate.stream(any(Query.class), eq(Problem.class))).thenReturn(rows);
   }
@@ -236,5 +343,71 @@ class ProblemControllerExportTest {
     problem.setDeviceType("Desktop");
     problem.setBrowser("Firefox");
     return problem;
+  }
+
+  private static List<Object> problemDetailsValues(Document query) {
+    List<Object> found = new ArrayList<>();
+    collectProblemDetails(query, found);
+    return found;
+  }
+
+  private static void collectProblemDetails(Object node, List<Object> found) {
+    if (node instanceof Document document) {
+      if (document.containsKey("problemDetails")) {
+        found.add(document.get("problemDetails"));
+      }
+      for (Object value : document.values()) {
+        collectProblemDetails(value, found);
+      }
+    } else if (node instanceof List<?> list) {
+      for (Object item : list) {
+        collectProblemDetails(item, found);
+      }
+    }
+  }
+
+  private static String describeProblemDetails(Object value) {
+    if (value instanceof Document document && document.containsKey("$not")) {
+      return "not:" + regexFrom(document.get("$not"));
+    }
+    return regexFrom(value);
+  }
+
+  private static String regexFrom(Object value) {
+    if (value instanceof Pattern pattern) {
+      return pattern.pattern();
+    }
+    if (value instanceof Document document && document.get("$regex") instanceof Pattern pattern) {
+      return pattern.pattern();
+    }
+    if (value instanceof Document document && document.get("$regex") instanceof String regex) {
+      return regex;
+    }
+    if (value instanceof String regex) {
+      return regex;
+    }
+    throw new AssertionError("No regex in " + value);
+  }
+
+  private static Object findField(Object node, String field) {
+    if (node instanceof Document document) {
+      if (document.containsKey(field)) {
+        return document.get(field);
+      }
+      for (Object value : document.values()) {
+        Object found = findField(value, field);
+        if (found != null) {
+          return found;
+        }
+      }
+    } else if (node instanceof List<?> list) {
+      for (Object item : list) {
+        Object found = findField(item, field);
+        if (found != null) {
+          return found;
+        }
+      }
+    }
+    return null;
   }
 }
